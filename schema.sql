@@ -73,6 +73,9 @@ ALTER TABLE user_profiles ADD COLUMN gate_bg VARCHAR(7) NOT NULL DEFAULT '#00000
 ALTER TABLE user_profiles ADD COLUMN theme VARCHAR(16) NOT NULL DEFAULT '';
 ALTER TABLE users ADD COLUMN theme_allowed TINYINT NOT NULL DEFAULT 0;
 
+-- Decoração de Natal (neve e luzes) opcional no perfil
+ALTER TABLE user_profiles ADD COLUMN xmas TINYINT NOT NULL DEFAULT 0;
+
 -- Dados vindos do Discord e o que do perfil acompanha a conta
 CREATE TABLE IF NOT EXISTS user_discord (
   user_id       INT UNSIGNED NOT NULL PRIMARY KEY,

@@ -67,6 +67,7 @@ export const profileSchema = z.object({
   syncName: z.boolean(),
   showActivity: z.boolean(),
   showViews: z.boolean(),
+  xmas: z.boolean().optional(),
   linkLayout: z.enum(['list', 'grid', 'icons']),
   gate: gateSchema,
   discord: z.string().trim().max(120),

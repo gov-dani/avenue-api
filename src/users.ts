@@ -50,6 +50,7 @@ export interface UserRow {
   show_activity: number;
   show_views: number;
   link_layout: 'list' | 'grid' | 'icons';
+  xmas: number;
   gate_enabled: number;
   gate_text: string;
   gate_effects: string;
@@ -116,7 +117,7 @@ type BaseRow = Omit<UserRow, 'links' | 'games' | 'gear' | 'badges' | 'discord_sy
 const SELECT_USER = `
   SELECT u.id, u.discord_id, u.username, u.role, u.views, u.created_at, u.whitelisted, u.theme_allowed,
          p.display_name, p.bio, p.location, p.avatar_url, p.banner_url, p.discord, p.music_url, p.music_title,
-         p.avatar_decoration, p.name_style, p.name_font, p.show_activity, p.show_views, p.link_layout,
+         p.avatar_decoration, p.name_style, p.name_font, p.show_activity, p.show_views, p.link_layout, p.xmas,
          p.gate_enabled, p.gate_text, p.gate_effects, p.gate_color, p.gate_bg, p.theme,
          d.handle AS discord_handle, d.name AS discord_name, d.avatar_url AS discord_avatar,
          d.banner_url AS discord_banner, d.accent AS discord_accent, d.synced_at AS discord_synced_at,
@@ -274,9 +275,9 @@ export async function saveProfile(id: number, p: ProfileInput, linked: boolean) 
   await transaction(async (tx) => {
     await tx(
       `UPDATE user_profiles SET display_name = ?, bio = ?, location = ?, avatar_url = ?, banner_url = ?, music_url = ?,
-         music_title = ?, avatar_decoration = ?, name_style = ?, name_font = ?, discord = ?, show_activity = ?, show_views = ?, link_layout = ?,
+         music_title = ?, avatar_decoration = ?, name_style = ?, name_font = ?, discord = ?, show_activity = ?, show_views = ?, link_layout = ?, xmas = ?,
          gate_enabled = ?, gate_text = ?, gate_effects = ?, gate_color = ?, gate_bg = ? WHERE user_id = ?`,
-      [p.displayName, p.bio, p.location, p.avatarUrl, p.bannerUrl, p.musicUrl, p.musicTitle, p.avatarDecoration, p.nameStyle, p.nameFont, p.discord, Number(p.showActivity), Number(p.showViews), p.linkLayout,
+      [p.displayName, p.bio, p.location, p.avatarUrl, p.bannerUrl, p.musicUrl, p.musicTitle, p.avatarDecoration, p.nameStyle, p.nameFont, p.discord, Number(p.showActivity), Number(p.showViews), p.linkLayout, Number(p.xmas ?? false),
         Number(p.gate.enabled), p.gate.text || 'click to enter...', [...new Set(p.gate.effects)].join(','), p.gate.color.toLowerCase(), p.gate.bg.toLowerCase(), id],
     );
     // Conta sem Discord de verdade (atalho de dev) não tem o que sincronizar
@@ -362,6 +363,7 @@ export function toPublic(u: UserRow) {
     role: publicRole(u),
     links: u.links,
     linkLayout: u.link_layout,
+    xmas: Boolean(u.xmas),
     gate: {
       enabled: Boolean(u.gate_enabled),
       text: u.gate_text,
