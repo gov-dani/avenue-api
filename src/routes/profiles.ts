@@ -6,6 +6,7 @@ import { canPickTheme } from '../badges.js';
 import { requireWhitelisted } from '../auth.js';
 import { firstIssue, profileSchema, themeSchema } from '../schemas.js';
 import { fetchActivity } from '../presence.js';
+import { geocode } from '../v2.js';
 import { refreshIfStale } from '../roblox-store.js';
 import { refreshIfStale as refreshTwitch } from '../twitch-store.js';
 import { refreshIfStale as refreshValorant } from '../valorant-store.js';
@@ -83,7 +84,14 @@ export default async function profileRoutes(app: FastifyInstance) {
     const p = parsed.data;
 
     const linked = isLinked(req.currentUser!);
-    await saveProfile(req.currentUser!.id, p, linked);
+    const id = req.currentUser!.id;
+    const before = await queryOne<{ lat: string | null; location: string }>('SELECT lat, location FROM user_profiles WHERE user_id = ?', [id]);
+    await saveProfile(id, p, linked);
+    // O mapa do perfil acompanha a localização: só procura de novo se o texto mudou ou ainda não tem ponto
+    if (p.location !== before?.location || (p.location && before.lat == null)) {
+      const coords = await geocode(p.location);
+      await run('UPDATE user_profiles SET lat = ?, lng = ? WHERE user_id = ?', [coords?.lat ?? null, coords?.lng ?? null, id]);
+    }
     // O que está marcado para acompanhar o Discord vale mais que o texto enviado
     await applySync(req.currentUser!.id);
     return toPrivate((await findById(req.currentUser!.id))!);

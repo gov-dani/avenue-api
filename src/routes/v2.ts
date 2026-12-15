@@ -6,7 +6,7 @@ import { query, queryOne, run, transaction } from '../db.js';
 import { env } from '../env.js';
 import { firstIssue, mediaImageUrl } from '../schemas.js';
 import { canManage, findByUsername, isWhitelisted, type UserRow } from '../users.js';
-import { MAX_NOTES_SHOWN, MAX_PHOTOS, V2_LAYOUTS, geocode, isV2, normalizeLayout, profileLevel } from '../v2.js';
+import { MAX_NOTES_SHOWN, MAX_PHOTOS, V2_LAYOUTS, geocode, normalizeLayout, profileLevel } from '../v2.js';
 import { ipKey } from './profiles.js';
 
 const saveSchema = z.object({
@@ -34,10 +34,10 @@ async function viewerOf(req: FastifyRequest) {
   return { id: viewer?.id ?? null, hash: visitorHash(viewer?.id ? `u:${viewer.id}` : `ip:${ipKey(req.ip)}`) };
 }
 
-/** Perfil existente, público e com a v2 liberada; senão null. */
+/** Perfil existente e público; senão null. */
 async function v2User(username: string): Promise<UserRow | null> {
   const user = await findByUsername(username);
-  return user && isWhitelisted(user) && isV2(user) ? user : null;
+  return user && isWhitelisted(user) ? user : null;
 }
 
 interface SettingsRow {
@@ -188,14 +188,12 @@ export default async function v2Routes(app: FastifyInstance) {
   // Tudo do próprio perfil, inclusive o que está escondido: é o que o editor carrega
   app.get('/me/v2', { preHandler: requireWhitelisted }, async (req, reply) => {
     const me = req.currentUser!;
-    if (!isV2(me)) return reply.code(403).send({ error: 'O perfil v2 ainda não está liberado para você' });
     return { ...(await loadV2(me, (await viewerOf(req)).hash, true)), viewerId: me.id };
   });
 
   // Dono edita fotos, localização do mapa e quais seções aparecem
   app.put('/me/v2', { preHandler: requireWhitelisted }, async (req, reply) => {
     const me = req.currentUser!;
-    if (!isV2(me)) return reply.code(403).send({ error: 'O perfil v2 ainda não está liberado para você' });
     const parsed = saveSchema.safeParse(req.body);
     if (!parsed.success) return reply.code(400).send({ error: firstIssue(parsed.error) });
     const { photos, location, settings } = parsed.data;

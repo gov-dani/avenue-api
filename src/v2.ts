@@ -1,7 +1,3 @@
-/** Perfil v2: liberado por Discord ID, enquanto está em teste. */
-export const V2_DISCORD_IDS = new Set(['504882460106948619', '1105505473563734106']);
-export const isV2 = (u: { discord_id: string }) => V2_DISCORD_IDS.has(u.discord_id);
-
 export const MAX_PHOTOS = 24;
 /** Formato das fotos: proporção original (como no Instagram), retrato 4:5 ou quadrada. Valor antigo 'tall' vale como natural. */
 export const V2_LAYOUTS = ['natural', 'portrait', 'square'] as const;
