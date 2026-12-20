@@ -82,6 +82,9 @@ if not exist ".env" (
   goto :falha
 )
 
+rem Variaveis novas que a API exige em producao (cria so se faltar)
+node "deploy\garantir-env.mjs" ".env" || goto :falha
+
 rem --- 2. dependencias -----------------------------------------
 echo.
 echo [Avenue] 2/4 Instalando dependencias...

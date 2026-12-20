@@ -7,3 +7,5 @@ data/
 *.log
 next-env.d.ts
 *.tsbuildinfo
+.env.antes-da-chave
+.env.EXEMPLO
