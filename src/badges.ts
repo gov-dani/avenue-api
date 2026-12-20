@@ -1,3 +1,5 @@
+import { parseSvg } from './svg.js';
+import { achievementBadges } from './achievement-rules.js';
 import { query, run } from './db.js';
 import type { UserRow } from './users.js';
 
@@ -38,13 +40,23 @@ export interface CustomBadge {
 // Badges criadas em /owner ficam na memória para o computeBadges (síncrono) enxergar.
 let custom = new Map<string, CustomBadge>();
 
+function recleanSvg(stored: string): IconSvg | undefined {
+  try {
+    const { viewBox, body } = JSON.parse(stored) as IconSvg;
+    return parseSvg(`<svg viewBox="${viewBox}">${body}</svg>`);
+  } catch {
+    return undefined;
+  }
+}
+
 export async function loadCustomBadges() {
   const rows = await query<CustomBadge & { icon_svg: string | null }>(
     'SELECT badge_key AS `key`, label, description AS `desc`, color, icon, icon_svg, mode, `until`, days FROM badge_defs ORDER BY created_at',
   );
   custom = new Map(
     rows.map(({ icon_svg, ...r }) => {
-      const svg = icon_svg ? (JSON.parse(icon_svg) as IconSvg) : undefined;
+      // Ícones gravados antes do sanitizador atual passam de novo por ele: o corpo vai direto para o HTML do site
+      const svg = icon_svg ? recleanSvg(icon_svg) : undefined;
       return [r.key, svg ? { ...r, svg } : r];
     }),
   );
@@ -85,6 +97,7 @@ const activeForEveryone = () => [...custom.values()].filter((b) => b.mode === 'e
 
 /** Badges que a liderança concede à mão. As demais são calculadas do perfil. */
 export const GRANTABLE: Record<string, Omit<Badge, 'key'>> = {
+  creator: { label: 'Creator', desc: 'Creator oficial da Avenue' },
   girls: { label: 'Avenue Girls', desc: 'Faz parte das Avenue Girls' },
   parceiro: { label: 'Parceiro', desc: 'Parceiro oficial da Avenue' },
   vip: { label: 'VIP', desc: 'Destaque da comunidade' },
@@ -184,6 +197,7 @@ export function computeBadges(u: UserRow): Badge[] {
   if (u.gear.length >= 4) {
     out.push({ key: 'setup', label: 'Setup montado', desc: 'Mostra o setup completo' });
   }
+  out.push(...achievementBadges(u.achievements));
   if (u.views >= 100) {
     out.push({ key: 'popular', label: 'Popular', desc: u.show_views ? `${u.views.toLocaleString('pt-BR')} visualizações no perfil` : 'Perfil muito visitado' });
   }

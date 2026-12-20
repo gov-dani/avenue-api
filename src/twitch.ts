@@ -1,3 +1,4 @@
+import { guardedFetch } from './external.js';
 // API Helix da Twitch com token de aplicativo (client credentials). Não pede login de ninguém:
 // a prova de que o canal é da pessoa é um código colado na bio do canal, como no Roblox.
 const TIMEOUT_MS = 6000;
@@ -14,7 +15,7 @@ async function appToken(c: TwitchCredentials): Promise<string> {
 
   let res: Response;
   try {
-    res = await fetch('https://id.twitch.tv/oauth2/token', {
+    res = await guardedFetch('twitch', 'https://id.twitch.tv/oauth2/token', {
       method: 'POST',
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -29,21 +30,21 @@ async function appToken(c: TwitchCredentials): Promise<string> {
   return token.value;
 }
 
-async function helix<T>(c: TwitchCredentials, path: string, retry = true): Promise<T> {
+async function helix<T>(c: TwitchCredentials, path: string, retry = true, ttlMs?: number): Promise<T> {
   const bearer = await appToken(c);
   let res: Response;
   try {
-    res = await fetch(`https://api.twitch.tv/helix${path}`, {
+    res = await guardedFetch('twitch', `https://api.twitch.tv/helix${path}`, {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { 'Client-Id': c.clientId, Authorization: `Bearer ${bearer}` },
-    });
+    }, { ttlMs });
   } catch {
     throw new TwitchError('A Twitch não respondeu. Tente de novo em instantes.');
   }
   // Token revogado antes de vencer: pega outro uma vez
   if (res.status === 401 && retry) {
     token = null;
-    return helix(c, path, false);
+    return helix(c, path, false, ttlMs);
   }
   if (res.status === 429) throw new TwitchError('A Twitch pediu para esperar um pouco. Tente de novo em instantes.');
   if (!res.ok) throw new TwitchError('Não foi possível falar com a Twitch agora.');
@@ -100,6 +101,54 @@ export interface TwitchLive {
   title?: string;
   viewers?: number;
   startedAt?: string;
+}
+
+export interface TwitchStream extends TwitchLive {
+  /** Quadro atual da live (16:9) */
+  thumbnailUrl?: string;
+}
+
+interface HelixStream {
+  user_id: string;
+  type: string;
+  game_name: string;
+  title: string;
+  viewer_count: number;
+  started_at: string;
+  thumbnail_url?: string;
+}
+
+const manyCache = new Map<string, { at: number; value: Map<string, TwitchStream> }>();
+
+/** Quais destes canais estão ao vivo (só eles voltam no mapa). A Helix aceita 100 por pedido. */
+export async function fetchLiveMany(ids: string[], c: TwitchCredentials): Promise<Map<string, TwitchStream>> {
+  const sorted = [...new Set(ids)].sort();
+  if (sorted.length === 0) return new Map();
+  const key = sorted.join(',');
+  const hit = manyCache.get(key);
+  if (hit && Date.now() - hit.at < LIVE_MS) return hit.value;
+
+  const value = new Map<string, TwitchStream>();
+  for (let i = 0; i < sorted.length; i += 100) {
+    const qs = sorted.slice(i, i + 100).map((id) => `user_id=${encodeURIComponent(id)}`).join('&');
+    for (const s of await helix<HelixStream[]>(c, `/streams?first=100&${qs}`, true, 30_000)) {
+      if (s.type !== 'live') continue;
+      const thumb = (s.thumbnail_url ?? '').replace('{width}', '640').replace('{height}', '360');
+      value.set(s.user_id, {
+        live: true,
+        game: s.game_name,
+        title: s.title.slice(0, 140),
+        viewers: s.viewer_count,
+        startedAt: s.started_at,
+        thumbnailUrl: thumb.startsWith('https://') ? thumb : '',
+      });
+    }
+  }
+
+  // A lista de creators muda pouco: se mudou, as chaves antigas não servem mais
+  manyCache.clear();
+  manyCache.set(key, { at: Date.now(), value });
+  return value;
 }
 
 // A página consulta a cada 30s: guardar a resposta por um tempo poupa a Twitch

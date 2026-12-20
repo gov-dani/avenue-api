@@ -1,6 +1,7 @@
+import { guard } from '../src/external.js';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
-import { TWITCH_LOGIN, TwitchError, fetchLive, fetchSnapshot, findByLogin } from '../src/twitch.ts';
+import { TWITCH_LOGIN, TwitchError, fetchLive, fetchLiveMany, fetchSnapshot, findByLogin } from '../src/twitch.ts';
 
 const creds = { clientId: 'cid', clientSecret: 'sec' };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
@@ -24,7 +25,10 @@ function twitch(helix: (url: string) => Response) {
   return calls;
 }
 
-afterEach(() => mock.restoreAll());
+afterEach(() => {
+  mock.restoreAll();
+  guard.reset();
+});
 
 describe('twitch', () => {
   it('só aceita nome de canal de 4 a 25 letras, números ou _', () => {
@@ -51,6 +55,20 @@ describe('twitch', () => {
     const s = await fetchSnapshot('5', creds);
     assert.equal(s.avatarUrl, '');
     assert.equal(s.broadcasterType, '');
+  });
+
+  it('consulta vários canais de uma vez e devolve só os que estão ao vivo', async () => {
+    const calls = twitch(() => json({ data: [{
+      user_id: '302', type: 'live', game_name: 'GTA V', title: 'RP', viewer_count: 7, started_at: '2026-12-16T10:00:00Z',
+      thumbnail_url: 'https://static-cdn.jtvnw.net/live-{width}x{height}.jpg',
+    }] }));
+    const m = await fetchLiveMany(['302', '301', '302'], creds);
+    assert.deepEqual([...m], [['302', {
+      live: true, game: 'GTA V', title: 'RP', viewers: 7, startedAt: '2026-12-16T10:00:00Z',
+      thumbnailUrl: 'https://static-cdn.jtvnw.net/live-640x360.jpg',
+    }]]);
+    assert.ok(calls.some((c) => c.endsWith('/helix/streams?first=100&user_id=301&user_id=302')));
+    assert.equal((await fetchLiveMany([], creds)).size, 0);
   });
 
   it('reconhece canal ao vivo e offline', async () => {

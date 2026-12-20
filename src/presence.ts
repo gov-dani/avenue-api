@@ -34,7 +34,7 @@ function toActivity(p: Presence): Activity {
         song: a.details ?? '',
         artist: (a.state ?? '').replaceAll(';', ','),
         album: a.assets?.largeText ?? '',
-        art: image ? `https://i.scdn.co/image/${image}` : '',
+        art: image && /^[A-Za-z0-9]{1,64}$/.test(image) ? `https://i.scdn.co/image/${image}` : '',
       };
     } else if (a.type === ActivityType.Playing && !out.game) {
       out.game = {

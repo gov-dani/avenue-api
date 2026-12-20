@@ -84,10 +84,14 @@ async function doBackup(): Promise<BackupInfo> {
 export function startBackupSchedule(log: FastifyBaseLogger) {
   const tick = async () => {
     try {
-      const latest = (await listBackups())[0];
-      if (latest && Date.now() - Date.parse(latest.createdAt) < DAY) return;
-      const made = await runBackup();
-      log.info(`backup do banco salvo: ${made.name}`);
+      // Import tardio: db.js conecta ao MySQL ao carregar, e os testes de backup rodam sem banco
+      const { withLock } = await import('./db.js');
+      await withLock('backup', async () => {
+        const latest = (await listBackups())[0];
+        if (latest && Date.now() - Date.parse(latest.createdAt) < DAY) return;
+        const made = await runBackup();
+        log.info(`backup do banco salvo: ${made.name}`);
+      });
     } catch (err) {
       log.error(err, 'falha no backup do banco');
     }

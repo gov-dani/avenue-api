@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { guardedFetch } from './external.js';
 
 // Só as APIs públicas do Roblox, sem chave. Os hosts são fixos: nada vindo do usuário monta a URL
 // além do ID numérico e do nome (que passa por ROBLOX_NAME antes).
@@ -8,10 +9,10 @@ export const CODE_TTL_MIN = 30;
 
 export class RobloxError extends Error {}
 
-async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
+async function getJson<T>(url: string, init?: RequestInit, ttlMs?: number): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS), headers: { Accept: 'application/json', ...init?.headers } });
+    res = await guardedFetch('roblox', url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS), headers: { Accept: 'application/json', ...init?.headers } }, { ttlMs });
   } catch {
     throw new RobloxError('O Roblox não respondeu. Tente de novo em instantes.');
   }
@@ -31,6 +32,7 @@ export async function findByName(name: string): Promise<RobloxFound | null> {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ usernames: [name], excludeBannedUsers: true }),
     },
+    5 * 60_000,
   );
   const hit = res.data[0];
   return hit ? { id: String(hit.id), name: hit.name, displayName: hit.displayName } : null;
@@ -55,9 +57,11 @@ export async function fetchSnapshot(id: string): Promise<RobloxSnapshot> {
     ),
     getJson<{ data: { imageUrl?: string; state: string }[] }>(
       `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${id}&size=150x150&format=Png`,
+      undefined,
+      2 * 60_000,
     ).catch(() => null),
-    getJson<{ count: number }>(`https://friends.roblox.com/v1/users/${id}/friends/count`).catch(() => null),
-    getJson<{ count: number }>(`https://friends.roblox.com/v1/users/${id}/followers/count`).catch(() => null),
+    getJson<{ count: number }>(`https://friends.roblox.com/v1/users/${id}/friends/count`, undefined, 2 * 60_000).catch(() => null),
+    getJson<{ count: number }>(`https://friends.roblox.com/v1/users/${id}/followers/count`, undefined, 2 * 60_000).catch(() => null),
   ]);
   if (user.isBanned) throw new RobloxError('Essa conta do Roblox está banida.');
 

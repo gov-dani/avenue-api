@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const RESERVED_USERNAMES = new Set([
-  'api', 'admin', 'login', 'registro', 'painel', 'membros', 'entrar', 'sair',
+  'api', 'admin', 'feed', 'login', 'registro', 'painel', 'membros', 'ranking', 'eventos', 'comunicados', 'creators', 'mensagens', 'busca', 'status', 'offline', 'notificacoes', 'entrar', 'sair', 'progresso', 'votacao', 'hall-da-fama', 'convite',
   'management', 'owner', 'sobre', 'termos', 'privacidade', 'cookies', 'lgpd', 'contato', 'ajuda', 'static', 'assets', '_next', 'favicon',
 ]);
 
@@ -36,10 +36,11 @@ const decorationUrl = z.union([
 export const NAME_STYLES = ['', 'ouro', 'fogo', 'oceano', 'aurora', 'neon', 'gelo', 'toxico', 'galaxia', 'glitch', 'cromo'] as const;
 
 // Fontes do nome. Os rótulos e o CSS de cada uma ficam em web/lib/namestyles.ts
-export const NAME_FONTS = ['', 'poppins', 'fantasia', 'classica', 'elegante', 'cursiva', 'manuscrita', 'grafite', 'tech', 'retro', 'terror', 'pixel', 'redonda'] as const;
+export const NAME_FONTS = ['', 'poppins', 'fantasia', 'classica', 'elegante', 'cursiva', 'manuscrita', 'grafite', 'tech', 'retro', 'terror', 'pixel', 'redonda',
+  'bebas', 'blackops', 'russo', 'righteous', 'abril', 'lobster', 'pacifico', 'greatvibes', 'audiowide', 'pressstart', 'monoton', 'maquina', 'bangers', 'luckiest'] as const;
 
 // Efeitos da tela de entrada. Os rótulos ficam em web/lib/gate.ts
-export const GATE_EFFECTS = ['stars', 'shooting', 'glow', 'sparkles', 'fireflies', 'snow'] as const;
+export const GATE_EFFECTS = ['stars', 'shooting', 'glow', 'sparkles', 'fireflies'] as const;
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Cor inválida');
 
@@ -67,7 +68,6 @@ export const profileSchema = z.object({
   syncName: z.boolean(),
   showActivity: z.boolean(),
   showViews: z.boolean(),
-  xmas: z.boolean().optional(),
   linkLayout: z.enum(['list', 'grid', 'icons']),
   gate: gateSchema,
   discord: z.string().trim().max(120),

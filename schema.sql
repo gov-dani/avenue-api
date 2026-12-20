@@ -312,3 +312,245 @@ ALTER TABLE user_profiles ADD COLUMN v2_layout VARCHAR(8) NOT NULL DEFAULT 'tall
 
 -- Foto escondida: continua guardada, mas some do perfil público
 ALTER TABLE user_photos ADD COLUMN hidden TINYINT NOT NULL DEFAULT 0;
+
+-- Inscrições em eventos (o evento em si vive no site; aqui fica só quem se inscreveu)
+CREATE TABLE IF NOT EXISTS event_signups (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  event_slug VARCHAR(60)  NOT NULL,
+  user_id    INT UNSIGNED NOT NULL,
+  team_name  VARCHAR(40)  NOT NULL DEFAULT '',
+  game_nick  VARCHAR(40)  NOT NULL DEFAULT '',
+  contact    VARCHAR(80)  NOT NULL DEFAULT '',
+  notes      VARCHAR(300) NOT NULL DEFAULT '',
+  status     VARCHAR(10)  NOT NULL DEFAULT 'pending',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_signup (event_slug, user_id),
+  INDEX idx_signup_event (event_slug, id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Eventos e comunicados do site, editados em /owner. kind = 'event' ou 'announcement'; data = o conteúdo em JSON
+CREATE TABLE IF NOT EXISTS site_content (
+  kind       VARCHAR(16)  NOT NULL,
+  slug       VARCHAR(60)  NOT NULL,
+  data       MEDIUMTEXT   NOT NULL,
+  updated_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (kind, slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Feed (/feed): posts e respostas (parent_id). media = JSON [{type, url}], arquivos hospedados no Cloudinary
+CREATE TABLE IF NOT EXISTS posts (
+  id         INT UNSIGNED  NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED  NOT NULL,
+  parent_id  INT UNSIGNED  NULL,
+  body       VARCHAR(500)  NOT NULL DEFAULT '',
+  media      TEXT          NOT NULL,
+  created_at DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_posts_feed (parent_id, id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (parent_id) REFERENCES posts(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS post_likes (
+  post_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (post_id, user_id),
+  FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Feed: quem segue quem, quando cada curtida foi dada e até onde a pessoa já viu as notificações
+CREATE TABLE IF NOT EXISTS user_follows (
+  follower_id INT UNSIGNED NOT NULL,
+  followed_id INT UNSIGNED NOT NULL,
+  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (follower_id, followed_id),
+  INDEX idx_follows_followed (followed_id, created_at),
+  FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (followed_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE post_likes ADD COLUMN created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+CREATE TABLE IF NOT EXISTS feed_seen (
+  user_id INT UNSIGNED NOT NULL PRIMARY KEY,
+  seen_at DATETIME     NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Comentários nas fotos da galeria
+CREATE TABLE IF NOT EXISTS photo_comments (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  photo_id   INT UNSIGNED NOT NULL,
+  user_id    INT UNSIGNED NOT NULL,
+  body       VARCHAR(300) NOT NULL,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_photo_comments (photo_id, id),
+  FOREIGN KEY (photo_id) REFERENCES user_photos(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Notificações do site inteiro (o feed continua montando as dele na hora)
+CREATE TABLE IF NOT EXISTS notifications (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  kind       VARCHAR(20)  NOT NULL,
+  actor_id   INT UNSIGNED NULL,
+  text       VARCHAR(200) NOT NULL DEFAULT '',
+  link       VARCHAR(200) NOT NULL DEFAULT '',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  read_at    DATETIME     NULL,
+  INDEX idx_notifications_user (user_id, id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Mensagens diretas e bloqueios
+CREATE TABLE IF NOT EXISTS dm_messages (
+  id           INT UNSIGNED  NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  sender_id    INT UNSIGNED  NOT NULL,
+  recipient_id INT UNSIGNED  NOT NULL,
+  body         VARCHAR(1000) NOT NULL,
+  created_at   DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  read_at      DATETIME      NULL,
+  INDEX idx_dm_pair (sender_id, recipient_id, id),
+  INDEX idx_dm_inbox (recipient_id, read_at),
+  FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (recipient_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS user_blocks (
+  blocker_id INT UNSIGNED NOT NULL,
+  blocked_id INT UNSIGNED NOT NULL,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (blocker_id, blocked_id),
+  FOREIGN KEY (blocker_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (blocked_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Conquistas automáticas: ganhas por regra, nunca à mão
+CREATE TABLE IF NOT EXISTS user_achievements (
+  user_id    INT UNSIGNED NOT NULL,
+  achievement VARCHAR(30) NOT NULL,
+  earned_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, achievement),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Push: um registro por navegador/celular que aceitou receber avisos
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  endpoint   VARCHAR(512) NOT NULL,
+  p256dh     VARCHAR(200) NOT NULL,
+  auth       VARCHAR(100) NOT NULL,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_push_endpoint (endpoint),
+  INDEX idx_push_user (user_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Mensagens ficam criptografadas no banco (o texto selado é maior que o original)
+ALTER TABLE dm_messages MODIFY body TEXT NOT NULL;
+
+-- "Sair de todos os aparelhos": logins emitidos antes desta data deixam de valer
+ALTER TABLE users ADD COLUMN sessions_valid_after DATETIME NULL;
+
+-- Progressão: cada ganho de XP é uma linha. O trio (user_id, kind, ref) impede ganhar duas vezes pelo mesmo motivo.
+-- O XP total é a soma da pessoa; o elo (Ferro a Radiante) sai dele no código.
+CREATE TABLE IF NOT EXISTS xp_log (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  kind       VARCHAR(20)  NOT NULL,
+  ref        VARCHAR(60)  NOT NULL DEFAULT '',
+  amount     INT          NOT NULL,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_xp (user_id, kind, ref),
+  INDEX idx_xp_recent (created_at, user_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Sequência diária: um dia (horário de Brasília) por linha
+CREATE TABLE IF NOT EXISTS user_checkins (
+  user_id INT UNSIGNED NOT NULL,
+  day     DATE         NOT NULL,
+  PRIMARY KEY (user_id, day),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Convites: cada pessoa tem um código; invites guarda quem chegou por qual convite
+CREATE TABLE IF NOT EXISTS invite_codes (
+  user_id    INT UNSIGNED NOT NULL PRIMARY KEY,
+  code       VARCHAR(12)  NOT NULL UNIQUE,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS invites (
+  invitee_id  INT UNSIGNED NOT NULL PRIMARY KEY,
+  inviter_id  INT UNSIGNED NOT NULL,
+  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  rewarded_at DATETIME     NULL,
+  INDEX idx_invites_inviter (inviter_id, created_at),
+  FOREIGN KEY (invitee_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (inviter_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Votação da comunidade. kind = creator_week (automática, uma por semana) ou custom (criada em /management).
+-- period é a segunda-feira da semana da votação automática; fica NULL nas criadas à mão
+CREATE TABLE IF NOT EXISTS polls (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  kind        VARCHAR(16)  NOT NULL,
+  period      VARCHAR(10)  NULL,
+  title       VARCHAR(120) NOT NULL,
+  description VARCHAR(300) NOT NULL DEFAULT '',
+  opens_at    DATETIME     NOT NULL,
+  closes_at   DATETIME     NOT NULL,
+  finalized   TINYINT      NOT NULL DEFAULT 0,
+  created_by  VARCHAR(32)  NOT NULL DEFAULT '',
+  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_poll_period (kind, period),
+  INDEX idx_polls_close (finalized, closes_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Uma opção pode apontar para uma pessoa (user_id) ou para um evento (event_slug)
+CREATE TABLE IF NOT EXISTS poll_options (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  poll_id    INT UNSIGNED NOT NULL,
+  sort_order TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  label      VARCHAR(80)  NOT NULL,
+  user_id    INT UNSIGNED NULL,
+  event_slug VARCHAR(60)  NULL,
+  INDEX idx_poll_options (poll_id, sort_order),
+  FOREIGN KEY (poll_id) REFERENCES polls(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS poll_votes (
+  poll_id    INT UNSIGNED NOT NULL,
+  user_id    INT UNSIGNED NOT NULL,
+  option_id  INT UNSIGNED NOT NULL,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (poll_id, user_id),
+  INDEX idx_poll_votes_option (option_id),
+  FOREIGN KEY (poll_id) REFERENCES polls(id) ON DELETE CASCADE,
+  FOREIGN KEY (option_id) REFERENCES poll_options(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Hall da fama: vencedores das votações, criadores do mês e campeões de evento (estes entram à mão pela gestão).
+-- kind = creator_week, creator_month, event ou custom. winner_name guarda o nome quando o vencedor é um time ou a conta sumiu
+CREATE TABLE IF NOT EXISTS hall_of_fame (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  kind        VARCHAR(16)  NOT NULL,
+  period      VARCHAR(10)  NULL,
+  user_id     INT UNSIGNED NULL,
+  winner_name VARCHAR(60)  NOT NULL DEFAULT '',
+  title       VARCHAR(100) NOT NULL,
+  detail      VARCHAR(300) NOT NULL DEFAULT '',
+  happened_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_by  VARCHAR(32)  NOT NULL DEFAULT '',
+  UNIQUE KEY uq_hall_period (kind, period),
+  INDEX idx_hall_when (happened_at),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

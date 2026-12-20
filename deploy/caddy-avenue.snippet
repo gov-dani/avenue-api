@@ -1,0 +1,45 @@
+# Trecho do Caddyfile da VPS para a API da Avenue (porta 4000).
+# NÃO é o arquivo em uso: copie o bloco "(avenue_api)" para o seu Caddyfile e troque os blocos
+# api.avenuegg.wtf (e 104-234-65-138.sslip.io, se ainda usar) por "import avenue_api".
+#
+# Como o IP real chega:
+#   navegador -> Vercel (o site, middleware.ts) -> Caddy -> API
+# O site manda X-Avenue-Edge (segredo) e X-Avenue-Client-IP. Só se o segredo bater o Caddy deixa o IP passar;
+# em qualquer outra chamada ele apaga os dois cabeçalhos, então ninguém de fora escolhe o próprio IP.
+# A API ainda confere que a conexão vem do próprio servidor (edge-ip.ts).
+#
+# Segredo: mesmo valor no site (variável EDGE_SECRET na Vercel) e aqui (variável AVENUE_EDGE_SECRET do serviço
+# do Caddy). Gere com: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+# systemd:  sudo systemctl edit caddy   ->  [Service]  Environment=AVENUE_EDGE_SECRET=<segredo>
+#           sudo systemctl restart caddy   (reload não relê variáveis de ambiente)
+#
+# Antes de aplicar:  caddy validate --config /etc/caddy/Caddyfile
+
+(avenue_api) {
+	# Maior envio da API é áudio de perfil (10 MB); o resto dos corpos a própria API limita a 100 KB
+	request_body {
+		max_size 10MB
+	}
+
+	# Chamadas vindas do site: o segredo bate e não está vazio (o "!= ''" impede que um Caddy sem a variável
+	# aceite qualquer pessoa que mande o cabeçalho vazio)
+	@do_site expression {http.request.header.X-Avenue-Edge} == {env.AVENUE_EDGE_SECRET} && {env.AVENUE_EDGE_SECRET} != ''
+
+	handle @do_site {
+		reverse_proxy 127.0.0.1:4000 {
+			# O IP segue para a API; o segredo não precisa chegar até lá
+			header_up -X-Avenue-Edge
+		}
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:4000 {
+			header_up -X-Avenue-Edge
+			header_up -X-Avenue-Client-IP
+		}
+	}
+}
+
+api.avenuegg.wtf {
+	import avenue_api
+}

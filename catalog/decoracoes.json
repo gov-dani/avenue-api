@@ -1,0 +1,6210 @@
+[
+ {
+  "id": "10-days-of-dis-aurora-ice-fox-2315",
+  "name": "Aurora Ice Fox",
+  "collection": "10 Days of Discord",
+  "category": "festas",
+  "file": "10-days-of-dis-aurora-ice-fox-2315.webp",
+  "price": 350
+ },
+ {
+  "id": "10-days-of-dis-aurora-icicles-6962",
+  "name": "Aurora Icicles",
+  "collection": "10 Days of Discord",
+  "category": "festas",
+  "file": "10-days-of-dis-aurora-icicles-6962.webp",
+  "price": 550
+ },
+ {
+  "id": "12-days-of-dis-frost-bloom-0481",
+  "name": "Frost Bloom",
+  "collection": "12 Days of Discord",
+  "category": "festas",
+  "file": "12-days-of-dis-frost-bloom-0481.webp",
+  "price": 550
+ },
+ {
+  "id": "12-days-of-dis-snow-flurries-1561",
+  "name": "Snow Flurries",
+  "collection": "12 Days of Discord",
+  "category": "festas",
+  "file": "12-days-of-dis-snow-flurries-1561.gif",
+  "price": 350
+ },
+ {
+  "id": "12-days-of-dis-winter-wraithling-m-0356",
+  "name": "Winter Wraithling (Multicolor)",
+  "collection": "12 Days of Discord",
+  "category": "festas",
+  "file": "12-days-of-dis-winter-wraithling-m-0356.webp",
+  "price": 1200
+ },
+ {
+  "id": "12-days-of-dis-winter-wraithling-w-3960",
+  "name": "Winter Wraithling (White)",
+  "collection": "12 Days of Discord",
+  "category": "festas",
+  "file": "12-days-of-dis-winter-wraithling-w-3960.webp",
+  "price": 1200
+ },
+ {
+  "id": "12-days-of-dis-yuletide-treasure-9227",
+  "name": "Yuletide Treasure",
+  "collection": "12 Days of Discord",
+  "category": "festas",
+  "file": "12-days-of-dis-yuletide-treasure-9227.webp",
+  "price": 550
+ },
+ {
+  "id": "aespa-aespa-fanlight-5251",
+  "name": "aespa Fanlight",
+  "collection": "aespa",
+  "category": "musica",
+  "file": "aespa-aespa-fanlight-5251.webp",
+  "price": 550
+ },
+ {
+  "id": "aespa-armamenter-0538",
+  "name": "Armamenter",
+  "collection": "aespa",
+  "category": "musica",
+  "file": "aespa-armamenter-0538.webp",
+  "price": 350
+ },
+ {
+  "id": "aespa-e-d-hacker-2128",
+  "name": "E.D Hacker",
+  "collection": "aespa",
+  "category": "musica",
+  "file": "aespa-e-d-hacker-2128.webp",
+  "price": 550
+ },
+ {
+  "id": "aespa-got-xenoglossy-4776",
+  "name": "Got Xenoglossy",
+  "collection": "aespa",
+  "category": "musica",
+  "file": "aespa-got-xenoglossy-4776.webp",
+  "price": 550
+ },
+ {
+  "id": "aespa-port-of-soul-3669",
+  "name": "Port of Soul",
+  "collection": "aespa",
+  "category": "musica",
+  "file": "aespa-port-of-soul-3669.webp",
+  "price": 550
+ },
+ {
+  "id": "aespa-rocket-puncher-3305",
+  "name": "Rocket Puncher",
+  "collection": "aespa",
+  "category": "musica",
+  "file": "aespa-rocket-puncher-3305.webp",
+  "price": 550
+ },
+ {
+  "id": "all-ears-alt-raccoon-0779",
+  "name": "Alt Raccoon",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-alt-raccoon-0779.webp",
+  "price": 550
+ },
+ {
+  "id": "all-ears-boss-bear-black-3147",
+  "name": "Boss Bear (Black)",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-boss-bear-black-3147.webp",
+  "price": 200
+ },
+ {
+  "id": "all-ears-boss-bear-brown-6108",
+  "name": "Boss Bear (Brown)",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-boss-bear-brown-6108.webp",
+  "price": 200
+ },
+ {
+  "id": "all-ears-boss-bear-polar-7174",
+  "name": "Boss Bear (Polar)",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-boss-bear-polar-7174.webp",
+  "price": 200
+ },
+ {
+  "id": "all-ears-bunny-babe-4432",
+  "name": "Bunny Babe",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-bunny-babe-4432.webp",
+  "price": 350
+ },
+ {
+  "id": "all-ears-fox-8912",
+  "name": "Fox",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-fox-8912.webp",
+  "price": 550
+ },
+ {
+  "id": "all-ears-fox-ears-2960",
+  "name": "Fox (Ears)",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-fox-ears-2960.webp",
+  "price": 350
+ },
+ {
+  "id": "all-ears-fox-guardian-5834",
+  "name": "Fox Guardian",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-fox-guardian-5834.webp",
+  "price": 550
+ },
+ {
+  "id": "all-ears-lunar-wolf-3833",
+  "name": "Lunar Wolf",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-lunar-wolf-3833.webp",
+  "price": 350
+ },
+ {
+  "id": "all-ears-red-panda-8209",
+  "name": "Red Panda",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-red-panda-8209.webp",
+  "price": 550
+ },
+ {
+  "id": "all-ears-ribbon-kitten-5630",
+  "name": "Ribbon Kitten",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-ribbon-kitten-5630.webp",
+  "price": 550
+ },
+ {
+  "id": "all-ears-snow-leopard-3201",
+  "name": "Snow Leopard",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-snow-leopard-3201.webp",
+  "price": 350
+ },
+ {
+  "id": "all-ears-tiger-2569",
+  "name": "Tiger",
+  "collection": "All Ears",
+  "category": "fofo",
+  "file": "all-ears-tiger-2569.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-angry-4944",
+  "name": "Angry",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-angry-4944.gif",
+  "price": 550
+ },
+ {
+  "id": "anime-angry-pink-1168",
+  "name": "Angry (Pink)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-angry-pink-1168.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-angry-yellow-9776",
+  "name": "Angry (Yellow)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-angry-yellow-9776.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-cat-ears-6530",
+  "name": "Cat Ears",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-ears-6530.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-cat-ears-blue-2320",
+  "name": "Cat Ears (Blue)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-ears-blue-2320.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-cat-ears-green-3712",
+  "name": "Cat Ears (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-ears-green-3712.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-cat-ears-purple-6624",
+  "name": "Cat Ears (Purple)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-ears-purple-6624.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-cat-ears-yellow-9408",
+  "name": "Cat Ears (Yellow)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-ears-yellow-9408.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-cat-onesie-0912",
+  "name": "Cat Onesie",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-onesie-0912.webp",
+  "price": 200
+ },
+ {
+  "id": "anime-cat-onesie-black-3824",
+  "name": "Cat Onesie (Black)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-onesie-black-3824.webp",
+  "price": 200
+ },
+ {
+  "id": "anime-cat-onesie-pink-9520",
+  "name": "Cat Onesie (Pink)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-cat-onesie-pink-9520.webp",
+  "price": 200
+ },
+ {
+  "id": "anime-dismay-7378",
+  "name": "Dismay",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-dismay-7378.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-dismay-green-6368",
+  "name": "Dismay (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-dismay-green-6368.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-dismay-pink-3456",
+  "name": "Dismay (Pink)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-dismay-pink-3456.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-dismay-purple-9152",
+  "name": "Dismay (Purple)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-dismay-purple-9152.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-dismay-yellow-2064",
+  "name": "Dismay (Yellow)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-dismay-yellow-2064.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-heartbloom-1736",
+  "name": "Heartbloom",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-heartbloom-1736.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-heartbloom-blue-3328",
+  "name": "Heartbloom (Blue)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-heartbloom-blue-3328.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-heartbloom-green-6240",
+  "name": "Heartbloom (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-heartbloom-green-6240.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-heartbloom-purple-9024",
+  "name": "Heartbloom (Purple)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-heartbloom-purple-9024.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-heartbloom-yellow-1936",
+  "name": "Heartbloom (Yellow)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-heartbloom-yellow-1936.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-in-love-8779",
+  "name": "In Love",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-love-8779.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-in-love-blue-1680",
+  "name": "In Love (Blue)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-love-blue-1680.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-in-love-green-5984",
+  "name": "In Love (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-love-green-5984.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-in-tears-8768",
+  "name": "In Tears",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-tears-8768.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-in-tears-green-6496",
+  "name": "In Tears (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-tears-green-6496.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-in-tears-pink-3584",
+  "name": "In Tears (Pink)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-tears-pink-3584.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-in-tears-purple-9280",
+  "name": "In Tears (Purple)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-tears-purple-9280.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-in-tears-yellow-7889",
+  "name": "In Tears (Yellow)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-in-tears-yellow-7889.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-ki-energy-7352",
+  "name": "Ki Energy",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-ki-energy-7352.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-ki-energy-blue-1808",
+  "name": "Ki Energy (Blue)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-ki-energy-blue-1808.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-ki-energy-cyan-7504",
+  "name": "Ki Energy (Cyan)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-ki-energy-cyan-7504.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-ki-energy-fuchsia-6112",
+  "name": "Ki Energy (Fuchsia)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-ki-energy-fuchsia-6112.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-ki-energy-green-8896",
+  "name": "Ki Energy (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-ki-energy-green-8896.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-magical-girl-0816",
+  "name": "Magical Girl",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-magical-girl-0816.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-radiating-energy-4555",
+  "name": "Radiating Energy",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-radiating-energy-4555.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-radiating-energy-blue-5601",
+  "name": "Radiating Energy (Blue)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-radiating-energy-blue-5601.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-radiating-energy-yellow-8384",
+  "name": "Radiating Energy (Yellow)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-radiating-energy-yellow-8384.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-rage-5652",
+  "name": "Rage",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-rage-5652.gif",
+  "price": 550
+ },
+ {
+  "id": "anime-rage-blue-3840",
+  "name": "Rage (Blue)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-rage-blue-3840.gif",
+  "price": 550
+ },
+ {
+  "id": "anime-rage-green-9536",
+  "name": "Rage (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-rage-green-9536.gif",
+  "price": 550
+ },
+ {
+  "id": "anime-rage-purple-8144",
+  "name": "Rage (Purple)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-rage-purple-8144.gif",
+  "price": 550
+ },
+ {
+  "id": "anime-rage-red-6752",
+  "name": "Rage (Red)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-rage-red-6752.gif",
+  "price": 550
+ },
+ {
+  "id": "anime-ramen-bowl-3952",
+  "name": "Ramen Bowl",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-ramen-bowl-3952.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-ramen-bowl-toppings-2560",
+  "name": "Ramen Bowl (Toppings)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-ramen-bowl-toppings-2560.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-rumbling-2080",
+  "name": "Rumbling",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-rumbling-2080.gif",
+  "price": 800
+ },
+ {
+  "id": "anime-sakura-scholar-2336",
+  "name": "Sakura Scholar",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-sakura-scholar-2336.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-shocked-8958",
+  "name": "Shocked",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-shocked-8958.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-shocked-green-4464",
+  "name": "Shocked (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-shocked-green-4464.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-shocked-yellow-8768",
+  "name": "Shocked (Yellow)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-shocked-yellow-8768.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-shy-6736",
+  "name": "Shy",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-shy-6736.webp",
+  "price": 200
+ },
+ {
+  "id": "anime-shy-in-love-1040",
+  "name": "Shy (In Love)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-shy-in-love-1040.webp",
+  "price": 200
+ },
+ {
+  "id": "anime-soul-leaving-body-1573",
+  "name": "Soul Leaving Body",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-soul-leaving-body-1573.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-soul-leaving-body-blue-4336",
+  "name": "Soul Leaving Body (Blue)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-soul-leaving-body-blue-4336.webp",
+  "price": 550
+ },
+ {
+  "id": "anime-starry-eyed-2846",
+  "name": "Starry Eyed",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-starry-eyed-2846.gif",
+  "price": 550
+ },
+ {
+  "id": "anime-starry-eyed-green-2944",
+  "name": "Starry Eyed (Green)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-starry-eyed-green-2944.gif",
+  "price": 800
+ },
+ {
+  "id": "anime-starry-eyed-pink-1552",
+  "name": "Starry Eyed (Pink)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-starry-eyed-pink-1552.gif",
+  "price": 800
+ },
+ {
+  "id": "anime-sushi-roll-3856",
+  "name": "Sushi Roll",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-sushi-roll-3856.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-sweat-drops-1094",
+  "name": "Sweat Drops",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-sweat-drops-1094.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-sweat-drops-cyan-8512",
+  "name": "Sweat Drops (Cyan)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-sweat-drops-cyan-8512.webp",
+  "price": 350
+ },
+ {
+  "id": "anime-sweat-drops-pink-2817",
+  "name": "Sweat Drops (Pink)",
+  "collection": "Anime",
+  "category": "anime",
+  "file": "anime-sweat-drops-pink-2817.webp",
+  "price": 350
+ },
+ {
+  "id": "arcade-clyde-invaders-3299",
+  "name": "Clyde Invaders",
+  "collection": "Arcade",
+  "category": "games",
+  "file": "arcade-clyde-invaders-3299.webp",
+  "price": 550
+ },
+ {
+  "id": "arcade-joystick-8877",
+  "name": "Joystick",
+  "collection": "Arcade",
+  "category": "games",
+  "file": "arcade-joystick-8877.webp",
+  "price": 550
+ },
+ {
+  "id": "arcade-mallow-jump-2207",
+  "name": "Mallow Jump",
+  "collection": "Arcade",
+  "category": "games",
+  "file": "arcade-mallow-jump-2207.webp",
+  "price": 200
+ },
+ {
+  "id": "arcade-pipedream-8356",
+  "name": "Pipedream",
+  "collection": "Arcade",
+  "category": "games",
+  "file": "arcade-pipedream-8356.webp",
+  "price": 550
+ },
+ {
+  "id": "arcade-slither-n-snack-5104",
+  "name": "Slither 'n Snack",
+  "collection": "Arcade",
+  "category": "games",
+  "file": "arcade-slither-n-snack-5104.webp",
+  "price": 200
+ },
+ {
+  "id": "arcane-fishbones-2698",
+  "name": "FISHBONES!",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-fishbones-2698.webp",
+  "price": 350
+ },
+ {
+  "id": "arcane-flame-chompers-2651",
+  "name": "Flame Chompers",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-flame-chompers-2651.webp",
+  "price": 350
+ },
+ {
+  "id": "arcane-powered-by-shimmer-5799",
+  "name": "Powered by Shimmer",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-powered-by-shimmer-5799.webp",
+  "price": 350
+ },
+ {
+  "id": "arcane-the-anomaly-1166",
+  "name": "The Anomaly",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-the-anomaly-1166.webp",
+  "price": 800
+ },
+ {
+  "id": "arcane-the-atlas-gauntlets-1143",
+  "name": "The Atlas Gauntlets",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-the-atlas-gauntlets-1143.webp",
+  "price": 350
+ },
+ {
+  "id": "arcane-the-hexcore-4268",
+  "name": "The Hexcore",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-the-hexcore-4268.webp",
+  "price": 550
+ },
+ {
+  "id": "arcane-the-mark-2737",
+  "name": "The Mark",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-the-mark-2737.webp",
+  "price": 550
+ },
+ {
+  "id": "arcane-the-monster-you-created-5296",
+  "name": "The Monster You Created",
+  "collection": "Arcane",
+  "category": "filmes",
+  "file": "arcane-the-monster-you-created-5296.webp",
+  "price": 350
+ },
+ {
+  "id": "autumn-equinox-autumn-crown-7460",
+  "name": "Autumn Crown",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-autumn-crown-7460.webp",
+  "price": 550
+ },
+ {
+  "id": "autumn-equinox-autumn-s-arbor-5888",
+  "name": "Autumn's Arbor",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-autumn-s-arbor-5888.webp",
+  "price": 550
+ },
+ {
+  "id": "autumn-equinox-autumn-s-arbor-auro-6184",
+  "name": "Autumn's Arbor (Aurora)",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-autumn-s-arbor-auro-6184.webp",
+  "price": 550
+ },
+ {
+  "id": "autumn-equinox-dusk-and-dawn-4281",
+  "name": "Dusk and Dawn",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-dusk-and-dawn-4281.webp",
+  "price": 350
+ },
+ {
+  "id": "autumn-equinox-faces-of-the-moon-8958",
+  "name": "Faces of the Moon",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-faces-of-the-moon-8958.webp",
+  "price": 550
+ },
+ {
+  "id": "autumn-equinox-floral-harmony-8474",
+  "name": "Floral Harmony",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-floral-harmony-8474.webp",
+  "price": 550
+ },
+ {
+  "id": "autumn-equinox-floral-harmony-sunb-2641",
+  "name": "Floral Harmony (Sunburst)",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-floral-harmony-sunb-2641.webp",
+  "price": 550
+ },
+ {
+  "id": "autumn-equinox-morning-chrysanthem-3739",
+  "name": "Morning Chrysanthemums",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-morning-chrysanthem-3739.webp",
+  "price": 550
+ },
+ {
+  "id": "autumn-equinox-twilight-chrysanthe-2730",
+  "name": "Twilight Chrysanthemums",
+  "collection": "Autumn Equinox",
+  "category": "festas",
+  "file": "autumn-equinox-twilight-chrysanthe-2730.webp",
+  "price": 550
+ },
+ {
+  "id": "avatar-hallelujah-mountains-8698",
+  "name": "Hallelujah Mountains",
+  "collection": "Avatar",
+  "category": "filmes",
+  "file": "avatar-hallelujah-mountains-8698.webp",
+  "price": 550
+ },
+ {
+  "id": "avatar-nightwraith-3738",
+  "name": "Nightwraith",
+  "collection": "Avatar",
+  "category": "filmes",
+  "file": "avatar-nightwraith-3738.webp",
+  "price": 550
+ },
+ {
+  "id": "avatar-pandoran-seas-5690",
+  "name": "Pandoran Seas",
+  "collection": "Avatar",
+  "category": "filmes",
+  "file": "avatar-pandoran-seas-5690.webp",
+  "price": 550
+ },
+ {
+  "id": "avatar-playful-ilu-3671",
+  "name": "Playful Ilu",
+  "collection": "Avatar",
+  "category": "filmes",
+  "file": "avatar-playful-ilu-3671.webp",
+  "price": 550
+ },
+ {
+  "id": "avatar-the-wind-traders-8240",
+  "name": "The Wind Traders",
+  "collection": "Avatar",
+  "category": "filmes",
+  "file": "avatar-the-wind-traders-8240.webp",
+  "price": 550
+ },
+ {
+  "id": "avatar-woodsprites-8278",
+  "name": "Woodsprites",
+  "collection": "Avatar",
+  "category": "filmes",
+  "file": "avatar-woodsprites-8278.webp",
+  "price": 350
+ },
+ {
+  "id": "avengers-dooms-black-panther-6644",
+  "name": "Black Panther",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-black-panther-6644.webp",
+  "price": 550
+ },
+ {
+  "id": "avengers-dooms-captain-america-5818",
+  "name": "Captain America",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-captain-america-5818.webp",
+  "price": 550
+ },
+ {
+  "id": "avengers-dooms-cyclops-4345",
+  "name": "Cyclops",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-cyclops-4345.webp",
+  "price": 200
+ },
+ {
+  "id": "avengers-dooms-doctor-doom-base-3103",
+  "name": "Doctor Doom (Base)",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-doctor-doom-base-3103.webp",
+  "price": 550
+ },
+ {
+  "id": "avengers-dooms-doctor-doom-energy-2568",
+  "name": "Doctor Doom (Energy)",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-doctor-doom-energy-2568.webp",
+  "price": 550
+ },
+ {
+  "id": "avengers-dooms-gambit-4718",
+  "name": "Gambit",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-gambit-4718.webp",
+  "price": 350
+ },
+ {
+  "id": "avengers-dooms-nightcrawler-2988",
+  "name": "Nightcrawler",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-nightcrawler-2988.webp",
+  "price": 550
+ },
+ {
+  "id": "avengers-dooms-shang-chi-7194",
+  "name": "Shang-Chi",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-shang-chi-7194.webp",
+  "price": 550
+ },
+ {
+  "id": "avengers-dooms-thor-7519",
+  "name": "Thor",
+  "collection": "Avengers: Doomsday",
+  "category": "filmes",
+  "file": "avengers-dooms-thor-7519.webp",
+  "price": 550
+ },
+ {
+  "id": "borderlands-4-bandit-mask-7754",
+  "name": "Bandit Mask",
+  "collection": "Borderlands 4",
+  "category": "games",
+  "file": "borderlands-4-bandit-mask-7754.webp",
+  "price": 350
+ },
+ {
+  "id": "borderlands-4-elpis-0854",
+  "name": "Elpis",
+  "collection": "Borderlands 4",
+  "category": "games",
+  "file": "borderlands-4-elpis-0854.webp",
+  "price": 800
+ },
+ {
+  "id": "borderlands-4-finger-gun-1980",
+  "name": "Finger Gun",
+  "collection": "Borderlands 4",
+  "category": "games",
+  "file": "borderlands-4-finger-gun-1980.webp",
+  "price": 350
+ },
+ {
+  "id": "borderlands-4-i-m-dancin-0560",
+  "name": "I'm Dancin'!",
+  "collection": "Borderlands 4",
+  "category": "games",
+  "file": "borderlands-4-i-m-dancin-0560.webp",
+  "price": 200
+ },
+ {
+  "id": "borderlands-4-loot-lightshow-6619",
+  "name": "Loot Lightshow",
+  "collection": "Borderlands 4",
+  "category": "games",
+  "file": "borderlands-4-loot-lightshow-6619.webp",
+  "price": 350
+ },
+ {
+  "id": "borderlands-4-mad-moxxi-5202",
+  "name": "Mad Moxxi",
+  "collection": "Borderlands 4",
+  "category": "games",
+  "file": "borderlands-4-mad-moxxi-5202.webp",
+  "price": 200
+ },
+ {
+  "id": "call-of-duty-b-cod-squad-up-1167",
+  "name": "COD Squad Up",
+  "collection": "Call of Duty: Black Ops 7",
+  "category": "games",
+  "file": "call-of-duty-b-cod-squad-up-1167.webp",
+  "price": 550
+ },
+ {
+  "id": "call-of-duty-b-cymbal-monkey-1048",
+  "name": "Cymbal Monkey",
+  "collection": "Call of Duty: Black Ops 7",
+  "category": "games",
+  "file": "call-of-duty-b-cymbal-monkey-1048.webp",
+  "price": 550
+ },
+ {
+  "id": "call-of-duty-b-embrace-the-madness-3598",
+  "name": "Embrace the Madness",
+  "collection": "Call of Duty: Black Ops 7",
+  "category": "games",
+  "file": "call-of-duty-b-embrace-the-madness-3598.webp",
+  "price": 350
+ },
+ {
+  "id": "call-of-duty-b-final-circle-2667",
+  "name": "Final Circle",
+  "collection": "Call of Duty: Black Ops 7",
+  "category": "games",
+  "file": "call-of-duty-b-final-circle-2667.webp",
+  "price": 550
+ },
+ {
+  "id": "call-of-duty-b-hallucination-5757",
+  "name": "Hallucination",
+  "collection": "Call of Duty: Black Ops 7",
+  "category": "games",
+  "file": "call-of-duty-b-hallucination-5757.webp",
+  "price": 550
+ },
+ {
+  "id": "cauldron-chaos-grinning-gourds-9240",
+  "name": "Grinning Gourds",
+  "collection": "Cauldron Chaos",
+  "category": "fantasia",
+  "file": "cauldron-chaos-grinning-gourds-9240.webp",
+  "price": 350
+ },
+ {
+  "id": "cauldron-chaos-hex-s-hat-4158",
+  "name": "Hex's Hat",
+  "collection": "Cauldron Chaos",
+  "category": "fantasia",
+  "file": "cauldron-chaos-hex-s-hat-4158.webp",
+  "price": 550
+ },
+ {
+  "id": "cauldron-chaos-summoning-circle-6635",
+  "name": "Summoning Circle",
+  "collection": "Cauldron Chaos",
+  "category": "fantasia",
+  "file": "cauldron-chaos-summoning-circle-6635.webp",
+  "price": 800
+ },
+ {
+  "id": "cauldron-chaos-witch-dust-0208",
+  "name": "Witch Dust",
+  "collection": "Cauldron Chaos",
+  "category": "fantasia",
+  "file": "cauldron-chaos-witch-dust-0208.gif",
+  "price": 200
+ },
+ {
+  "id": "checkpoint-cac-banana-8299",
+  "name": "Banana",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-banana-8299.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-bonsai-3410",
+  "name": "Bonsai",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-bonsai-3410.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-capybara-9035",
+  "name": "Capybara",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-capybara-9035.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-cassette-6495",
+  "name": "Cassette",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-cassette-6495.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-cat-1599",
+  "name": "Cat",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-cat-1599.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-disco-1373",
+  "name": "Disco",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-disco-1373.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-donut-4130",
+  "name": "Donut",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-donut-4130.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-ducky-2304",
+  "name": "Ducky",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-ducky-2304.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-origami-3738",
+  "name": "Origami",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-origami-3738.webp",
+  "price": 350
+ },
+ {
+  "id": "checkpoint-cac-snail-7501",
+  "name": "Snail",
+  "collection": "Checkpoint Cache",
+  "category": "games",
+  "file": "checkpoint-cac-snail-7501.webp",
+  "price": 350
+ },
+ {
+  "id": "chibi-cafe-berry-bunny-0158",
+  "name": "Berry Bunny",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-berry-bunny-0158.webp",
+  "price": 350
+ },
+ {
+  "id": "chibi-cafe-bread-doggy-6149",
+  "name": "Bread Doggy",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-bread-doggy-6149.webp",
+  "price": 350
+ },
+ {
+  "id": "chibi-cafe-donut-bear-9917",
+  "name": "Donut Bear",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-donut-bear-9917.webp",
+  "price": 350
+ },
+ {
+  "id": "chibi-cafe-donut-cat-3029",
+  "name": "Donut Cat",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-donut-cat-3029.webp",
+  "price": 350
+ },
+ {
+  "id": "chibi-cafe-donut-cow-7534",
+  "name": "Donut Cow",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-donut-cow-7534.webp",
+  "price": 350
+ },
+ {
+  "id": "chibi-cafe-ice-cream-frog-1974",
+  "name": "Ice Cream Frog",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-ice-cream-frog-1974.webp",
+  "price": 200
+ },
+ {
+  "id": "chibi-cafe-jelly-bear-3533",
+  "name": "Jelly Bear",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-jelly-bear-3533.webp",
+  "price": 350
+ },
+ {
+  "id": "chibi-cafe-mochi-bunny-blue-9008",
+  "name": "Mochi Bunny (Blue)",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-mochi-bunny-blue-9008.webp",
+  "price": 200
+ },
+ {
+  "id": "chibi-cafe-mochi-bunny-pink-9329",
+  "name": "Mochi Bunny (Pink)",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-mochi-bunny-pink-9329.webp",
+  "price": 200
+ },
+ {
+  "id": "chibi-cafe-nibbles-1124",
+  "name": "Nibbles",
+  "collection": "Chibi Cafe",
+  "category": "fofo",
+  "file": "chibi-cafe-nibbles-1124.webp",
+  "price": 200
+ },
+ {
+  "id": "civilization-v-city-walls-9705",
+  "name": "City Walls",
+  "collection": "Civilization VII",
+  "category": "games",
+  "file": "civilization-v-city-walls-9705.webp",
+  "price": 350
+ },
+ {
+  "id": "civilization-v-gold-laurel-wreath-6596",
+  "name": "Gold Laurel Wreath",
+  "collection": "Civilization VII",
+  "category": "games",
+  "file": "civilization-v-gold-laurel-wreath-6596.webp",
+  "price": 200
+ },
+ {
+  "id": "civilization-v-golden-hex-5082",
+  "name": "Golden Hex",
+  "collection": "Civilization VII",
+  "category": "games",
+  "file": "civilization-v-golden-hex-5082.webp",
+  "price": 350
+ },
+ {
+  "id": "civilization-v-hex-tiles-5450",
+  "name": "Hex Tiles",
+  "collection": "Civilization VII",
+  "category": "games",
+  "file": "civilization-v-hex-tiles-5450.webp",
+  "price": 350
+ },
+ {
+  "id": "civilization-v-next-turn-button-5467",
+  "name": "Next Turn Button",
+  "collection": "Civilization VII",
+  "category": "games",
+  "file": "civilization-v-next-turn-button-5467.webp",
+  "price": 550
+ },
+ {
+  "id": "civilization-v-terrain-tiles-3940",
+  "name": "Terrain Tiles",
+  "collection": "Civilization VII",
+  "category": "games",
+  "file": "civilization-v-terrain-tiles-3940.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-comets-amethyst-4553",
+  "name": "Comets (Amethyst)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-comets-amethyst-4553.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-comets-blue-8118",
+  "name": "Comets (Blue)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-comets-blue-8118.gif",
+  "price": 350
+ },
+ {
+  "id": "cosmos-comets-dusk-3904",
+  "name": "Comets (Dusk)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-comets-dusk-3904.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-comets-rose-1229",
+  "name": "Comets (Rose)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-comets-rose-1229.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-constellations-amethyst-2759",
+  "name": "Constellations (Amethyst)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-constellations-amethyst-2759.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-constellations-beryl-6216",
+  "name": "Constellations (Beryl)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-constellations-beryl-6216.gif",
+  "price": 550
+ },
+ {
+  "id": "cosmos-constellations-dusk-1675",
+  "name": "Constellations (Dusk)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-constellations-dusk-1675.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-constellations-fuchsia-0151",
+  "name": "Constellations (Fuchsia)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-constellations-fuchsia-0151.gif",
+  "price": 550
+ },
+ {
+  "id": "cosmos-moon-amethyst-7124",
+  "name": "Moon (Amethyst)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-moon-amethyst-7124.webp",
+  "price": 350
+ },
+ {
+  "id": "cosmos-moon-blood-8050",
+  "name": "Moon (Blood)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-moon-blood-8050.webp",
+  "price": 350
+ },
+ {
+  "id": "cosmos-moon-blue-0704",
+  "name": "Moon (Blue)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-moon-blue-0704.webp",
+  "price": 350
+ },
+ {
+  "id": "cosmos-moon-dusk-9565",
+  "name": "Moon (Dusk)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-moon-dusk-9565.webp",
+  "price": 350
+ },
+ {
+  "id": "cosmos-nova-surge-4839",
+  "name": "Nova Surge",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-nova-surge-4839.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-planetary-amethyst-9651",
+  "name": "Planetary (Amethyst)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-planetary-amethyst-9651.gif",
+  "price": 550
+ },
+ {
+  "id": "cosmos-planetary-blueberry-8808",
+  "name": "Planetary (Blueberry)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-planetary-blueberry-8808.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-planetary-strawberry-2346",
+  "name": "Planetary (Strawberry)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-planetary-strawberry-2346.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-solar-flare-8258",
+  "name": "Solar Flare",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-solar-flare-8258.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-twilight-amethyst-1966",
+  "name": "Twilight (Amethyst)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-twilight-amethyst-1966.webp",
+  "price": 550
+ },
+ {
+  "id": "cosmos-twilight-beryl-8573",
+  "name": "Twilight (Beryl)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-twilight-beryl-8573.gif",
+  "price": 350
+ },
+ {
+  "id": "cosmos-twilight-blue-2810",
+  "name": "Twilight (Blue)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-twilight-blue-2810.gif",
+  "price": 350
+ },
+ {
+  "id": "cosmos-twilight-dusk-5533",
+  "name": "Twilight (Dusk)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-twilight-dusk-5533.webp",
+  "price": 350
+ },
+ {
+  "id": "cosmos-twilight-fuchsia-2376",
+  "name": "Twilight (Fuchsia)",
+  "collection": "Cosmos",
+  "category": "espaco",
+  "file": "cosmos-twilight-fuchsia-2376.webp",
+  "price": 350
+ },
+ {
+  "id": "cozy-getaway-cloud-nine-7680",
+  "name": "Cloud Nine",
+  "collection": "Cozy Getaway",
+  "category": "fofo",
+  "file": "cozy-getaway-cloud-nine-7680.webp",
+  "price": 550
+ },
+ {
+  "id": "cozy-getaway-slow-burn-9610",
+  "name": "Slow Burn",
+  "collection": "Cozy Getaway",
+  "category": "fofo",
+  "file": "cozy-getaway-slow-burn-9610.webp",
+  "price": 350
+ },
+ {
+  "id": "cozy-getaway-star-struck-1976",
+  "name": "Star Struck",
+  "collection": "Cozy Getaway",
+  "category": "fofo",
+  "file": "cozy-getaway-star-struck-1976.webp",
+  "price": 550
+ },
+ {
+  "id": "cozy-getaway-story-time-7117",
+  "name": "Story Time",
+  "collection": "Cozy Getaway",
+  "category": "fofo",
+  "file": "cozy-getaway-story-time-7117.webp",
+  "price": 550
+ },
+ {
+  "id": "cozy-valley-baker-bear-5628",
+  "name": "Baker Bear",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-baker-bear-5628.gif",
+  "price": 350
+ },
+ {
+  "id": "cozy-valley-dewdrop-5225",
+  "name": "Dewdrop",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-dewdrop-5225.webp",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-gone-fishin-2469",
+  "name": "Gone Fishin'",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-gone-fishin-2469.webp",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-hammy-1210",
+  "name": "Hammy",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-hammy-1210.gif",
+  "price": 350
+ },
+ {
+  "id": "cozy-valley-hammy-blue-4656",
+  "name": "Hammy (Blue)",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-hammy-blue-4656.webp",
+  "price": 350
+ },
+ {
+  "id": "cozy-valley-hammy-green-7537",
+  "name": "Hammy (Green)",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-hammy-green-7537.webp",
+  "price": 350
+ },
+ {
+  "id": "cozy-valley-hammy-pink-5014",
+  "name": "Hammy (Pink)",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-hammy-pink-5014.webp",
+  "price": 350
+ },
+ {
+  "id": "cozy-valley-happy-harvest-0958",
+  "name": "Happy Harvest",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-happy-harvest-0958.webp",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-shroomling-7541",
+  "name": "Shroomling",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-shroomling-7541.gif",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-shroomling-blue-8340",
+  "name": "Shroomling (Blue)",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-shroomling-blue-8340.gif",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-shroomling-brown-1052",
+  "name": "Shroomling (Brown)",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-shroomling-brown-1052.gif",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-shroomling-pink-2187",
+  "name": "Shroomling (Pink)",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-shroomling-pink-2187.gif",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-shroomling-purple-6944",
+  "name": "Shroomling (Purple)",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-shroomling-purple-6944.gif",
+  "price": 200
+ },
+ {
+  "id": "cozy-valley-sleepy-bee-8820",
+  "name": "Sleepy Bee",
+  "collection": "Cozy Valley",
+  "category": "fofo",
+  "file": "cozy-valley-sleepy-bee-8820.gif",
+  "price": 800
+ },
+ {
+  "id": "creepy-crawler-black-widow-4872",
+  "name": "Black Widow",
+  "collection": "Creepy Crawlers",
+  "category": "terror",
+  "file": "creepy-crawler-black-widow-4872.webp",
+  "price": 350
+ },
+ {
+  "id": "creepy-crawler-bug-hug-9194",
+  "name": "Bug Hug",
+  "collection": "Creepy Crawlers",
+  "category": "terror",
+  "file": "creepy-crawler-bug-hug-9194.webp",
+  "price": 550
+ },
+ {
+  "id": "creepy-crawler-bug-reveal-8032",
+  "name": "Bug Reveal",
+  "collection": "Creepy Crawlers",
+  "category": "terror",
+  "file": "creepy-crawler-bug-reveal-8032.webp",
+  "price": 550
+ },
+ {
+  "id": "creepy-crawler-motyxia-9482",
+  "name": "Motyxia",
+  "collection": "Creepy Crawlers",
+  "category": "terror",
+  "file": "creepy-crawler-motyxia-9482.webp",
+  "price": 550
+ },
+ {
+  "id": "cyberpunk-cybernetic-4670",
+  "name": "Cybernetic",
+  "collection": "Cyberpunk",
+  "category": "neon",
+  "file": "cyberpunk-cybernetic-4670.gif",
+  "price": 550
+ },
+ {
+  "id": "cyberpunk-digital-sunrise-1605",
+  "name": "Digital Sunrise",
+  "collection": "Cyberpunk",
+  "category": "neon",
+  "file": "cyberpunk-digital-sunrise-1605.gif",
+  "price": 550
+ },
+ {
+  "id": "cyberpunk-glitch-2032",
+  "name": "Glitch",
+  "collection": "Cyberpunk",
+  "category": "neon",
+  "file": "cyberpunk-glitch-2032.gif",
+  "price": 550
+ },
+ {
+  "id": "cyberpunk-implant-4986",
+  "name": "Implant",
+  "collection": "Cyberpunk",
+  "category": "neon",
+  "file": "cyberpunk-implant-4986.webp",
+  "price": 550
+ },
+ {
+  "id": "dark-fantasy-arcane-sigil-5094",
+  "name": "Arcane Sigil",
+  "collection": "Dark Fantasy",
+  "category": "fantasia",
+  "file": "dark-fantasy-arcane-sigil-5094.webp",
+  "price": 550
+ },
+ {
+  "id": "dark-fantasy-death-s-edge-3198",
+  "name": "Death's Edge",
+  "collection": "Dark Fantasy",
+  "category": "fantasia",
+  "file": "dark-fantasy-death-s-edge-3198.webp",
+  "price": 350
+ },
+ {
+  "id": "dark-fantasy-eldritch-ring-5091",
+  "name": "Eldritch Ring",
+  "collection": "Dark Fantasy",
+  "category": "fantasia",
+  "file": "dark-fantasy-eldritch-ring-5091.webp",
+  "price": 800
+ },
+ {
+  "id": "dark-fantasy-malefic-crown-3195",
+  "name": "Malefic Crown",
+  "collection": "Dark Fantasy",
+  "category": "fantasia",
+  "file": "dark-fantasy-malefic-crown-3195.webp",
+  "price": 200
+ },
+ {
+  "id": "dark-fantasy-midnight-sorceress-3192",
+  "name": "Midnight Sorceress",
+  "collection": "Dark Fantasy",
+  "category": "fantasia",
+  "file": "dark-fantasy-midnight-sorceress-3192.webp",
+  "price": 350
+ },
+ {
+  "id": "dark-fantasy-spirit-embers-5088",
+  "name": "Spirit Embers",
+  "collection": "Dark Fantasy",
+  "category": "fantasia",
+  "file": "dark-fantasy-spirit-embers-5088.webp",
+  "price": 200
+ },
+ {
+  "id": "dark-folklore-demon-horns-6650",
+  "name": "Demon Horns",
+  "collection": "Dark Folklore",
+  "category": "terror",
+  "file": "dark-folklore-demon-horns-6650.webp",
+  "price": 350
+ },
+ {
+  "id": "dark-folklore-ghost-moth-5845",
+  "name": "Ghost Moth",
+  "collection": "Dark Folklore",
+  "category": "terror",
+  "file": "dark-folklore-ghost-moth-5845.webp",
+  "price": 550
+ },
+ {
+  "id": "dark-folklore-moonflowers-9616",
+  "name": "Moonflowers",
+  "collection": "Dark Folklore",
+  "category": "terror",
+  "file": "dark-folklore-moonflowers-9616.webp",
+  "price": 550
+ },
+ {
+  "id": "dark-folklore-will-o-the-wisp-6232",
+  "name": "Will-o'-the-Wisp",
+  "collection": "Dark Folklore",
+  "category": "terror",
+  "file": "dark-folklore-will-o-the-wisp-6232.webp",
+  "price": 200
+ },
+ {
+  "id": "dark-mode-frid-aurora-fox-noir-2213",
+  "name": "Aurora Fox Noir",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-aurora-fox-noir-2213.webp",
+  "price": 350
+ },
+ {
+  "id": "dark-mode-frid-bunny-maid-4080",
+  "name": "Bunny Maid",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-bunny-maid-4080.webp",
+  "price": 350
+ },
+ {
+  "id": "dark-mode-frid-butterfly-waltz-noi-6028",
+  "name": "Butterfly Waltz Noir",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-butterfly-waltz-noi-6028.webp",
+  "price": 350
+ },
+ {
+  "id": "dark-mode-frid-cat-ears-noir-8202",
+  "name": "Cat Ears Noir",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-cat-ears-noir-8202.webp",
+  "price": 350
+ },
+ {
+  "id": "dark-mode-frid-crystal-crown-noir-9663",
+  "name": "Crystal Crown Noir",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-crystal-crown-noir-9663.webp",
+  "price": 550
+ },
+ {
+  "id": "dark-mode-frid-eye-see-you-8552",
+  "name": "Eye See You",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-eye-see-you-8552.webp",
+  "price": 800
+ },
+ {
+  "id": "dark-mode-frid-heartbloom-noir-1710",
+  "name": "Heartbloom Noir",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-heartbloom-noir-1710.webp",
+  "price": 550
+ },
+ {
+  "id": "dark-mode-frid-hold-me-3-2043",
+  "name": "Hold Me _3",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-hold-me-3-2043.webp",
+  "price": 550
+ },
+ {
+  "id": "dark-mode-frid-lord-of-the-dead-no-5876",
+  "name": "Lord of the Dead Noir",
+  "collection": "Dark Mode Friday",
+  "category": "festas",
+  "file": "dark-mode-frid-lord-of-the-dead-no-5876.webp",
+  "price": 350
+ },
+ {
+  "id": "daydreaming-butterfly-burst-0103",
+  "name": "Butterfly Burst",
+  "collection": "Daydreaming",
+  "category": "fofo",
+  "file": "daydreaming-butterfly-burst-0103.webp",
+  "price": 350
+ },
+ {
+  "id": "daydreaming-cosmic-rainbow-7010",
+  "name": "Cosmic Rainbow",
+  "collection": "Daydreaming",
+  "category": "fofo",
+  "file": "daydreaming-cosmic-rainbow-7010.webp",
+  "price": 550
+ },
+ {
+  "id": "daydreaming-dream-hop-5384",
+  "name": "Dream Hop",
+  "collection": "Daydreaming",
+  "category": "fofo",
+  "file": "daydreaming-dream-hop-5384.webp",
+  "price": 550
+ },
+ {
+  "id": "daydreaming-dreamkeeper-8692",
+  "name": "Dreamkeeper",
+  "collection": "Daydreaming",
+  "category": "fofo",
+  "file": "daydreaming-dreamkeeper-8692.webp",
+  "price": 550
+ },
+ {
+  "id": "daydreaming-lily-of-the-valley-9358",
+  "name": "Lily of the Valley",
+  "collection": "Daydreaming",
+  "category": "fofo",
+  "file": "daydreaming-lily-of-the-valley-9358.webp",
+  "price": 550
+ },
+ {
+  "id": "dead-by-daylig-bloodweb-6281",
+  "name": "Bloodweb",
+  "collection": "Dead by Daylight",
+  "category": "games",
+  "file": "dead-by-daylig-bloodweb-6281.webp",
+  "price": 800
+ },
+ {
+  "id": "dead-by-daylig-dark-moon-base-7236",
+  "name": "Dark Moon (Base)",
+  "collection": "Dead by Daylight",
+  "category": "games",
+  "file": "dead-by-daylig-dark-moon-base-7236.webp",
+  "price": 550
+ },
+ {
+  "id": "dead-by-daylig-dark-moon-blood-moo-8138",
+  "name": "Dark Moon (Blood Moon)",
+  "collection": "Dead by Daylight",
+  "category": "games",
+  "file": "dead-by-daylig-dark-moon-blood-moo-8138.webp",
+  "price": 550
+ },
+ {
+  "id": "dead-by-daylig-the-entity-3842",
+  "name": "The Entity",
+  "collection": "Dead by Daylight",
+  "category": "games",
+  "file": "dead-by-daylig-the-entity-3842.webp",
+  "price": 550
+ },
+ {
+  "id": "dead-by-daylig-void-pumpkins-6429",
+  "name": "Void Pumpkins",
+  "collection": "Dead by Daylight",
+  "category": "games",
+  "file": "dead-by-daylig-void-pumpkins-6429.webp",
+  "price": 550
+ },
+ {
+  "id": "deadpool-wolve-deadpool-1322",
+  "name": "Deadpool",
+  "collection": "Deadpool:Wolverine",
+  "category": "filmes",
+  "file": "deadpool-wolve-deadpool-1322.webp",
+  "price": 550
+ },
+ {
+  "id": "deadpool-wolve-wolverine-2356",
+  "name": "Wolverine",
+  "collection": "Deadpool:Wolverine",
+  "category": "filmes",
+  "file": "deadpool-wolve-wolverine-2356.webp",
+  "price": 200
+ },
+ {
+  "id": "dia-de-muertos-ofrenda-7447",
+  "name": "Ofrenda",
+  "collection": "Día de Muertos",
+  "category": "terror",
+  "file": "dia-de-muertos-ofrenda-7447.webp",
+  "price": 800
+ },
+ {
+  "id": "disxcore-disxcore-headset-4923",
+  "name": "DISXCORE Headset",
+  "collection": "DISXCORE",
+  "category": "neon",
+  "file": "disxcore-disxcore-headset-4923.webp",
+  "price": 200
+ },
+ {
+  "id": "disxcore-futuristic-ui-3369",
+  "name": "Futuristic UI",
+  "collection": "DISXCORE",
+  "category": "neon",
+  "file": "disxcore-futuristic-ui-3369.webp",
+  "price": 200
+ },
+ {
+  "id": "disxcore-smoke-6601",
+  "name": "Smoke",
+  "collection": "DISXCORE",
+  "category": "neon",
+  "file": "disxcore-smoke-6601.gif",
+  "price": 350
+ },
+ {
+  "id": "dojo-kabuto-5891",
+  "name": "Kabuto",
+  "collection": "Dojo",
+  "category": "anime",
+  "file": "dojo-kabuto-5891.webp",
+  "price": 350
+ },
+ {
+  "id": "dojo-oni-mask-0907",
+  "name": "Oni Mask",
+  "collection": "Dojo",
+  "category": "anime",
+  "file": "dojo-oni-mask-0907.webp",
+  "price": 550
+ },
+ {
+  "id": "dojo-sakura-ink-5380",
+  "name": "Sakura Ink",
+  "collection": "Dojo",
+  "category": "anime",
+  "file": "dojo-sakura-ink-5380.webp",
+  "price": 550
+ },
+ {
+  "id": "dojo-sakura-warrior-7626",
+  "name": "Sakura Warrior",
+  "collection": "Dojo",
+  "category": "anime",
+  "file": "dojo-sakura-warrior-7626.webp",
+  "price": 350
+ },
+ {
+  "id": "dojo-shuriken-s-mark-9562",
+  "name": "Shuriken's Mark",
+  "collection": "Dojo",
+  "category": "anime",
+  "file": "dojo-shuriken-s-mark-9562.webp",
+  "price": 200
+ },
+ {
+  "id": "dojo-straw-hat-9273",
+  "name": "Straw Hat",
+  "collection": "Dojo",
+  "category": "anime",
+  "file": "dojo-straw-hat-9273.webp",
+  "price": 350
+ },
+ {
+  "id": "dragon-ball-da-dragon-balls-0036",
+  "name": "Dragon Balls",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-dragon-balls-0036.webp",
+  "price": 800
+ },
+ {
+  "id": "dragon-ball-da-glorio-3389",
+  "name": "Glorio",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-glorio-3389.webp",
+  "price": 350
+ },
+ {
+  "id": "dragon-ball-da-gomah-7110",
+  "name": "Gomah",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-gomah-7110.webp",
+  "price": 550
+ },
+ {
+  "id": "dragon-ball-da-mini-goku-7467",
+  "name": "Mini Goku",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-mini-goku-7467.webp",
+  "price": 350
+ },
+ {
+  "id": "dragon-ball-da-mini-piccolo-7859",
+  "name": "Mini Piccolo",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-mini-piccolo-7859.webp",
+  "price": 350
+ },
+ {
+  "id": "dragon-ball-da-mini-supreme-kai-3417",
+  "name": "Mini Supreme Kai",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-mini-supreme-kai-3417.webp",
+  "price": 800
+ },
+ {
+  "id": "dragon-ball-da-mini-vegeta-7504",
+  "name": "Mini Vegeta",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-mini-vegeta-7504.webp",
+  "price": 350
+ },
+ {
+  "id": "dragon-ball-da-panzy-8066",
+  "name": "Panzy",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-panzy-8066.webp",
+  "price": 350
+ },
+ {
+  "id": "dragon-ball-da-shenron-7300",
+  "name": "Shenron",
+  "collection": "Dragon Ball Daima",
+  "category": "anime",
+  "file": "dragon-ball-da-shenron-7300.webp",
+  "price": 800
+ },
+ {
+  "id": "dungeons-e-dra-azure-dice-3442",
+  "name": "Azure Dice",
+  "collection": "Dungeons & Dragons",
+  "category": "games",
+  "file": "dungeons-e-dra-azure-dice-3442.webp",
+  "price": 550
+ },
+ {
+  "id": "dungeons-e-dra-baby-displacer-beas-9961",
+  "name": "Baby Displacer Beast",
+  "collection": "Dungeons & Dragons",
+  "category": "games",
+  "file": "dungeons-e-dra-baby-displacer-beas-9961.webp",
+  "price": 550
+ },
+ {
+  "id": "dungeons-e-dra-blue-gelatinous-cub-9416",
+  "name": "Blue Gelatinous Cube",
+  "collection": "Dungeons & Dragons",
+  "category": "games",
+  "file": "dungeons-e-dra-blue-gelatinous-cub-9416.webp",
+  "price": 550
+ },
+ {
+  "id": "dungeons-e-dra-green-gelatinous-cu-2458",
+  "name": "Green Gelatinous Cube",
+  "collection": "Dungeons & Dragons",
+  "category": "games",
+  "file": "dungeons-e-dra-green-gelatinous-cu-2458.webp",
+  "price": 550
+ },
+ {
+  "id": "dungeons-e-dra-owlbear-cub-8110",
+  "name": "Owlbear Cub",
+  "collection": "Dungeons & Dragons",
+  "category": "games",
+  "file": "dungeons-e-dra-owlbear-cub-8110.webp",
+  "price": 200
+ },
+ {
+  "id": "dungeons-e-dra-snowy-owlbear-cub-3984",
+  "name": "Snowy Owlbear Cub",
+  "collection": "Dungeons & Dragons",
+  "category": "games",
+  "file": "dungeons-e-dra-snowy-owlbear-cub-3984.webp",
+  "price": 200
+ },
+ {
+  "id": "dungeons-e-dra-violet-dice-7618",
+  "name": "Violet Dice",
+  "collection": "Dungeons & Dragons",
+  "category": "games",
+  "file": "dungeons-e-dra-violet-dice-7618.webp",
+  "price": 550
+ },
+ {
+  "id": "elements-air-9410",
+  "name": "Air",
+  "collection": "Elements",
+  "category": "fantasia",
+  "file": "elements-air-9410.webp",
+  "price": 350
+ },
+ {
+  "id": "elements-balance-4022",
+  "name": "Balance",
+  "collection": "Elements",
+  "category": "fantasia",
+  "file": "elements-balance-4022.webp",
+  "price": 550
+ },
+ {
+  "id": "elements-earth-9584",
+  "name": "Earth",
+  "collection": "Elements",
+  "category": "fantasia",
+  "file": "elements-earth-9584.webp",
+  "price": 350
+ },
+ {
+  "id": "elements-fire-4001",
+  "name": "Fire",
+  "collection": "Elements",
+  "category": "fantasia",
+  "file": "elements-fire-4001.webp",
+  "price": 350
+ },
+ {
+  "id": "elements-lightning-9526",
+  "name": "Lightning",
+  "collection": "Elements",
+  "category": "fantasia",
+  "file": "elements-lightning-9526.gif",
+  "price": 350
+ },
+ {
+  "id": "elements-water-6923",
+  "name": "Water",
+  "collection": "Elements",
+  "category": "fantasia",
+  "file": "elements-water-6923.webp",
+  "price": 350
+ },
+ {
+  "id": "fall-chestnut-fox-hat-9171",
+  "name": "Chestnut Fox Hat",
+  "collection": "Fall",
+  "category": "festas",
+  "file": "fall-chestnut-fox-hat-9171.webp",
+  "price": 350
+ },
+ {
+  "id": "fall-fall-leaves-1023",
+  "name": "Fall Leaves",
+  "collection": "Fall",
+  "category": "festas",
+  "file": "fall-fall-leaves-1023.webp",
+  "price": 550
+ },
+ {
+  "id": "fall-fox-hat-8141",
+  "name": "Fox Hat",
+  "collection": "Fall",
+  "category": "festas",
+  "file": "fall-fox-hat-8141.webp",
+  "price": 550
+ },
+ {
+  "id": "fall-scarlet-leaves-8595",
+  "name": "Scarlet Leaves",
+  "collection": "Fall",
+  "category": "festas",
+  "file": "fall-scarlet-leaves-8595.webp",
+  "price": 350
+ },
+ {
+  "id": "fall-snow-fox-hat-4482",
+  "name": "Snow Fox Hat",
+  "collection": "Fall",
+  "category": "festas",
+  "file": "fall-snow-fox-hat-4482.webp",
+  "price": 350
+ },
+ {
+  "id": "fall-woodland-leaves-1229",
+  "name": "Woodland Leaves",
+  "collection": "Fall",
+  "category": "festas",
+  "file": "fall-woodland-leaves-1229.webp",
+  "price": 350
+ },
+ {
+  "id": "fall-foragers-gardener-s-friend-6131",
+  "name": "Gardener's Friend",
+  "collection": "Fall Foragers",
+  "category": "festas",
+  "file": "fall-foragers-gardener-s-friend-6131.webp",
+  "price": 800
+ },
+ {
+  "id": "fall-foragers-japanese-maple-1482",
+  "name": "Japanese Maple",
+  "collection": "Fall Foragers",
+  "category": "festas",
+  "file": "fall-foragers-japanese-maple-1482.webp",
+  "price": 800
+ },
+ {
+  "id": "fall-foragers-leafy-loaf-4853",
+  "name": "Leafy Loaf",
+  "collection": "Fall Foragers",
+  "category": "festas",
+  "file": "fall-foragers-leafy-loaf-4853.webp",
+  "price": 550
+ },
+ {
+  "id": "fantastic-4-human-torch-7428",
+  "name": "Human Torch",
+  "collection": "Fantastic 4",
+  "category": "filmes",
+  "file": "fantastic-4-human-torch-7428.webp",
+  "price": 350
+ },
+ {
+  "id": "fantastic-4-invisible-woman-1454",
+  "name": "Invisible Woman",
+  "collection": "Fantastic 4",
+  "category": "filmes",
+  "file": "fantastic-4-invisible-woman-1454.webp",
+  "price": 200
+ },
+ {
+  "id": "fantastic-4-mister-fantastic-7278",
+  "name": "Mister Fantastic",
+  "collection": "Fantastic 4",
+  "category": "filmes",
+  "file": "fantastic-4-mister-fantastic-7278.webp",
+  "price": 350
+ },
+ {
+  "id": "fantastic-4-silver-surfer-9179",
+  "name": "Silver Surfer",
+  "collection": "Fantastic 4",
+  "category": "filmes",
+  "file": "fantastic-4-silver-surfer-9179.webp",
+  "price": 350
+ },
+ {
+  "id": "fantastic-4-the-fantastic-four-7102",
+  "name": "The Fantastic Four",
+  "collection": "Fantastic 4",
+  "category": "filmes",
+  "file": "fantastic-4-the-fantastic-four-7102.webp",
+  "price": 550
+ },
+ {
+  "id": "fantastic-4-the-thing-5691",
+  "name": "The Thing",
+  "collection": "Fantastic 4",
+  "category": "filmes",
+  "file": "fantastic-4-the-thing-5691.webp",
+  "price": 200
+ },
+ {
+  "id": "fantasy-cottage-home-4720",
+  "name": "Cottage Home",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-cottage-home-4720.webp",
+  "price": 550
+ },
+ {
+  "id": "fantasy-crystal-ball-blue-7908",
+  "name": "Crystal Ball (Blue)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-crystal-ball-blue-7908.webp",
+  "price": 550
+ },
+ {
+  "id": "fantasy-crystal-ball-purple-2242",
+  "name": "Crystal Ball (Purple)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-crystal-ball-purple-2242.webp",
+  "price": 550
+ },
+ {
+  "id": "fantasy-defensive-shield-3338",
+  "name": "Defensive Shield",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-defensive-shield-3338.webp",
+  "price": 800
+ },
+ {
+  "id": "fantasy-fairy-sprites-8634",
+  "name": "Fairy Sprites",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-fairy-sprites-8634.webp",
+  "price": 800
+ },
+ {
+  "id": "fantasy-fairy-sprites-blue-6340",
+  "name": "Fairy Sprites (Blue)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-fairy-sprites-blue-6340.webp",
+  "price": 800
+ },
+ {
+  "id": "fantasy-fairy-sprites-pink-3708",
+  "name": "Fairy Sprites (Pink)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-fairy-sprites-pink-3708.webp",
+  "price": 800
+ },
+ {
+  "id": "fantasy-flaming-sword-9455",
+  "name": "Flaming Sword",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-flaming-sword-9455.webp",
+  "price": 800
+ },
+ {
+  "id": "fantasy-glowing-runes-6230",
+  "name": "Glowing Runes",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-glowing-runes-6230.webp",
+  "price": 1200
+ },
+ {
+  "id": "fantasy-magic-portal-blue-9284",
+  "name": "Magic Portal (Blue)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-magic-portal-blue-9284.webp",
+  "price": 550
+ },
+ {
+  "id": "fantasy-magic-portal-purple-4513",
+  "name": "Magic Portal (Purple)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-magic-portal-purple-4513.webp",
+  "price": 550
+ },
+ {
+  "id": "fantasy-magical-potion-6352",
+  "name": "Magical Potion",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-magical-potion-6352.webp",
+  "price": 800
+ },
+ {
+  "id": "fantasy-magical-wand-green-5869",
+  "name": "Magical Wand (Green)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-magical-wand-green-5869.webp",
+  "price": 350
+ },
+ {
+  "id": "fantasy-magical-wand-purple-1234",
+  "name": "Magical Wand (Purple)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-magical-wand-purple-1234.webp",
+  "price": 350
+ },
+ {
+  "id": "fantasy-mooncaps-blue-9968",
+  "name": "Mooncaps (Blue)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-mooncaps-blue-9968.webp",
+  "price": 550
+ },
+ {
+  "id": "fantasy-mooncaps-pink-8418",
+  "name": "Mooncaps (Pink)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-mooncaps-pink-8418.webp",
+  "price": 350
+ },
+ {
+  "id": "fantasy-skull-medallion-0370",
+  "name": "Skull Medallion",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-skull-medallion-0370.webp",
+  "price": 800
+ },
+ {
+  "id": "fantasy-treasure-and-key-4651",
+  "name": "Treasure and Key",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-treasure-and-key-4651.webp",
+  "price": 550
+ },
+ {
+  "id": "fantasy-wizard-hat-blue-9554",
+  "name": "Wizard Hat (Blue)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-wizard-hat-blue-9554.webp",
+  "price": 350
+ },
+ {
+  "id": "fantasy-wizard-hat-purple-3823",
+  "name": "Wizard Hat (Purple)",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-wizard-hat-purple-3823.webp",
+  "price": 350
+ },
+ {
+  "id": "fantasy-wizard-s-staff-8212",
+  "name": "Wizard's Staff",
+  "collection": "Fantasy",
+  "category": "fantasia",
+  "file": "fantasy-wizard-s-staff-8212.webp",
+  "price": 800
+ },
+ {
+  "id": "feelin-retro-feelin-awe-3232",
+  "name": "Feelin' Awe",
+  "collection": "Feelin' Retro",
+  "category": "musica",
+  "file": "feelin-retro-feelin-awe-3232.webp",
+  "price": 200
+ },
+ {
+  "id": "feelin-retro-feelin-nervous-0872",
+  "name": "Feelin' Nervous",
+  "collection": "Feelin' Retro",
+  "category": "musica",
+  "file": "feelin-retro-feelin-nervous-0872.webp",
+  "price": 200
+ },
+ {
+  "id": "feelin-retro-feelin-panic-1823",
+  "name": "Feelin' Panic",
+  "collection": "Feelin' Retro",
+  "category": "musica",
+  "file": "feelin-retro-feelin-panic-1823.webp",
+  "price": 350
+ },
+ {
+  "id": "feelin-retro-feelin-scrumptious-7347",
+  "name": "Feelin' Scrumptious",
+  "collection": "Feelin' Retro",
+  "category": "musica",
+  "file": "feelin-retro-feelin-scrumptious-7347.webp",
+  "price": 200
+ },
+ {
+  "id": "feeling-lucky-lucky-era-0365",
+  "name": "Lucky Era",
+  "collection": "Feeling Lucky",
+  "category": "desenhos",
+  "file": "feeling-lucky-lucky-era-0365.webp",
+  "price": 550
+ },
+ {
+  "id": "fin-shark-attack-1452",
+  "name": "Shark Attack",
+  "collection": "Fin",
+  "category": "desenhos",
+  "file": "fin-shark-attack-1452.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-drifting-glow-radioactive-2002",
+  "name": "Drifting Glow (Radioactive)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-drifting-glow-radioactive-2002.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-drifting-glow-sunset-2003",
+  "name": "Drifting Glow (Sunset)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-drifting-glow-sunset-2003.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-drifting-glow-twilight-2004",
+  "name": "Drifting Glow (Twilight)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-drifting-glow-twilight-2004.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-electric-aura-icy-5390",
+  "name": "Electric Aura (Icy)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-electric-aura-icy-5390.webp",
+  "price": 350
+ },
+ {
+  "id": "flux-electric-aura-quartz-5391",
+  "name": "Electric Aura (Quartz)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-electric-aura-quartz-5391.webp",
+  "price": 350
+ },
+ {
+  "id": "flux-electric-aura-thistle-5392",
+  "name": "Electric Aura (Thistle)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-electric-aura-thistle-5392.webp",
+  "price": 350
+ },
+ {
+  "id": "flux-neon-glow-amethyst-5337",
+  "name": "Neon Glow (Amethyst)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-neon-glow-amethyst-5337.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-neon-glow-aquamarine-5331",
+  "name": "Neon Glow (Aquamarine)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-neon-glow-aquamarine-5331.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-neon-glow-emerald-5332",
+  "name": "Neon Glow (Emerald)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-neon-glow-emerald-5332.webp",
+  "price": 350
+ },
+ {
+  "id": "flux-neon-glow-kunzite-5333",
+  "name": "Neon Glow (Kunzite)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-neon-glow-kunzite-5333.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-neon-glow-peridot-5334",
+  "name": "Neon Glow (Peridot)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-neon-glow-peridot-5334.webp",
+  "price": 350
+ },
+ {
+  "id": "flux-neon-glow-ruby-5335",
+  "name": "Neon Glow (Ruby)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-neon-glow-ruby-5335.webp",
+  "price": 350
+ },
+ {
+  "id": "flux-neon-glow-sapphire-5336",
+  "name": "Neon Glow (Sapphire)",
+  "collection": "Flux",
+  "category": "neon",
+  "file": "flux-neon-glow-sapphire-5336.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-vol-2-ambient-ripples-arctic-5868",
+  "name": "Ambient Ripples (Arctic)",
+  "collection": "Flux Vol. 2",
+  "category": "neon",
+  "file": "flux-vol-2-ambient-ripples-arctic-5868.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-vol-2-ambient-ripples-bubbleg-9040",
+  "name": "Ambient Ripples (Bubblegum)",
+  "collection": "Flux Vol. 2",
+  "category": "neon",
+  "file": "flux-vol-2-ambient-ripples-bubbleg-9040.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-vol-2-ambient-ripples-golden-8777",
+  "name": "Ambient Ripples (Golden)",
+  "collection": "Flux Vol. 2",
+  "category": "neon",
+  "file": "flux-vol-2-ambient-ripples-golden-8777.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-vol-2-ambient-ripples-lavende-4910",
+  "name": "Ambient Ripples (Lavender)",
+  "collection": "Flux Vol. 2",
+  "category": "neon",
+  "file": "flux-vol-2-ambient-ripples-lavende-4910.webp",
+  "price": 550
+ },
+ {
+  "id": "flux-vol-2-cycling-lights-iridesce-2936",
+  "name": "Cycling Lights (Iridescent)",
+  "collection": "Flux Vol. 2",
+  "category": "neon",
+  "file": "flux-vol-2-cycling-lights-iridesce-2936.webp",
+  "price": 350
+ },
+ {
+  "id": "flux-vol-2-cycling-lights-rgb-2937",
+  "name": "Cycling Lights (RGB)",
+  "collection": "Flux Vol. 2",
+  "category": "neon",
+  "file": "flux-vol-2-cycling-lights-rgb-2937.gif",
+  "price": 350
+ },
+ {
+  "id": "flux-vol-2-cycling-lights-vaporwav-2938",
+  "name": "Cycling Lights (Vaporwave)",
+  "collection": "Flux Vol. 2",
+  "category": "neon",
+  "file": "flux-vol-2-cycling-lights-vaporwav-2938.gif",
+  "price": 350
+ },
+ {
+  "id": "fruitables-bananabelle-7243",
+  "name": "Bananabelle",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-bananabelle-7243.webp",
+  "price": 200
+ },
+ {
+  "id": "fruitables-berry-cute-8926",
+  "name": "Berry Cute",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-berry-cute-8926.webp",
+  "price": 550
+ },
+ {
+  "id": "fruitables-cherry-cream-4644",
+  "name": "Cherry Cream",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-cherry-cream-4644.webp",
+  "price": 200
+ },
+ {
+  "id": "fruitables-clementina-9860",
+  "name": "Clementina",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-clementina-9860.webp",
+  "price": 200
+ },
+ {
+  "id": "fruitables-ichi-nyan-2712",
+  "name": "Ichi-Nyan",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-ichi-nyan-2712.webp",
+  "price": 350
+ },
+ {
+  "id": "fruitables-lemonette-6567",
+  "name": "Lemonette",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-lemonette-6567.webp",
+  "price": 200
+ },
+ {
+  "id": "fruitables-melonie-8888",
+  "name": "Melonie",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-melonie-8888.webp",
+  "price": 350
+ },
+ {
+  "id": "fruitables-strawbelline-4087",
+  "name": "Strawbelline",
+  "collection": "Fruitables",
+  "category": "fofo",
+  "file": "fruitables-strawbelline-4087.webp",
+  "price": 350
+ },
+ {
+  "id": "galaxy-astronaut-helmet-8687",
+  "name": "Astronaut Helmet",
+  "collection": "Galaxy",
+  "category": "espaco",
+  "file": "galaxy-astronaut-helmet-8687.webp",
+  "price": 350
+ },
+ {
+  "id": "galaxy-black-hole-5906",
+  "name": "Black Hole",
+  "collection": "Galaxy",
+  "category": "espaco",
+  "file": "galaxy-black-hole-5906.webp",
+  "price": 550
+ },
+ {
+  "id": "galaxy-constellations-6162",
+  "name": "Constellations",
+  "collection": "Galaxy",
+  "category": "espaco",
+  "file": "galaxy-constellations-6162.gif",
+  "price": 550
+ },
+ {
+  "id": "galaxy-solar-orbit-6560",
+  "name": "Solar Orbit",
+  "collection": "Galaxy",
+  "category": "espaco",
+  "file": "galaxy-solar-orbit-6560.webp",
+  "price": 550
+ },
+ {
+  "id": "galaxy-stardust-8937",
+  "name": "Stardust",
+  "collection": "Galaxy",
+  "category": "espaco",
+  "file": "galaxy-stardust-8937.webp",
+  "price": 550
+ },
+ {
+  "id": "galaxy-ufo-3028",
+  "name": "UFO",
+  "collection": "Galaxy",
+  "category": "espaco",
+  "file": "galaxy-ufo-3028.webp",
+  "price": 200
+ },
+ {
+  "id": "ggez-copium-9665",
+  "name": "Copium",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-copium-9665.webp",
+  "price": 550
+ },
+ {
+  "id": "ggez-ggez-5583",
+  "name": "GGEZ",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-ggez-5583.webp",
+  "price": 200
+ },
+ {
+  "id": "ggez-git-gud-4042",
+  "name": "Git Gud",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-git-gud-4042.webp",
+  "price": 200
+ },
+ {
+  "id": "ggez-grass-toucher-5666",
+  "name": "Grass Toucher",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-grass-toucher-5666.webp",
+  "price": 350
+ },
+ {
+  "id": "ggez-press-f-black-4956",
+  "name": "Press F (Black)",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-press-f-black-4956.webp",
+  "price": 200
+ },
+ {
+  "id": "ggez-press-f-white-8950",
+  "name": "Press F (White)",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-press-f-white-8950.webp",
+  "price": 350
+ },
+ {
+  "id": "ggez-questionable-7114",
+  "name": "Questionable",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-questionable-7114.webp",
+  "price": 200
+ },
+ {
+  "id": "ggez-trash-4107",
+  "name": "Trash",
+  "collection": "GGEZ",
+  "category": "games",
+  "file": "ggez-trash-4107.webp",
+  "price": 200
+ },
+ {
+  "id": "gooooal-match-day-1866",
+  "name": "Match Day",
+  "collection": "Gooooal!",
+  "category": "games",
+  "file": "gooooal-match-day-1866.webp",
+  "price": 550
+ },
+ {
+  "id": "gooooal-penalty-red-card-4399",
+  "name": "Penalty (Red Card)",
+  "collection": "Gooooal!",
+  "category": "games",
+  "file": "gooooal-penalty-red-card-4399.webp",
+  "price": 350
+ },
+ {
+  "id": "gooooal-penalty-yellow-card-8881",
+  "name": "Penalty (Yellow Card)",
+  "collection": "Gooooal!",
+  "category": "games",
+  "file": "gooooal-penalty-yellow-card-8881.webp",
+  "price": 350
+ },
+ {
+  "id": "gothica-amethyst-choker-8222",
+  "name": "Amethyst Choker",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-amethyst-choker-8222.webp",
+  "price": 200
+ },
+ {
+  "id": "gothica-dark-roses-black-4185",
+  "name": "Dark Roses (Black)",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-dark-roses-black-4185.webp",
+  "price": 800
+ },
+ {
+  "id": "gothica-dark-roses-blue-6143",
+  "name": "Dark Roses (Blue)",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-dark-roses-blue-6143.webp",
+  "price": 800
+ },
+ {
+  "id": "gothica-dark-roses-nightshade-6014",
+  "name": "Dark Roses (Nightshade)",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-dark-roses-nightshade-6014.webp",
+  "price": 800
+ },
+ {
+  "id": "gothica-dark-roses-white-1775",
+  "name": "Dark Roses (White)",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-dark-roses-white-1775.webp",
+  "price": 800
+ },
+ {
+  "id": "gothica-fallen-angel-black-7888",
+  "name": "Fallen Angel (Black)",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-fallen-angel-black-7888.webp",
+  "price": 550
+ },
+ {
+  "id": "gothica-fallen-angel-nightshade-3345",
+  "name": "Fallen Angel (Nightshade)",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-fallen-angel-nightshade-3345.webp",
+  "price": 550
+ },
+ {
+  "id": "gothica-fallen-angel-white-1560",
+  "name": "Fallen Angel (White)",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-fallen-angel-white-1560.webp",
+  "price": 550
+ },
+ {
+  "id": "gothica-he-bat-6542",
+  "name": "He-Bat",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-he-bat-6542.webp",
+  "price": 550
+ },
+ {
+  "id": "gothica-she-bat-0656",
+  "name": "She-Bat",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-she-bat-0656.webp",
+  "price": 550
+ },
+ {
+  "id": "gothica-victorian-lace-8128",
+  "name": "Victorian Lace",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-victorian-lace-8128.webp",
+  "price": 550
+ },
+ {
+  "id": "gothica-widow-s-hat-5035",
+  "name": "Widow's Hat",
+  "collection": "Gothica",
+  "category": "terror",
+  "file": "gothica-widow-s-hat-5035.webp",
+  "price": 550
+ },
+ {
+  "id": "hello-kitty-an-chococat-1909",
+  "name": "Chococat",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-chococat-1909.webp",
+  "price": 350
+ },
+ {
+  "id": "hello-kitty-an-cinnamoroll-5174",
+  "name": "Cinnamoroll",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-cinnamoroll-5174.webp",
+  "price": 350
+ },
+ {
+  "id": "hello-kitty-an-hello-kitty-7266",
+  "name": "Hello Kitty",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-hello-kitty-7266.webp",
+  "price": 350
+ },
+ {
+  "id": "hello-kitty-an-keroppi-4432",
+  "name": "Keroppi",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-keroppi-4432.webp",
+  "price": 550
+ },
+ {
+  "id": "hello-kitty-an-kuromi-6303",
+  "name": "Kuromi",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-kuromi-6303.webp",
+  "price": 350
+ },
+ {
+  "id": "hello-kitty-an-littletwinstars-0101",
+  "name": "LittleTwinStars",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-littletwinstars-0101.webp",
+  "price": 550
+ },
+ {
+  "id": "hello-kitty-an-my-melody-1816",
+  "name": "My Melody",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-my-melody-1816.webp",
+  "price": 350
+ },
+ {
+  "id": "hello-kitty-an-pochacco-1062",
+  "name": "Pochacco",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-pochacco-1062.webp",
+  "price": 350
+ },
+ {
+  "id": "hello-kitty-an-pompompurin-9300",
+  "name": "Pompompurin",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-pompompurin-9300.webp",
+  "price": 350
+ },
+ {
+  "id": "hello-kitty-an-tuxedosam-5712",
+  "name": "Tuxedosam",
+  "collection": "Hello Kitty and Friends",
+  "category": "fofo",
+  "file": "hello-kitty-an-tuxedosam-5712.webp",
+  "price": 350
+ },
+ {
+  "id": "insomnia-head-in-the-clouds-5983",
+  "name": "Head In the Clouds",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-head-in-the-clouds-5983.webp",
+  "price": 350
+ },
+ {
+  "id": "insomnia-head-in-the-clouds-sunset-9809",
+  "name": "Head In the Clouds (Sunset)",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-head-in-the-clouds-sunset-9809.webp",
+  "price": 350
+ },
+ {
+  "id": "insomnia-lava-blobs-7653",
+  "name": "Lava Blobs",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-lava-blobs-7653.webp",
+  "price": 550
+ },
+ {
+  "id": "insomnia-lava-blobs-blue-9181",
+  "name": "Lava Blobs (Blue)",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-lava-blobs-blue-9181.webp",
+  "price": 550
+ },
+ {
+  "id": "insomnia-lava-blobs-pink-2637",
+  "name": "Lava Blobs (Pink)",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-lava-blobs-pink-2637.webp",
+  "price": 550
+ },
+ {
+  "id": "insomnia-lava-blobs-slime-4527",
+  "name": "Lava Blobs (Slime)",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-lava-blobs-slime-4527.webp",
+  "price": 350
+ },
+ {
+  "id": "insomnia-luminescent-lotus-4727",
+  "name": "Luminescent Lotus",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-luminescent-lotus-4727.webp",
+  "price": 200
+ },
+ {
+  "id": "insomnia-mirage-5954",
+  "name": "Mirage",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-mirage-5954.webp",
+  "price": 550
+ },
+ {
+  "id": "insomnia-mirage-nightshade-1526",
+  "name": "Mirage (Nightshade)",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-mirage-nightshade-1526.webp",
+  "price": 550
+ },
+ {
+  "id": "insomnia-mirage-twilight-9012",
+  "name": "Mirage (Twilight)",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-mirage-twilight-9012.gif",
+  "price": 550
+ },
+ {
+  "id": "insomnia-mirage-void-1516",
+  "name": "Mirage (Void)",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-mirage-void-1516.webp",
+  "price": 550
+ },
+ {
+  "id": "insomnia-starlight-whales-4426",
+  "name": "Starlight Whales",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-starlight-whales-4426.webp",
+  "price": 350
+ },
+ {
+  "id": "insomnia-woolgathering-8645",
+  "name": "Woolgathering",
+  "collection": "Insomnia",
+  "category": "terror",
+  "file": "insomnia-woolgathering-8645.webp",
+  "price": 550
+ },
+ {
+  "id": "it-s-gametime-game-day-9115",
+  "name": "Game Day",
+  "collection": "It's Gametime",
+  "category": "games",
+  "file": "it-s-gametime-game-day-9115.webp",
+  "price": 200
+ },
+ {
+  "id": "it-s-gametime-go-sports-4628",
+  "name": "Go Sports!",
+  "collection": "It's Gametime",
+  "category": "games",
+  "file": "it-s-gametime-go-sports-4628.webp",
+  "price": 350
+ },
+ {
+  "id": "it-s-showtime-lights-camera-action-5012",
+  "name": "Lights, Camera, Action! (Orange)",
+  "collection": "It's Showtime",
+  "category": "musica",
+  "file": "it-s-showtime-lights-camera-action-5012.webp",
+  "price": 800
+ },
+ {
+  "id": "it-s-showtime-lights-camera-action-2990",
+  "name": "Lights, Camera, Action! (Teal)",
+  "collection": "It's Showtime",
+  "category": "musica",
+  "file": "it-s-showtime-lights-camera-action-2990.webp",
+  "price": 550
+ },
+ {
+  "id": "jennie-ruby-hearts-9144",
+  "name": "Ruby Hearts",
+  "collection": "JENNIE",
+  "category": "musica",
+  "file": "jennie-ruby-hearts-9144.webp",
+  "price": 550
+ },
+ {
+  "id": "jujutsu-kaisen-kento-nanami-3184",
+  "name": "Kento Nanami",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-kento-nanami-3184.webp",
+  "price": 350
+ },
+ {
+  "id": "jujutsu-kaisen-mahito-7715",
+  "name": "Mahito",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-mahito-7715.webp",
+  "price": 550
+ },
+ {
+  "id": "jujutsu-kaisen-megumi-fushiguro-8436",
+  "name": "Megumi Fushiguro",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-megumi-fushiguro-8436.webp",
+  "price": 350
+ },
+ {
+  "id": "jujutsu-kaisen-nobara-kugisaki-8666",
+  "name": "Nobara Kugisaki",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-nobara-kugisaki-8666.webp",
+  "price": 350
+ },
+ {
+  "id": "jujutsu-kaisen-ryomen-sukuna-7596",
+  "name": "Ryomen Sukuna",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-ryomen-sukuna-7596.webp",
+  "price": 350
+ },
+ {
+  "id": "jujutsu-kaisen-satoru-gojo-2946",
+  "name": "Satoru Gojo",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-satoru-gojo-2946.webp",
+  "price": 550
+ },
+ {
+  "id": "jujutsu-kaisen-satoru-s-unlimited-2436",
+  "name": "Satoru's Unlimited Void",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-satoru-s-unlimited-2436.webp",
+  "price": 550
+ },
+ {
+  "id": "jujutsu-kaisen-suguru-geto-7853",
+  "name": "Suguru Geto",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-suguru-geto-7853.webp",
+  "price": 350
+ },
+ {
+  "id": "jujutsu-kaisen-sukuna-s-slashes-8120",
+  "name": "Sukuna's Slashes",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-sukuna-s-slashes-8120.webp",
+  "price": 350
+ },
+ {
+  "id": "jujutsu-kaisen-yuji-itadori-8268",
+  "name": "Yuji Itadori",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-yuji-itadori-8268.webp",
+  "price": 350
+ },
+ {
+  "id": "jujutsu-kaisen-yuji-s-black-flash-2298",
+  "name": "Yuji's Black Flash",
+  "collection": "Jujutsu Kaisen",
+  "category": "anime",
+  "file": "jujutsu-kaisen-yuji-s-black-flash-2298.webp",
+  "price": 350
+ },
+ {
+  "id": "kawaii-mode-bloomling-0695",
+  "name": "Bloomling",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-bloomling-0695.webp",
+  "price": 200
+ },
+ {
+  "id": "kawaii-mode-bubble-tea-7478",
+  "name": "Bubble Tea",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-bubble-tea-7478.webp",
+  "price": 800
+ },
+ {
+  "id": "kawaii-mode-bunny-zzzs-3252",
+  "name": "Bunny Zzzs",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-bunny-zzzs-3252.webp",
+  "price": 550
+ },
+ {
+  "id": "kawaii-mode-cat-ear-headset-1726",
+  "name": "Cat Ear Headset",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-cat-ear-headset-1726.webp",
+  "price": 350
+ },
+ {
+  "id": "kawaii-mode-hex-lights-2371",
+  "name": "Hex Lights",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-hex-lights-2371.webp",
+  "price": 350
+ },
+ {
+  "id": "kawaii-mode-neon-nibbles-4996",
+  "name": "Neon Nibbles",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-neon-nibbles-4996.webp",
+  "price": 550
+ },
+ {
+  "id": "kawaii-mode-sproutling-9024",
+  "name": "Sproutling",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-sproutling-9024.webp",
+  "price": 200
+ },
+ {
+  "id": "kawaii-mode-uwu-xp-6608",
+  "name": "UwU XP",
+  "collection": "Kawaii Mode",
+  "category": "fofo",
+  "file": "kawaii-mode-uwu-xp-6608.webp",
+  "price": 200
+ },
+ {
+  "id": "lofi-girl-cozy-post-it-3074",
+  "name": "Cozy Post-It",
+  "collection": "Lofi Girl",
+  "category": "fofo",
+  "file": "lofi-girl-cozy-post-it-3074.webp",
+  "price": 550
+ },
+ {
+  "id": "lofi-girl-cozy-post-it-festive-2997",
+  "name": "Cozy Post-It (Festive)",
+  "collection": "Lofi Girl",
+  "category": "fofo",
+  "file": "lofi-girl-cozy-post-it-festive-2997.webp",
+  "price": 550
+ },
+ {
+  "id": "lofi-girl-group-hug-2898",
+  "name": "Group Hug",
+  "collection": "Lofi Girl",
+  "category": "fofo",
+  "file": "lofi-girl-group-hug-2898.webp",
+  "price": 350
+ },
+ {
+  "id": "lofi-girl-lofi-girl-outfit-0874",
+  "name": "Lofi Girl Outfit",
+  "collection": "Lofi Girl",
+  "category": "fofo",
+  "file": "lofi-girl-lofi-girl-outfit-0874.webp",
+  "price": 550
+ },
+ {
+  "id": "lofi-girl-playful-lofi-cat-6729",
+  "name": "Playful Lofi Cat",
+  "collection": "Lofi Girl",
+  "category": "fofo",
+  "file": "lofi-girl-playful-lofi-cat-6729.webp",
+  "price": 350
+ },
+ {
+  "id": "lofi-girl-sleepy-chilledcow-6877",
+  "name": "Sleepy ChilledCow",
+  "collection": "Lofi Girl",
+  "category": "fofo",
+  "file": "lofi-girl-sleepy-chilledcow-6877.webp",
+  "price": 350
+ },
+ {
+  "id": "lofi-girl-study-session-6984",
+  "name": "Study Session",
+  "collection": "Lofi Girl",
+  "category": "fofo",
+  "file": "lofi-girl-study-session-6984.webp",
+  "price": 350
+ },
+ {
+  "id": "lofi-vibes-chromawave-0965",
+  "name": "Chromawave",
+  "collection": "Lofi Vibes",
+  "category": "fofo",
+  "file": "lofi-vibes-chromawave-0965.webp",
+  "price": 550
+ },
+ {
+  "id": "lofi-vibes-cozy-cat-7765",
+  "name": "Cozy Cat",
+  "collection": "Lofi Vibes",
+  "category": "fofo",
+  "file": "lofi-vibes-cozy-cat-7765.webp",
+  "price": 200
+ },
+ {
+  "id": "lofi-vibes-cozy-headphones-8707",
+  "name": "Cozy Headphones",
+  "collection": "Lofi Vibes",
+  "category": "fofo",
+  "file": "lofi-vibes-cozy-headphones-8707.webp",
+  "price": 350
+ },
+ {
+  "id": "lofi-vibes-doodling-0530",
+  "name": "Doodling",
+  "collection": "Lofi Vibes",
+  "category": "fofo",
+  "file": "lofi-vibes-doodling-0530.webp",
+  "price": 550
+ },
+ {
+  "id": "lofi-vibes-oasis-3242",
+  "name": "Oasis",
+  "collection": "Lofi Vibes",
+  "category": "fofo",
+  "file": "lofi-vibes-oasis-3242.webp",
+  "price": 550
+ },
+ {
+  "id": "lofi-vibes-rainy-mood-6796",
+  "name": "Rainy Mood",
+  "collection": "Lofi Vibes",
+  "category": "fofo",
+  "file": "lofi-vibes-rainy-mood-6796.webp",
+  "price": 550
+ },
+ {
+  "id": "love-xp-angel-headphones-1513",
+  "name": "Angel Headphones",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-angel-headphones-1513.webp",
+  "price": 550
+ },
+ {
+  "id": "love-xp-cutesy-bow-0647",
+  "name": "Cutesy Bow",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-cutesy-bow-0647.webp",
+  "price": 350
+ },
+ {
+  "id": "love-xp-devil-headphones-0099",
+  "name": "Devil Headphones",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-devil-headphones-0099.webp",
+  "price": 550
+ },
+ {
+  "id": "love-xp-heartbreaker-6982",
+  "name": "Heartbreaker",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-heartbreaker-6982.webp",
+  "price": 550
+ },
+ {
+  "id": "love-xp-hunny-bunnies-0319",
+  "name": "Hunny Bunnies",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-hunny-bunnies-0319.webp",
+  "price": 550
+ },
+ {
+  "id": "love-xp-lil-stinker-0698",
+  "name": "Lil Stinker",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-lil-stinker-0698.webp",
+  "price": 200
+ },
+ {
+  "id": "love-xp-lone-wolf-7723",
+  "name": "Lone Wolf",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-lone-wolf-7723.webp",
+  "price": 550
+ },
+ {
+  "id": "love-xp-sweetheart-4121",
+  "name": "Sweetheart",
+  "collection": "LOVE XP",
+  "category": "festas",
+  "file": "love-xp-sweetheart-4121.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-eclipse-astral-aura-0990",
+  "name": "Astral Aura",
+  "collection": "Lunar Eclipse",
+  "category": "espaco",
+  "file": "lunar-eclipse-astral-aura-0990.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-eclipse-liquid-moon-3061",
+  "name": "Liquid Moon",
+  "collection": "Lunar Eclipse",
+  "category": "espaco",
+  "file": "lunar-eclipse-liquid-moon-3061.webp",
+  "price": 350
+ },
+ {
+  "id": "lunar-eclipse-luna-moths-5565",
+  "name": "Luna Moths",
+  "collection": "Lunar Eclipse",
+  "category": "espaco",
+  "file": "lunar-eclipse-luna-moths-5565.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-eclipse-lunar-flowers-3900",
+  "name": "Lunar Flowers",
+  "collection": "Lunar Eclipse",
+  "category": "espaco",
+  "file": "lunar-eclipse-lunar-flowers-3900.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-eclipse-moonlit-charms-1328",
+  "name": "Moonlit Charms",
+  "collection": "Lunar Eclipse",
+  "category": "espaco",
+  "file": "lunar-eclipse-moonlit-charms-1328.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-eclipse-starlight-tiara-0963",
+  "name": "Starlight Tiara",
+  "collection": "Lunar Eclipse",
+  "category": "espaco",
+  "file": "lunar-eclipse-starlight-tiara-0963.gif",
+  "price": 550
+ },
+ {
+  "id": "lunar-new-year-dragon-s-smile-5984",
+  "name": "Dragon's Smile",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-dragon-s-smile-5984.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-new-year-fan-flourish-1043",
+  "name": "Fan Flourish",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-fan-flourish-1043.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-new-year-firecrackers-8206",
+  "name": "Firecrackers",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-firecrackers-8206.webp",
+  "price": 350
+ },
+ {
+  "id": "lunar-new-year-koi-pond-2184",
+  "name": "Koi Pond",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-koi-pond-2184.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-new-year-lotus-flower-3170",
+  "name": "Lotus Flower",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-lotus-flower-3170.webp",
+  "price": 350
+ },
+ {
+  "id": "lunar-new-year-lucky-envelopes-0323",
+  "name": "Lucky Envelopes",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-lucky-envelopes-0323.webp",
+  "price": 350
+ },
+ {
+  "id": "lunar-new-year-lunar-lanterns-6846",
+  "name": "Lunar Lanterns",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-lunar-lanterns-6846.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-new-year-red-lantern-8975",
+  "name": "Red Lantern",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-red-lantern-8975.webp",
+  "price": 550
+ },
+ {
+  "id": "lunar-new-year-snake-s-hug-9658",
+  "name": "Snake's Hug",
+  "collection": "Lunar New Year",
+  "category": "festas",
+  "file": "lunar-new-year-snake-s-hug-9658.webp",
+  "price": 200
+ },
+ {
+  "id": "magic-the-gath-black-mana-1342",
+  "name": "Black Mana",
+  "collection": "Magic: The Gathering",
+  "category": "games",
+  "file": "magic-the-gath-black-mana-1342.webp",
+  "price": 550
+ },
+ {
+  "id": "magic-the-gath-blue-mana-9773",
+  "name": "Blue Mana",
+  "collection": "Magic: The Gathering",
+  "category": "games",
+  "file": "magic-the-gath-blue-mana-9773.webp",
+  "price": 550
+ },
+ {
+  "id": "magic-the-gath-green-mana-4355",
+  "name": "Green Mana",
+  "collection": "Magic: The Gathering",
+  "category": "games",
+  "file": "magic-the-gath-green-mana-4355.webp",
+  "price": 550
+ },
+ {
+  "id": "magic-the-gath-red-mana-2776",
+  "name": "Red Mana",
+  "collection": "Magic: The Gathering",
+  "category": "games",
+  "file": "magic-the-gath-red-mana-2776.webp",
+  "price": 550
+ },
+ {
+  "id": "magic-the-gath-white-mana-8202",
+  "name": "White Mana",
+  "collection": "Magic: The Gathering",
+  "category": "games",
+  "file": "magic-the-gath-white-mana-8202.webp",
+  "price": 550
+ },
+ {
+  "id": "mermaid-melodi-dancing-dolphins-7290",
+  "name": "Dancing Dolphins",
+  "collection": "Mermaid Melodies",
+  "category": "fantasia",
+  "file": "mermaid-melodi-dancing-dolphins-7290.webp",
+  "price": 350
+ },
+ {
+  "id": "mermaid-melodi-rainbow-haze-4179",
+  "name": "Rainbow Haze",
+  "collection": "Mermaid Melodies",
+  "category": "fantasia",
+  "file": "mermaid-melodi-rainbow-haze-4179.gif",
+  "price": 550
+ },
+ {
+  "id": "mermaid-melodi-rainbow-pearls-1646",
+  "name": "Rainbow Pearls",
+  "collection": "Mermaid Melodies",
+  "category": "fantasia",
+  "file": "mermaid-melodi-rainbow-pearls-1646.webp",
+  "price": 550
+ },
+ {
+  "id": "mickey-e-frien-daisy-headband-9609",
+  "name": "Daisy Headband",
+  "collection": "Mickey & Friends",
+  "category": "disney",
+  "file": "mickey-e-frien-daisy-headband-9609.webp",
+  "price": 350
+ },
+ {
+  "id": "mickey-e-frien-donald-headband-1055",
+  "name": "Donald Headband",
+  "collection": "Mickey & Friends",
+  "category": "disney",
+  "file": "mickey-e-frien-donald-headband-1055.webp",
+  "price": 350
+ },
+ {
+  "id": "mickey-e-frien-goofy-ear-headband-9683",
+  "name": "Goofy Ear Headband",
+  "collection": "Mickey & Friends",
+  "category": "disney",
+  "file": "mickey-e-frien-goofy-ear-headband-9683.webp",
+  "price": 550
+ },
+ {
+  "id": "mickey-e-frien-mickey-ear-headband-9910",
+  "name": "Mickey Ear Headband",
+  "collection": "Mickey & Friends",
+  "category": "disney",
+  "file": "mickey-e-frien-mickey-ear-headband-9910.webp",
+  "price": 200
+ },
+ {
+  "id": "mickey-e-frien-minnie-ear-headband-3340",
+  "name": "Minnie Ear Headband",
+  "collection": "Mickey & Friends",
+  "category": "disney",
+  "file": "mickey-e-frien-minnie-ear-headband-3340.webp",
+  "price": 200
+ },
+ {
+  "id": "mickey-e-frien-pluto-hat-8426",
+  "name": "Pluto Hat",
+  "collection": "Mickey & Friends",
+  "category": "disney",
+  "file": "mickey-e-frien-pluto-hat-8426.webp",
+  "price": 550
+ },
+ {
+  "id": "mood-clappy-feet-6489",
+  "name": "Clappy Feet",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-clappy-feet-6489.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-clappy-feet-dark-9612",
+  "name": "Clappy Feet (Dark)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-clappy-feet-dark-9612.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-clappy-feet-light-9581",
+  "name": "Clappy Feet (Light)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-clappy-feet-light-9581.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-clappy-feet-medium-3209",
+  "name": "Clappy Feet (Medium)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-clappy-feet-medium-3209.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-cruisin-for-a-bruisin-4806",
+  "name": "Cruisin' for a Bruisin'",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-cruisin-for-a-bruisin-4806.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-cruisin-for-a-bruisin-dark-2125",
+  "name": "Cruisin' for a Bruisin' (Dark)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-cruisin-for-a-bruisin-dark-2125.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-cruisin-for-a-bruisin-light-3600",
+  "name": "Cruisin' for a Bruisin' (Light)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-cruisin-for-a-bruisin-light-3600.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-cruisin-for-a-bruisin-medium-8360",
+  "name": "Cruisin' for a Bruisin' (Medium)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-cruisin-for-a-bruisin-medium-8360.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-food-for-thought-5999",
+  "name": "Food for Thought",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-food-for-thought-5999.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-k-heart-8075",
+  "name": "K-Heart",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-k-heart-8075.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-k-heart-dark-0483",
+  "name": "K-Heart (Dark)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-k-heart-dark-0483.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-k-heart-light-3652",
+  "name": "K-Heart (Light)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-k-heart-light-3652.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-k-heart-medium-2955",
+  "name": "K-Heart (Medium)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-k-heart-medium-2955.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-keyboard-warrior-8132",
+  "name": "Keyboard Warrior",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-keyboard-warrior-8132.webp",
+  "price": 350
+ },
+ {
+  "id": "mood-keyboard-warrior-dark-9284",
+  "name": "Keyboard Warrior (Dark)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-keyboard-warrior-dark-9284.webp",
+  "price": 350
+ },
+ {
+  "id": "mood-keyboard-warrior-light-4123",
+  "name": "Keyboard Warrior (Light)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-keyboard-warrior-light-4123.webp",
+  "price": 350
+ },
+ {
+  "id": "mood-keyboard-warrior-medium-0558",
+  "name": "Keyboard Warrior (Medium)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-keyboard-warrior-medium-0558.webp",
+  "price": 350
+ },
+ {
+  "id": "mood-nani-3626",
+  "name": "Nani_!",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-nani-3626.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-seeing-stars-2477",
+  "name": "Seeing Stars",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-seeing-stars-2477.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-seeing-stars-blue-9524",
+  "name": "Seeing Stars (Blue)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-seeing-stars-blue-9524.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-seeing-stars-pink-9278",
+  "name": "Seeing Stars (Pink)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-seeing-stars-pink-9278.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-slay-6097",
+  "name": "Slay",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-slay-6097.webp",
+  "price": 350
+ },
+ {
+  "id": "mood-slay-dark-8168",
+  "name": "Slay (Dark)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-slay-dark-8168.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-slay-light-1984",
+  "name": "Slay (Light)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-slay-light-1984.webp",
+  "price": 350
+ },
+ {
+  "id": "mood-slay-medium-8670",
+  "name": "Slay (Medium)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-slay-medium-8670.webp",
+  "price": 350
+ },
+ {
+  "id": "mood-umm-actually-0544",
+  "name": "Umm, Actually",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-umm-actually-0544.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-umm-actually-dark-7200",
+  "name": "Umm, Actually (Dark)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-umm-actually-dark-7200.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-umm-actually-light-5645",
+  "name": "Umm, Actually (Light)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-umm-actually-light-5645.webp",
+  "price": 200
+ },
+ {
+  "id": "mood-umm-actually-medium-6238",
+  "name": "Umm, Actually (Medium)",
+  "collection": "Mood",
+  "category": "musica",
+  "file": "mood-umm-actually-medium-6238.webp",
+  "price": 200
+ },
+ {
+  "id": "my-hero-academ-all-might-9204",
+  "name": "All Might",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-all-might-9204.webp",
+  "price": 550
+ },
+ {
+  "id": "my-hero-academ-endeavor-0368",
+  "name": "Endeavor",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-endeavor-0368.webp",
+  "price": 550
+ },
+ {
+  "id": "my-hero-academ-hawks-7705",
+  "name": "Hawks",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-hawks-7705.webp",
+  "price": 550
+ },
+ {
+  "id": "my-hero-academ-izuku-midoriya-5744",
+  "name": "Izuku Midoriya",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-izuku-midoriya-5744.webp",
+  "price": 200
+ },
+ {
+  "id": "my-hero-academ-katsuki-bakugo-7393",
+  "name": "Katsuki Bakugo",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-katsuki-bakugo-7393.webp",
+  "price": 550
+ },
+ {
+  "id": "my-hero-academ-ochaco-uraraka-7388",
+  "name": "Ochaco Uraraka",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-ochaco-uraraka-7388.webp",
+  "price": 350
+ },
+ {
+  "id": "my-hero-academ-shoto-todoroki-8869",
+  "name": "Shoto Todoroki",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-shoto-todoroki-8869.webp",
+  "price": 350
+ },
+ {
+  "id": "my-hero-academ-tomura-shigaraki-0664",
+  "name": "Tomura Shigaraki",
+  "collection": "My Hero Academia",
+  "category": "anime",
+  "file": "my-hero-academ-tomura-shigaraki-0664.webp",
+  "price": 550
+ },
+ {
+  "id": "mythical-creat-crystal-elk-5135",
+  "name": "Crystal Elk",
+  "collection": "Mythical Creatures",
+  "category": "fantasia",
+  "file": "mythical-creat-crystal-elk-5135.webp",
+  "price": 200
+ },
+ {
+  "id": "mythical-creat-dancing-fairies-9360",
+  "name": "Dancing Fairies",
+  "collection": "Mythical Creatures",
+  "category": "fantasia",
+  "file": "mythical-creat-dancing-fairies-9360.webp",
+  "price": 200
+ },
+ {
+  "id": "mythical-creat-kitsune-6112",
+  "name": "Kitsune",
+  "collection": "Mythical Creatures",
+  "category": "fantasia",
+  "file": "mythical-creat-kitsune-6112.webp",
+  "price": 350
+ },
+ {
+  "id": "mythical-creat-mermaid-serenade-0960",
+  "name": "Mermaid Serenade",
+  "collection": "Mythical Creatures",
+  "category": "fantasia",
+  "file": "mythical-creat-mermaid-serenade-0960.webp",
+  "price": 550
+ },
+ {
+  "id": "mythical-creat-phoenix-8842",
+  "name": "Phoenix",
+  "collection": "Mythical Creatures",
+  "category": "fantasia",
+  "file": "mythical-creat-phoenix-8842.webp",
+  "price": 200
+ },
+ {
+  "id": "mythical-creat-unicorn-7754",
+  "name": "Unicorn",
+  "collection": "Mythical Creatures",
+  "category": "fantasia",
+  "file": "mythical-creat-unicorn-7754.webp",
+  "price": 350
+ },
+ {
+  "id": "neon-graffiti-spray-doodles-4186",
+  "name": "Spray Doodles",
+  "collection": "Neon Graffiti",
+  "category": "neon",
+  "file": "neon-graffiti-spray-doodles-4186.webp",
+  "price": 550
+ },
+ {
+  "id": "night-terrors-snack-time-2290",
+  "name": "Snack Time",
+  "collection": "Night Terrors",
+  "category": "terror",
+  "file": "night-terrors-snack-time-2290.webp",
+  "price": 350
+ },
+ {
+  "id": "night-terrors-trapped-souls-6028",
+  "name": "Trapped Souls",
+  "collection": "Night Terrors",
+  "category": "terror",
+  "file": "night-terrors-trapped-souls-6028.webp",
+  "price": 350
+ },
+ {
+  "id": "night-terrors-wraithling-4088",
+  "name": "Wraithling",
+  "collection": "Night Terrors",
+  "category": "terror",
+  "file": "night-terrors-wraithling-4088.webp",
+  "price": 350
+ },
+ {
+  "id": "orbs-infinite-swirl-9027",
+  "name": "Infinite Swirl",
+  "collection": "Orbs",
+  "category": "fantasia",
+  "file": "orbs-infinite-swirl-9027.webp",
+  "price": 800
+ },
+ {
+  "id": "orbs-magic-mists-9026",
+  "name": "Magic Mists",
+  "collection": "Orbs",
+  "category": "fantasia",
+  "file": "orbs-magic-mists-9026.webp",
+  "price": 550
+ },
+ {
+  "id": "orbs-pondering-portal-3728",
+  "name": "Pondering Portal",
+  "collection": "Orbs",
+  "category": "fantasia",
+  "file": "orbs-pondering-portal-3728.gif",
+  "price": 550
+ },
+ {
+  "id": "pale-reverie-butterfly-waltz-6420",
+  "name": "Butterfly Waltz",
+  "collection": "Pale Reverie",
+  "category": "fantasia",
+  "file": "pale-reverie-butterfly-waltz-6420.webp",
+  "price": 350
+ },
+ {
+  "id": "pale-reverie-crescent-dreams-4549",
+  "name": "Crescent Dreams",
+  "collection": "Pale Reverie",
+  "category": "fantasia",
+  "file": "pale-reverie-crescent-dreams-4549.webp",
+  "price": 550
+ },
+ {
+  "id": "pale-reverie-rose-filigree-2558",
+  "name": "Rose Filigree",
+  "collection": "Pale Reverie",
+  "category": "fantasia",
+  "file": "pale-reverie-rose-filigree-2558.webp",
+  "price": 550
+ },
+ {
+  "id": "palworld-cattiva-7864",
+  "name": "Cattiva",
+  "collection": "Palworld",
+  "category": "games",
+  "file": "palworld-cattiva-7864.webp",
+  "price": 350
+ },
+ {
+  "id": "palworld-chillet-2836",
+  "name": "Chillet",
+  "collection": "Palworld",
+  "category": "games",
+  "file": "palworld-chillet-2836.webp",
+  "price": 350
+ },
+ {
+  "id": "palworld-depresso-9396",
+  "name": "Depresso",
+  "collection": "Palworld",
+  "category": "games",
+  "file": "palworld-depresso-9396.webp",
+  "price": 200
+ },
+ {
+  "id": "palworld-lamball-8217",
+  "name": "Lamball",
+  "collection": "Palworld",
+  "category": "games",
+  "file": "palworld-lamball-8217.webp",
+  "price": 550
+ },
+ {
+  "id": "palworld-pal-sphere-9119",
+  "name": "Pal Sphere",
+  "collection": "Palworld",
+  "category": "games",
+  "file": "palworld-pal-sphere-9119.webp",
+  "price": 550
+ },
+ {
+  "id": "palworld-selyne-1358",
+  "name": "Selyne",
+  "collection": "Palworld",
+  "category": "games",
+  "file": "palworld-selyne-1358.webp",
+  "price": 550
+ },
+ {
+  "id": "pirates-cannon-fire-2472",
+  "name": "Cannon Fire",
+  "collection": "Pirates",
+  "category": "filmes",
+  "file": "pirates-cannon-fire-2472.webp",
+  "price": 350
+ },
+ {
+  "id": "pirates-crossbones-5440",
+  "name": "Crossbones",
+  "collection": "Pirates",
+  "category": "filmes",
+  "file": "pirates-crossbones-5440.webp",
+  "price": 200
+ },
+ {
+  "id": "pirates-good-ol-pepper-4026",
+  "name": "Good Ol' Pepper",
+  "collection": "Pirates",
+  "category": "filmes",
+  "file": "pirates-good-ol-pepper-4026.webp",
+  "price": 550
+ },
+ {
+  "id": "pirates-helmsman-0352",
+  "name": "Helmsman",
+  "collection": "Pirates",
+  "category": "filmes",
+  "file": "pirates-helmsman-0352.webp",
+  "price": 550
+ },
+ {
+  "id": "pirates-pirate-captain-1400",
+  "name": "Pirate Captain",
+  "collection": "Pirates",
+  "category": "filmes",
+  "file": "pirates-pirate-captain-1400.webp",
+  "price": 550
+ },
+ {
+  "id": "pirates-scallywag-3272",
+  "name": "Scallywag",
+  "collection": "Pirates",
+  "category": "filmes",
+  "file": "pirates-scallywag-3272.webp",
+  "price": 350
+ },
+ {
+  "id": "rawr-xd-mischievous-kitties-0922",
+  "name": "Mischievous Kitties",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-mischievous-kitties-0922.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-mischievous-kitties-blue-2340",
+  "name": "Mischievous Kitties (Blue)",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-mischievous-kitties-blue-2340.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-mischievous-kitties-hearts-5833",
+  "name": "Mischievous Kitties (Hearts)",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-mischievous-kitties-hearts-5833.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-neon-cat-hoodie-9664",
+  "name": "Neon Cat Hoodie",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-neon-cat-hoodie-9664.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-neon-cat-hoodie-black-0767",
+  "name": "Neon Cat Hoodie (Black)",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-neon-cat-hoodie-black-0767.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-neon-cat-hoodie-blue-2041",
+  "name": "Neon Cat Hoodie (Blue)",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-neon-cat-hoodie-blue-2041.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-neon-cat-hoodie-pink-9308",
+  "name": "Neon Cat Hoodie (Pink)",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-neon-cat-hoodie-pink-9308.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-neon-decora-hair-2306",
+  "name": "Neon Decora Hair",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-neon-decora-hair-2306.webp",
+  "price": 550
+ },
+ {
+  "id": "rawr-xd-neon-spike-choker-8218",
+  "name": "Neon Spike Choker",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-neon-spike-choker-8218.webp",
+  "price": 350
+ },
+ {
+  "id": "rawr-xd-neon-spike-choker-black-5180",
+  "name": "Neon Spike Choker (Black)",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-neon-spike-choker-black-5180.webp",
+  "price": 350
+ },
+ {
+  "id": "rawr-xd-rawr-xd-9775",
+  "name": "Rawr xD",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-rawr-xd-9775.webp",
+  "price": 800
+ },
+ {
+  "id": "rawr-xd-skully-charms-3991",
+  "name": "Skully Charms",
+  "collection": "Rawr xD",
+  "category": "desenhos",
+  "file": "rawr-xd-skully-charms-3991.webp",
+  "price": 550
+ },
+ {
+  "id": "secret-garden-blossomburst-2463",
+  "name": "Blossomburst",
+  "collection": "Secret Garden",
+  "category": "fofo",
+  "file": "secret-garden-blossomburst-2463.webp",
+  "price": 550
+ },
+ {
+  "id": "secret-garden-greenhouse-cat-0388",
+  "name": "Greenhouse Cat",
+  "collection": "Secret Garden",
+  "category": "fofo",
+  "file": "secret-garden-greenhouse-cat-0388.webp",
+  "price": 550
+ },
+ {
+  "id": "secret-garden-mushcaps-4466",
+  "name": "Mushcaps",
+  "collection": "Secret Garden",
+  "category": "fofo",
+  "file": "secret-garden-mushcaps-4466.webp",
+  "price": 550
+ },
+ {
+  "id": "secret-garden-rainy-canopy-6300",
+  "name": "Rainy Canopy",
+  "collection": "Secret Garden",
+  "category": "fofo",
+  "file": "secret-garden-rainy-canopy-6300.webp",
+  "price": 550
+ },
+ {
+  "id": "secret-garden-snowdrops-7830",
+  "name": "Snowdrops",
+  "collection": "Secret Garden",
+  "category": "fofo",
+  "file": "secret-garden-snowdrops-7830.webp",
+  "price": 800
+ },
+ {
+  "id": "secret-garden-terrarium-4347",
+  "name": "Terrarium",
+  "collection": "Secret Garden",
+  "category": "fofo",
+  "file": "secret-garden-terrarium-4347.webp",
+  "price": 550
+ },
+ {
+  "id": "shenanigans-buffering-2660",
+  "name": "Buffering",
+  "collection": "Shenanigans",
+  "category": "desenhos",
+  "file": "shenanigans-buffering-2660.gif",
+  "price": 200
+ },
+ {
+  "id": "shenanigans-chicken-nugget-8078",
+  "name": "Chicken Nugget",
+  "collection": "Shenanigans",
+  "category": "desenhos",
+  "file": "shenanigans-chicken-nugget-8078.webp",
+  "price": 200
+ },
+ {
+  "id": "shenanigans-egg-2304",
+  "name": "Egg",
+  "collection": "Shenanigans",
+  "category": "desenhos",
+  "file": "shenanigans-egg-2304.webp",
+  "price": 200
+ },
+ {
+  "id": "shenanigans-feeling-cute-8166",
+  "name": "Feeling Cute",
+  "collection": "Shenanigans",
+  "category": "desenhos",
+  "file": "shenanigans-feeling-cute-8166.webp",
+  "price": 350
+ },
+ {
+  "id": "shenanigans-nom-kitty-0704",
+  "name": "Nom Kitty",
+  "collection": "Shenanigans",
+  "category": "desenhos",
+  "file": "shenanigans-nom-kitty-0704.webp",
+  "price": 200
+ },
+ {
+  "id": "shenanigans-toilet-lid-9638",
+  "name": "Toilet Lid",
+  "collection": "Shenanigans",
+  "category": "desenhos",
+  "file": "shenanigans-toilet-lid-9638.webp",
+  "price": 200
+ },
+ {
+  "id": "skibidi-toilet-cameraman-glitch-9600",
+  "name": "Cameraman Glitch",
+  "collection": "Skibidi Toilet",
+  "category": "desenhos",
+  "file": "skibidi-toilet-cameraman-glitch-9600.webp",
+  "price": 550
+ },
+ {
+  "id": "skibidi-toilet-g-toilet-7104",
+  "name": "G-Toilet",
+  "collection": "Skibidi Toilet",
+  "category": "desenhos",
+  "file": "skibidi-toilet-g-toilet-7104.webp",
+  "price": 550
+ },
+ {
+  "id": "skibidi-toilet-juggernaut-astro-5484",
+  "name": "Juggernaut Astro",
+  "collection": "Skibidi Toilet",
+  "category": "desenhos",
+  "file": "skibidi-toilet-juggernaut-astro-5484.webp",
+  "price": 550
+ },
+ {
+  "id": "skibidi-toilet-skibidi-toilet-2288",
+  "name": "Skibidi Toilet",
+  "collection": "Skibidi Toilet",
+  "category": "desenhos",
+  "file": "skibidi-toilet-skibidi-toilet-2288.webp",
+  "price": 350
+ },
+ {
+  "id": "skibidi-toilet-speakerwoman-8063",
+  "name": "Speakerwoman",
+  "collection": "Skibidi Toilet",
+  "category": "desenhos",
+  "file": "skibidi-toilet-speakerwoman-8063.webp",
+  "price": 550
+ },
+ {
+  "id": "skibidi-toilet-tv-woman-3896",
+  "name": "TV Woman",
+  "collection": "Skibidi Toilet",
+  "category": "desenhos",
+  "file": "skibidi-toilet-tv-woman-3896.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-cat-nap-1088",
+  "name": "Cat Nap",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-cat-nap-1088.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-cozy-blanket-3202",
+  "name": "Cozy Blanket",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-cozy-blanket-3202.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-dream-waves-blue-8312",
+  "name": "Dream Waves (Blue)",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-dream-waves-blue-8312.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-dream-waves-green-4085",
+  "name": "Dream Waves (Green)",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-dream-waves-green-4085.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-dream-waves-pink-5816",
+  "name": "Dream Waves (Pink)",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-dream-waves-pink-5816.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-dream-waves-purple-9666",
+  "name": "Dream Waves (Purple)",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-dream-waves-purple-9666.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-dream-waves-white-7441",
+  "name": "Dream Waves (White)",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-dream-waves-white-7441.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-panda-onesie-1347",
+  "name": "Panda Onesie",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-panda-onesie-1347.webp",
+  "price": 350
+ },
+ {
+  "id": "slumber-party-sleepy-seal-8709",
+  "name": "Sleepy Seal",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-sleepy-seal-8709.webp",
+  "price": 200
+ },
+ {
+  "id": "slumber-party-star-drift-9965",
+  "name": "Star Drift",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-star-drift-9965.webp",
+  "price": 550
+ },
+ {
+  "id": "slumber-party-starlit-5653",
+  "name": "Starlit",
+  "collection": "Slumber Party",
+  "category": "fofo",
+  "file": "slumber-party-starlit-5653.webp",
+  "price": 350
+ },
+ {
+  "id": "smol-bugs-busy-bee-8600",
+  "name": "Busy Bee",
+  "collection": "Smol Bugs",
+  "category": "fofo",
+  "file": "smol-bugs-busy-bee-8600.webp",
+  "price": 350
+ },
+ {
+  "id": "smol-bugs-jar-of-glowies-0638",
+  "name": "Jar of Glowies",
+  "collection": "Smol Bugs",
+  "category": "fofo",
+  "file": "smol-bugs-jar-of-glowies-0638.webp",
+  "price": 550
+ },
+ {
+  "id": "smol-bugs-lil-inchy-2332",
+  "name": "Lil' Inchy",
+  "collection": "Smol Bugs",
+  "category": "fofo",
+  "file": "smol-bugs-lil-inchy-2332.webp",
+  "price": 200
+ },
+ {
+  "id": "smol-bugs-roly-poly-gang-0490",
+  "name": "Roly Poly Gang",
+  "collection": "Smol Bugs",
+  "category": "fofo",
+  "file": "smol-bugs-roly-poly-gang-0490.webp",
+  "price": 200
+ },
+ {
+  "id": "solar-eclipse-astrolabe-gold-5982",
+  "name": "Astrolabe (Gold)",
+  "collection": "Solar Eclipse",
+  "category": "espaco",
+  "file": "solar-eclipse-astrolabe-gold-5982.webp",
+  "price": 550
+ },
+ {
+  "id": "solar-eclipse-astrolabe-silver-3950",
+  "name": "Astrolabe (Silver)",
+  "collection": "Solar Eclipse",
+  "category": "espaco",
+  "file": "solar-eclipse-astrolabe-silver-3950.webp",
+  "price": 550
+ },
+ {
+  "id": "solar-eclipse-crystal-crown-6986",
+  "name": "Crystal Crown",
+  "collection": "Solar Eclipse",
+  "category": "espaco",
+  "file": "solar-eclipse-crystal-crown-6986.webp",
+  "price": 550
+ },
+ {
+  "id": "solar-eclipse-solar-pulse-6310",
+  "name": "Solar Pulse",
+  "collection": "Solar Eclipse",
+  "category": "espaco",
+  "file": "solar-eclipse-solar-pulse-6310.webp",
+  "price": 550
+ },
+ {
+  "id": "spider-man-vs-spider-man-logo-2397",
+  "name": "Spider-Man (Logo)",
+  "collection": "Spider-Man vs. Venom",
+  "category": "filmes",
+  "file": "spider-man-vs-spider-man-logo-2397.webp",
+  "price": 550
+ },
+ {
+  "id": "spider-man-vs-spider-man-no-logo-6374",
+  "name": "Spider-Man (No Logo)",
+  "collection": "Spider-Man vs. Venom",
+  "category": "filmes",
+  "file": "spider-man-vs-spider-man-no-logo-6374.webp",
+  "price": 350
+ },
+ {
+  "id": "spider-man-vs-venom-logo-0480",
+  "name": "Venom (Logo)",
+  "collection": "Spider-Man vs. Venom",
+  "category": "filmes",
+  "file": "spider-man-vs-venom-logo-0480.gif",
+  "price": 800
+ },
+ {
+  "id": "spider-man-vs-venom-no-logo-9855",
+  "name": "Venom (No Logo)",
+  "collection": "Spider-Man vs. Venom",
+  "category": "filmes",
+  "file": "spider-man-vs-venom-no-logo-9855.gif",
+  "price": 800
+ },
+ {
+  "id": "spirit-blossom-spirit-blossom-karm-2450",
+  "name": "Spirit Blossom Karma",
+  "collection": "Spirit Blossom Beyond",
+  "category": "anime",
+  "file": "spirit-blossom-spirit-blossom-karm-2450.webp",
+  "price": 550
+ },
+ {
+  "id": "spirit-blossom-spirit-blossom-morg-6908",
+  "name": "Spirit Blossom Morgana",
+  "collection": "Spirit Blossom Beyond",
+  "category": "anime",
+  "file": "spirit-blossom-spirit-blossom-morg-6908.webp",
+  "price": 550
+ },
+ {
+  "id": "spirit-blossom-spirit-blossom-spri-8324",
+  "name": "Spirit Blossom Springs",
+  "collection": "Spirit Blossom Beyond",
+  "category": "anime",
+  "file": "spirit-blossom-spirit-blossom-spri-8324.webp",
+  "price": 550
+ },
+ {
+  "id": "spirit-blossom-spirit-blossom-spri-9868",
+  "name": "Spirit Blossom Springs Ahri",
+  "collection": "Spirit Blossom Beyond",
+  "category": "anime",
+  "file": "spirit-blossom-spirit-blossom-spri-9868.webp",
+  "price": 550
+ },
+ {
+  "id": "spirit-blossom-spirit-blossom-spri-5096",
+  "name": "Spirit Blossom Springs Sett",
+  "collection": "Spirit Blossom Beyond",
+  "category": "anime",
+  "file": "spirit-blossom-spirit-blossom-spri-5096.webp",
+  "price": 550
+ },
+ {
+  "id": "spirit-blossom-spirit-blossom-zed-2606",
+  "name": "Spirit Blossom Zed",
+  "collection": "Spirit Blossom Beyond",
+  "category": "anime",
+  "file": "spirit-blossom-spirit-blossom-zed-2606.webp",
+  "price": 350
+ },
+ {
+  "id": "spirit-blossom-yunara-1377",
+  "name": "Yunara",
+  "collection": "Spirit Blossom Beyond",
+  "category": "anime",
+  "file": "spirit-blossom-yunara-1377.webp",
+  "price": 550
+ },
+ {
+  "id": "spongebob-flower-clouds-8311",
+  "name": "Flower Clouds",
+  "collection": "SpongeBob",
+  "category": "desenhos",
+  "file": "spongebob-flower-clouds-8311.webp",
+  "price": 800
+ },
+ {
+  "id": "spongebob-gary-the-snail-6258",
+  "name": "Gary The Snail",
+  "collection": "SpongeBob",
+  "category": "desenhos",
+  "file": "spongebob-gary-the-snail-6258.webp",
+  "price": 200
+ },
+ {
+  "id": "spongebob-imagination-8305",
+  "name": "Imagination",
+  "collection": "SpongeBob",
+  "category": "desenhos",
+  "file": "spongebob-imagination-8305.webp",
+  "price": 350
+ },
+ {
+  "id": "spongebob-musclebob-6264",
+  "name": "MuscleBob",
+  "collection": "SpongeBob",
+  "category": "desenhos",
+  "file": "spongebob-musclebob-6264.webp",
+  "price": 200
+ },
+ {
+  "id": "spongebob-patrick-star-8308",
+  "name": "Patrick Star",
+  "collection": "SpongeBob",
+  "category": "desenhos",
+  "file": "spongebob-patrick-star-8308.webp",
+  "price": 200
+ },
+ {
+  "id": "spongebob-sandy-cheeks-6261",
+  "name": "Sandy Cheeks",
+  "collection": "SpongeBob",
+  "category": "desenhos",
+  "file": "spongebob-sandy-cheeks-6261.webp",
+  "price": 200
+ },
+ {
+  "id": "spongebob-spongebob-4812",
+  "name": "SpongeBob",
+  "collection": "SpongeBob",
+  "category": "desenhos",
+  "file": "spongebob-spongebob-4812.webp",
+  "price": 200
+ },
+ {
+  "id": "spooky-night-bloodthirsty-2070",
+  "name": "Bloodthirsty",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-bloodthirsty-2070.webp",
+  "price": 200
+ },
+ {
+  "id": "spooky-night-bloodthirsty-gold-8022",
+  "name": "Bloodthirsty (Gold)",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-bloodthirsty-gold-8022.webp",
+  "price": 350
+ },
+ {
+  "id": "spooky-night-bloodthirsty-green-7297",
+  "name": "Bloodthirsty (Green)",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-bloodthirsty-green-7297.webp",
+  "price": 200
+ },
+ {
+  "id": "spooky-night-candlelight-9079",
+  "name": "Candlelight",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-candlelight-9079.webp",
+  "price": 350
+ },
+ {
+  "id": "spooky-night-crimson-candlelight-9683",
+  "name": "Crimson Candlelight",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-crimson-candlelight-9683.webp",
+  "price": 350
+ },
+ {
+  "id": "spooky-night-crimson-hood-5653",
+  "name": "Crimson Hood",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-crimson-hood-5653.webp",
+  "price": 550
+ },
+ {
+  "id": "spooky-night-dark-candlelight-4848",
+  "name": "Dark Candlelight",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-dark-candlelight-4848.webp",
+  "price": 350
+ },
+ {
+  "id": "spooky-night-dark-hood-5524",
+  "name": "Dark Hood",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-dark-hood-5524.webp",
+  "price": 550
+ },
+ {
+  "id": "spooky-night-midnight-witch-hat-5888",
+  "name": "Midnight Witch Hat",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-midnight-witch-hat-5888.webp",
+  "price": 350
+ },
+ {
+  "id": "spooky-night-plum-witch-hat-0949",
+  "name": "Plum Witch Hat",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-plum-witch-hat-0949.webp",
+  "price": 350
+ },
+ {
+  "id": "spooky-night-spooky-cat-ears-7369",
+  "name": "Spooky Cat Ears",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-spooky-cat-ears-7369.webp",
+  "price": 200
+ },
+ {
+  "id": "spooky-night-spooky-cat-ears-midni-2228",
+  "name": "Spooky Cat Ears (Midnight)",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-spooky-cat-ears-midni-2228.webp",
+  "price": 200
+ },
+ {
+  "id": "spooky-night-zombie-food-1224",
+  "name": "Zombie Food",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-zombie-food-1224.webp",
+  "price": 350
+ },
+ {
+  "id": "spooky-night-zombie-food-purple-1382",
+  "name": "Zombie Food (Purple)",
+  "collection": "Spooky Night",
+  "category": "terror",
+  "file": "spooky-night-zombie-food-purple-1382.webp",
+  "price": 350
+ },
+ {
+  "id": "springtoons-butterflies-8170",
+  "name": "Butterflies",
+  "collection": "Springtoons",
+  "category": "disney",
+  "file": "springtoons-butterflies-8170.webp",
+  "price": 350
+ },
+ {
+  "id": "springtoons-dandelion-duo-1316",
+  "name": "Dandelion Duo",
+  "collection": "Springtoons",
+  "category": "disney",
+  "file": "springtoons-dandelion-duo-1316.webp",
+  "price": 550
+ },
+ {
+  "id": "springtoons-honeyblossom-2820",
+  "name": "Honeyblossom",
+  "collection": "Springtoons",
+  "category": "disney",
+  "file": "springtoons-honeyblossom-2820.webp",
+  "price": 550
+ },
+ {
+  "id": "springtoons-hugh-the-rainbow-4604",
+  "name": "Hugh the Rainbow",
+  "collection": "Springtoons",
+  "category": "disney",
+  "file": "springtoons-hugh-the-rainbow-4604.webp",
+  "price": 350
+ },
+ {
+  "id": "springtoons-strawberry-vine-1577",
+  "name": "Strawberry Vine",
+  "collection": "Springtoons",
+  "category": "disney",
+  "file": "springtoons-strawberry-vine-1577.webp",
+  "price": 550
+ },
+ {
+  "id": "springtoons-the-petal-pack-6495",
+  "name": "The Petal Pack",
+  "collection": "Springtoons",
+  "category": "disney",
+  "file": "springtoons-the-petal-pack-6495.webp",
+  "price": 550
+ },
+ {
+  "id": "star-wars-curious-bb-8-5288",
+  "name": "Curious BB-8",
+  "collection": "Star Wars™",
+  "category": "filmes",
+  "file": "star-wars-curious-bb-8-5288.webp",
+  "price": 550
+ },
+ {
+  "id": "star-wars-lightsabers-blue-and-red-0414",
+  "name": "Lightsabers (Blue and Red)",
+  "collection": "Star Wars™",
+  "category": "filmes",
+  "file": "star-wars-lightsabers-blue-and-red-0414.webp",
+  "price": 550
+ },
+ {
+  "id": "star-wars-lightsabers-green-and-re-8115",
+  "name": "Lightsabers (Green and Red)",
+  "collection": "Star Wars™",
+  "category": "filmes",
+  "file": "star-wars-lightsabers-green-and-re-8115.webp",
+  "price": 550
+ },
+ {
+  "id": "star-wars-millennium-falcon-hyperd-8368",
+  "name": "Millennium Falcon Hyperdrive",
+  "collection": "Star Wars™",
+  "category": "filmes",
+  "file": "star-wars-millennium-falcon-hyperd-8368.webp",
+  "price": 550
+ },
+ {
+  "id": "star-wars-r2-d2-on-tatooine-9607",
+  "name": "R2-D2 on Tatooine",
+  "collection": "Star Wars™",
+  "category": "filmes",
+  "file": "star-wars-r2-d2-on-tatooine-9607.webp",
+  "price": 350
+ },
+ {
+  "id": "star-wars-space-battle-9919",
+  "name": "Space Battle",
+  "collection": "Star Wars™",
+  "category": "filmes",
+  "file": "star-wars-space-battle-9919.webp",
+  "price": 550
+ },
+ {
+  "id": "star-wars-yoda-on-dagobah-6848",
+  "name": "Yoda on Dagobah",
+  "collection": "Star Wars™",
+  "category": "filmes",
+  "file": "star-wars-yoda-on-dagobah-6848.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-cosmic-guardian-3996",
+  "name": "Cosmic Guardian",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-cosmic-guardian-3996.webp",
+  "price": 350
+ },
+ {
+  "id": "starlight-magi-enchanted-ribbon-bl-5970",
+  "name": "Enchanted Ribbon (Blue)",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-enchanted-ribbon-bl-5970.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-enchanted-ribbon-gr-1571",
+  "name": "Enchanted Ribbon (Green)",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-enchanted-ribbon-gr-1571.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-enchanted-ribbon-pi-8302",
+  "name": "Enchanted Ribbon (Pink)",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-enchanted-ribbon-pi-8302.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-enchanted-ribbon-pu-5389",
+  "name": "Enchanted Ribbon (Purple)",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-enchanted-ribbon-pu-5389.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-enchanted-ribbon-re-5977",
+  "name": "Enchanted Ribbon (Red)",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-enchanted-ribbon-re-5977.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-fairy-wings-2167",
+  "name": "Fairy Wings",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-fairy-wings-2167.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-guardian-wings-0020",
+  "name": "Guardian Wings",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-guardian-wings-0020.webp",
+  "price": 350
+ },
+ {
+  "id": "starlight-magi-heart-s-reflection-4576",
+  "name": "Heart's Reflection",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-heart-s-reflection-4576.webp",
+  "price": 550
+ },
+ {
+  "id": "starlight-magi-starlight-wand-7940",
+  "name": "Starlight Wand",
+  "collection": "Starlight Magic",
+  "category": "fantasia",
+  "file": "starlight-magi-starlight-wand-7940.webp",
+  "price": 550
+ },
+ {
+  "id": "steampunk-bowler-hat-7483",
+  "name": "Bowler Hat",
+  "collection": "Steampunk",
+  "category": "fantasia",
+  "file": "steampunk-bowler-hat-7483.webp",
+  "price": 200
+ },
+ {
+  "id": "steampunk-brass-beats-8973",
+  "name": "Brass Beats",
+  "collection": "Steampunk",
+  "category": "fantasia",
+  "file": "steampunk-brass-beats-8973.webp",
+  "price": 550
+ },
+ {
+  "id": "steampunk-flux-alchemy-0650",
+  "name": "Flux Alchemy",
+  "collection": "Steampunk",
+  "category": "fantasia",
+  "file": "steampunk-flux-alchemy-0650.webp",
+  "price": 550
+ },
+ {
+  "id": "steampunk-mech-flora-5992",
+  "name": "Mech Flora",
+  "collection": "Steampunk",
+  "category": "fantasia",
+  "file": "steampunk-mech-flora-5992.webp",
+  "price": 550
+ },
+ {
+  "id": "steampunk-steampunk-cat-ears-4472",
+  "name": "Steampunk Cat Ears",
+  "collection": "Steampunk",
+  "category": "fantasia",
+  "file": "steampunk-steampunk-cat-ears-4472.webp",
+  "price": 350
+ },
+ {
+  "id": "steampunk-timekeeper-s-clock-6916",
+  "name": "Timekeeper's Clock",
+  "collection": "Steampunk",
+  "category": "fantasia",
+  "file": "steampunk-timekeeper-s-clock-6916.webp",
+  "price": 550
+ },
+ {
+  "id": "street-fighter-akuma-5639",
+  "name": "Akuma",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-akuma-5639.webp",
+  "price": 550
+ },
+ {
+  "id": "street-fighter-cammy-1445",
+  "name": "Cammy",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-cammy-1445.webp",
+  "price": 550
+ },
+ {
+  "id": "street-fighter-chun-li-8345",
+  "name": "Chun-Li",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-chun-li-8345.webp",
+  "price": 550
+ },
+ {
+  "id": "street-fighter-guile-8758",
+  "name": "Guile",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-guile-8758.webp",
+  "price": 350
+ },
+ {
+  "id": "street-fighter-juri-4560",
+  "name": "Juri",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-juri-4560.webp",
+  "price": 550
+ },
+ {
+  "id": "street-fighter-ken-9825",
+  "name": "Ken",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-ken-9825.webp",
+  "price": 550
+ },
+ {
+  "id": "street-fighter-m-bison-6100",
+  "name": "M. Bison",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-m-bison-6100.webp",
+  "price": 350
+ },
+ {
+  "id": "street-fighter-ryu-6704",
+  "name": "Ryu",
+  "collection": "Street Fighter 6",
+  "category": "games",
+  "file": "street-fighter-ryu-6704.webp",
+  "price": 550
+ },
+ {
+  "id": "summer-bliss-a-duck-3820",
+  "name": "a duck",
+  "collection": "Summer Bliss",
+  "category": "festas",
+  "file": "summer-bliss-a-duck-3820.webp",
+  "price": 550
+ },
+ {
+  "id": "summer-bliss-beach-hat-3362",
+  "name": "Beach Hat",
+  "collection": "Summer Bliss",
+  "category": "festas",
+  "file": "summer-bliss-beach-hat-3362.webp",
+  "price": 350
+ },
+ {
+  "id": "summer-bliss-bubble-6503",
+  "name": "Bubble",
+  "collection": "Summer Bliss",
+  "category": "festas",
+  "file": "summer-bliss-bubble-6503.webp",
+  "price": 350
+ },
+ {
+  "id": "summer-bliss-fireflies-6981",
+  "name": "Fireflies",
+  "collection": "Summer Bliss",
+  "category": "festas",
+  "file": "summer-bliss-fireflies-6981.webp",
+  "price": 550
+ },
+ {
+  "id": "summer-bliss-sippy-juice-5106",
+  "name": "Sippy Juice",
+  "collection": "Summer Bliss",
+  "category": "festas",
+  "file": "summer-bliss-sippy-juice-5106.webp",
+  "price": 550
+ },
+ {
+  "id": "summer-bliss-sunflowers-1852",
+  "name": "Sunflowers",
+  "collection": "Summer Bliss",
+  "category": "festas",
+  "file": "summer-bliss-sunflowers-1852.webp",
+  "price": 550
+ },
+ {
+  "id": "sunkissed-dolphin-life-0984",
+  "name": "Dolphin Life",
+  "collection": "Sunkissed",
+  "category": "fofo",
+  "file": "sunkissed-dolphin-life-0984.webp",
+  "price": 350
+ },
+ {
+  "id": "tarot-death-5116",
+  "name": "Death",
+  "collection": "Tarot",
+  "category": "fantasia",
+  "file": "tarot-death-5116.webp",
+  "price": 550
+ },
+ {
+  "id": "tarot-temperance-2589",
+  "name": "Temperance",
+  "collection": "Tarot",
+  "category": "fantasia",
+  "file": "tarot-temperance-2589.webp",
+  "price": 550
+ },
+ {
+  "id": "tarot-the-devil-1946",
+  "name": "The Devil",
+  "collection": "Tarot",
+  "category": "fantasia",
+  "file": "tarot-the-devil-1946.webp",
+  "price": 550
+ },
+ {
+  "id": "tarot-the-fool-4735",
+  "name": "The Fool",
+  "collection": "Tarot",
+  "category": "fantasia",
+  "file": "tarot-the-fool-4735.webp",
+  "price": 550
+ },
+ {
+  "id": "tarot-the-magician-0778",
+  "name": "The Magician",
+  "collection": "Tarot",
+  "category": "fantasia",
+  "file": "tarot-the-magician-0778.webp",
+  "price": 550
+ },
+ {
+  "id": "tarot-the-sun-0384",
+  "name": "The Sun",
+  "collection": "Tarot",
+  "category": "fantasia",
+  "file": "tarot-the-sun-0384.webp",
+  "price": 800
+ },
+ {
+  "id": "the-mandaloria-mando-s-flamethrowe-7264",
+  "name": "Mando's Flamethrower",
+  "collection": "The Mandalorian and Grogu",
+  "category": "filmes",
+  "file": "the-mandaloria-mando-s-flamethrowe-7264.webp",
+  "price": 550
+ },
+ {
+  "id": "the-mandaloria-sippy-soup-4553",
+  "name": "Sippy Soup",
+  "collection": "The Mandalorian and Grogu",
+  "category": "filmes",
+  "file": "the-mandaloria-sippy-soup-4553.webp",
+  "price": 350
+ },
+ {
+  "id": "the-nightmare-jack-skellington-bas-3492",
+  "name": "Jack Skellington (Base)",
+  "collection": "The Nightmare Before Christmas",
+  "category": "disney",
+  "file": "the-nightmare-jack-skellington-bas-3492.webp",
+  "price": 550
+ },
+ {
+  "id": "the-nightmare-jack-skellington-bon-1933",
+  "name": "Jack Skellington (Bones)",
+  "collection": "The Nightmare Before Christmas",
+  "category": "disney",
+  "file": "the-nightmare-jack-skellington-bon-1933.webp",
+  "price": 550
+ },
+ {
+  "id": "the-nightmare-oogie-boogie-base-8756",
+  "name": "Oogie Boogie (Base)",
+  "collection": "The Nightmare Before Christmas",
+  "category": "disney",
+  "file": "the-nightmare-oogie-boogie-base-8756.webp",
+  "price": 350
+ },
+ {
+  "id": "the-nightmare-oogie-boogie-bats-7385",
+  "name": "Oogie Boogie (Bats)",
+  "collection": "The Nightmare Before Christmas",
+  "category": "disney",
+  "file": "the-nightmare-oogie-boogie-bats-7385.webp",
+  "price": 350
+ },
+ {
+  "id": "the-nightmare-sally-s-potion-0432",
+  "name": "Sally's Potion",
+  "collection": "The Nightmare Before Christmas",
+  "category": "disney",
+  "file": "the-nightmare-sally-s-potion-0432.webp",
+  "price": 350
+ },
+ {
+  "id": "the-nightmare-zero-6122",
+  "name": "Zero",
+  "collection": "The Nightmare Before Christmas",
+  "category": "disney",
+  "file": "the-nightmare-zero-6122.webp",
+  "price": 200
+ },
+ {
+  "id": "toy-story-andy-s-room-clouds-0126",
+  "name": "Andy's Room Clouds",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-andy-s-room-clouds-0126.webp",
+  "price": 350
+ },
+ {
+  "id": "toy-story-bo-peep-2449",
+  "name": "Bo Peep",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-bo-peep-2449.webp",
+  "price": 550
+ },
+ {
+  "id": "toy-story-buzz-lightyear-0815",
+  "name": "Buzz Lightyear",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-buzz-lightyear-0815.webp",
+  "price": 550
+ },
+ {
+  "id": "toy-story-jessie-9502",
+  "name": "Jessie",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-jessie-9502.webp",
+  "price": 550
+ },
+ {
+  "id": "toy-story-rex-9860",
+  "name": "Rex",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-rex-9860.webp",
+  "price": 550
+ },
+ {
+  "id": "toy-story-the-clawww-0114",
+  "name": "The Clawww",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-the-clawww-0114.webp",
+  "price": 550
+ },
+ {
+  "id": "toy-story-woody-8404",
+  "name": "Woody",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-woody-8404.webp",
+  "price": 550
+ },
+ {
+  "id": "toy-story-woody-dad-bod-6431",
+  "name": "Woody (Dad Bod)",
+  "collection": "Toy Story",
+  "category": "disney",
+  "file": "toy-story-woody-dad-bod-6431.webp",
+  "price": 550
+ },
+ {
+  "id": "trendz-huss-huss-huss-base-8785",
+  "name": "Huss Huss Huss (Base)",
+  "collection": "Trendz",
+  "category": "neon",
+  "file": "trendz-huss-huss-huss-base-8785.webp",
+  "price": 200
+ },
+ {
+  "id": "trendz-huss-huss-huss-basketball-1596",
+  "name": "Huss Huss Huss (Basketball)",
+  "collection": "Trendz",
+  "category": "neon",
+  "file": "trendz-huss-huss-huss-basketball-1596.webp",
+  "price": 200
+ },
+ {
+  "id": "trick-or-treat-boo-treat-3330",
+  "name": "Boo! (Treat)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-boo-treat-3330.webp",
+  "price": 550
+ },
+ {
+  "id": "trick-or-treat-boo-trick-6830",
+  "name": "Boo! (Trick)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-boo-trick-6830.webp",
+  "price": 550
+ },
+ {
+  "id": "trick-or-treat-just-hangin-treat-7808",
+  "name": "Just Hangin' (Treat)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-just-hangin-treat-7808.webp",
+  "price": 800
+ },
+ {
+  "id": "trick-or-treat-just-hangin-trick-7677",
+  "name": "Just Hangin' (Trick)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-just-hangin-trick-7677.webp",
+  "price": 800
+ },
+ {
+  "id": "trick-or-treat-mr-jack-o-lantern-t-7093",
+  "name": "Mr. Jack O' Lantern (Treat)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-mr-jack-o-lantern-t-7093.webp",
+  "price": 550
+ },
+ {
+  "id": "trick-or-treat-mr-jack-o-lantern-t-4070",
+  "name": "Mr. Jack O' Lantern (Trick)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-mr-jack-o-lantern-t-4070.webp",
+  "price": 550
+ },
+ {
+  "id": "trick-or-treat-rest-in-peace-treat-8590",
+  "name": "Rest in Peace (Treat)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-rest-in-peace-treat-8590.webp",
+  "price": 550
+ },
+ {
+  "id": "trick-or-treat-rest-in-peace-trick-0656",
+  "name": "Rest in Peace (Trick)",
+  "collection": "Trick or Treat",
+  "category": "terror",
+  "file": "trick-or-treat-rest-in-peace-trick-0656.webp",
+  "price": 800
+ },
+ {
+  "id": "tron-ares-disc-7113",
+  "name": "Ares Disc",
+  "collection": "TRON",
+  "category": "neon",
+  "file": "tron-ares-disc-7113.webp",
+  "price": 350
+ },
+ {
+  "id": "tron-encom-grid-8601",
+  "name": "Encom Grid",
+  "collection": "TRON",
+  "category": "neon",
+  "file": "tron-encom-grid-8601.gif",
+  "price": 200
+ },
+ {
+  "id": "tron-hologram-disc-9608",
+  "name": "Hologram Disc",
+  "collection": "TRON",
+  "category": "neon",
+  "file": "tron-hologram-disc-9608.webp",
+  "price": 800
+ },
+ {
+  "id": "tron-legacy-disc-5482",
+  "name": "Legacy Disc",
+  "collection": "TRON",
+  "category": "neon",
+  "file": "tron-legacy-disc-5482.webp",
+  "price": 550
+ },
+ {
+  "id": "tron-light-cycle-wheel-3775",
+  "name": "Light Cycle Wheel",
+  "collection": "TRON",
+  "category": "neon",
+  "file": "tron-light-cycle-wheel-3775.webp",
+  "price": 550
+ },
+ {
+  "id": "tron-light-cycles-8809",
+  "name": "Light Cycles",
+  "collection": "TRON",
+  "category": "neon",
+  "file": "tron-light-cycles-8809.webp",
+  "price": 550
+ },
+ {
+  "id": "tron-super-recognizer-2838",
+  "name": "Super Recognizer",
+  "collection": "TRON",
+  "category": "neon",
+  "file": "tron-super-recognizer-2838.webp",
+  "price": 550
+ },
+ {
+  "id": "twilight-seas-deepsea-dreams-3637",
+  "name": "Deepsea Dreams",
+  "collection": "Twilight Seas",
+  "category": "fantasia",
+  "file": "twilight-seas-deepsea-dreams-3637.webp",
+  "price": 550
+ },
+ {
+  "id": "twilight-seas-fallen-star-7745",
+  "name": "Fallen Star",
+  "collection": "Twilight Seas",
+  "category": "fantasia",
+  "file": "twilight-seas-fallen-star-7745.webp",
+  "price": 350
+ },
+ {
+  "id": "twilight-seas-midnight-mantas-0600",
+  "name": "Midnight Mantas",
+  "collection": "Twilight Seas",
+  "category": "fantasia",
+  "file": "twilight-seas-midnight-mantas-0600.webp",
+  "price": 350
+ },
+ {
+  "id": "underworld-hellflame-8408",
+  "name": "Hellflame",
+  "collection": "Underworld",
+  "category": "terror",
+  "file": "underworld-hellflame-8408.webp",
+  "price": 550
+ },
+ {
+  "id": "underworld-lord-of-the-dead-blue-4238",
+  "name": "Lord of the Dead (Blue)",
+  "collection": "Underworld",
+  "category": "terror",
+  "file": "underworld-lord-of-the-dead-blue-4238.webp",
+  "price": 550
+ },
+ {
+  "id": "underworld-lord-of-the-dead-red-6670",
+  "name": "Lord of the Dead (Red)",
+  "collection": "Underworld",
+  "category": "terror",
+  "file": "underworld-lord-of-the-dead-red-6670.webp",
+  "price": 550
+ },
+ {
+  "id": "underworld-styx-spirits-7610",
+  "name": "Styx Spirits",
+  "collection": "Underworld",
+  "category": "terror",
+  "file": "underworld-styx-spirits-7610.webp",
+  "price": 350
+ },
+ {
+  "id": "valentines-aim-for-love-1527",
+  "name": "Aim for Love",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-aim-for-love-1527.webp",
+  "price": 350
+ },
+ {
+  "id": "valentines-angel-4327",
+  "name": "Angel",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-angel-4327.webp",
+  "price": 200
+ },
+ {
+  "id": "valentines-devil-0007",
+  "name": "Devil",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-devil-0007.webp",
+  "price": 550
+ },
+ {
+  "id": "valentines-heartstrings-blue-3463",
+  "name": "Heartstrings (Blue)",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-heartstrings-blue-3463.webp",
+  "price": 550
+ },
+ {
+  "id": "valentines-heartstrings-red-1921",
+  "name": "Heartstrings (Red)",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-heartstrings-red-1921.webp",
+  "price": 550
+ },
+ {
+  "id": "valentines-lovestruck-3026",
+  "name": "Lovestruck",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-lovestruck-3026.webp",
+  "price": 200
+ },
+ {
+  "id": "valentines-ring-of-roses-blue-6136",
+  "name": "Ring of Roses (Blue)",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-ring-of-roses-blue-6136.webp",
+  "price": 350
+ },
+ {
+  "id": "valentines-ring-of-roses-red-4547",
+  "name": "Ring of Roses (Red)",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-ring-of-roses-red-4547.webp",
+  "price": 200
+ },
+ {
+  "id": "valentines-rose-bearer-blue-6906",
+  "name": "Rose Bearer (Blue)",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-rose-bearer-blue-6906.webp",
+  "price": 200
+ },
+ {
+  "id": "valentines-rose-bearer-pink-5377",
+  "name": "Rose Bearer (Pink)",
+  "collection": "Valentines",
+  "category": "festas",
+  "file": "valentines-rose-bearer-pink-5377.webp",
+  "price": 200
+ },
+ {
+  "id": "valorant-champ-a-hint-of-clove-5373",
+  "name": "A Hint of Clove",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-a-hint-of-clove-5373.webp",
+  "price": 350
+ },
+ {
+  "id": "valorant-champ-blade-storm-2901",
+  "name": "Blade Storm",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-blade-storm-2901.webp",
+  "price": 350
+ },
+ {
+  "id": "valorant-champ-cypher-neural-theft-3434",
+  "name": "Cypher Neural Theft",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-cypher-neural-theft-3434.webp",
+  "price": 350
+ },
+ {
+  "id": "valorant-champ-frag-out-0680",
+  "name": "FRAG OUT",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-frag-out-0680.webp",
+  "price": 550
+ },
+ {
+  "id": "valorant-champ-omen-s-cowl-6816",
+  "name": "Omen's Cowl",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-omen-s-cowl-6816.webp",
+  "price": 350
+ },
+ {
+  "id": "valorant-champ-reyna-s-leer-6411",
+  "name": "Reyna's Leer",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-reyna-s-leer-6411.webp",
+  "price": 550
+ },
+ {
+  "id": "valorant-champ-viper-poison-cloud-6969",
+  "name": "Viper Poison Cloud",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-viper-poison-cloud-6969.webp",
+  "price": 550
+ },
+ {
+  "id": "valorant-champ-yoru-dimensional-dr-2268",
+  "name": "Yoru Dimensional Drift",
+  "collection": "VALORANT Champions",
+  "category": "games",
+  "file": "valorant-champ-yoru-dimensional-dr-2268.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-hello-k-cinnamoroll-fluffy-8204",
+  "name": "Cinnamoroll Fluffy Hood",
+  "collection": "Winter Hello Kitty And Friends",
+  "category": "fofo",
+  "file": "winter-hello-k-cinnamoroll-fluffy-8204.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-hello-k-hello-kitty-snowfal-8366",
+  "name": "Hello Kitty Snowfall",
+  "collection": "Winter Hello Kitty And Friends",
+  "category": "fofo",
+  "file": "winter-hello-k-hello-kitty-snowfal-8366.webp",
+  "price": 350
+ },
+ {
+  "id": "winter-wonderl-aurora-2894",
+  "name": "Aurora",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-aurora-2894.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-fresh-pine-5554",
+  "name": "Fresh Pine",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-fresh-pine-5554.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-fresh-pine-cinnamon-7234",
+  "name": "Fresh Pine (Cinnamon)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-fresh-pine-cinnamon-7234.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-fresh-pine-ribbon-3306",
+  "name": "Fresh Pine (Ribbon)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-fresh-pine-ribbon-3306.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-polar-bear-hat-3171",
+  "name": "Polar Bear Hat",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-polar-bear-hat-3171.webp",
+  "price": 350
+ },
+ {
+  "id": "winter-wonderl-snowglobe-0481",
+  "name": "Snowglobe",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-snowglobe-0481.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-snowglobe-blue-2686",
+  "name": "Snowglobe (Blue)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-snowglobe-blue-2686.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-snowglobe-green-7154",
+  "name": "Snowglobe (Green)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-snowglobe-green-7154.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-snowglobe-pink-2554",
+  "name": "Snowglobe (Pink)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-snowglobe-pink-2554.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-snowglobe-wood-2506",
+  "name": "Snowglobe (Wood)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-snowglobe-wood-2506.webp",
+  "price": 550
+ },
+ {
+  "id": "winter-wonderl-string-lights-6588",
+  "name": "String Lights",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-string-lights-6588.webp",
+  "price": 200
+ },
+ {
+  "id": "winter-wonderl-string-lights-auror-0404",
+  "name": "String Lights (Aurora)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-string-lights-auror-0404.webp",
+  "price": 200
+ },
+ {
+  "id": "winter-wonderl-string-lights-dusk-6575",
+  "name": "String Lights (Dusk)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-string-lights-dusk-6575.webp",
+  "price": 200
+ },
+ {
+  "id": "winter-wonderl-string-lights-ember-0542",
+  "name": "String Lights (Ember)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-string-lights-ember-0542.webp",
+  "price": 200
+ },
+ {
+  "id": "winter-wonderl-string-lights-mix-6485",
+  "name": "String Lights (Mix)",
+  "collection": "Winter Wonderland",
+  "category": "festas",
+  "file": "winter-wonderl-string-lights-mix-6485.webp",
+  "price": 200
+ },
+ {
+  "id": "woodland-frien-a-real-fungi-8144",
+  "name": "A Real Fungi",
+  "collection": "Woodland Friends",
+  "category": "fofo",
+  "file": "woodland-frien-a-real-fungi-8144.webp",
+  "price": 350
+ },
+ {
+  "id": "woodland-frien-autumn-foliage-1175",
+  "name": "Autumn Foliage",
+  "collection": "Woodland Friends",
+  "category": "fofo",
+  "file": "woodland-frien-autumn-foliage-1175.webp",
+  "price": 550
+ },
+ {
+  "id": "woodland-frien-cozy-deer-8117",
+  "name": "Cozy Deer",
+  "collection": "Woodland Friends",
+  "category": "fofo",
+  "file": "woodland-frien-cozy-deer-8117.webp",
+  "price": 550
+ },
+ {
+  "id": "woodland-frien-forest-frolic-2212",
+  "name": "Forest Frolic",
+  "collection": "Woodland Friends",
+  "category": "fofo",
+  "file": "woodland-frien-forest-frolic-2212.webp",
+  "price": 550
+ },
+ {
+  "id": "woodland-frien-hoppy-boi-2885",
+  "name": "Hoppy Boi",
+  "collection": "Woodland Friends",
+  "category": "fofo",
+  "file": "woodland-frien-hoppy-boi-2885.webp",
+  "price": 200
+ },
+ {
+  "id": "woodland-frien-lover-girl-autumn-8282",
+  "name": "Lover Girl Autumn",
+  "collection": "Woodland Friends",
+  "category": "fofo",
+  "file": "woodland-frien-lover-girl-autumn-8282.webp",
+  "price": 550
+ },
+ {
+  "id": "year-of-the-ho-floral-wreath-3636",
+  "name": "Floral Wreath",
+  "collection": "Year of the Horse",
+  "category": "festas",
+  "file": "year-of-the-ho-floral-wreath-3636.webp",
+  "price": 800
+ },
+ {
+  "id": "year-of-the-ho-hanging-lanterns-1188",
+  "name": "Hanging Lanterns",
+  "collection": "Year of the Horse",
+  "category": "festas",
+  "file": "year-of-the-ho-hanging-lanterns-1188.webp",
+  "price": 550
+ },
+ {
+  "id": "year-of-the-ho-horse-gallop-4506",
+  "name": "Horse Gallop",
+  "collection": "Year of the Horse",
+  "category": "festas",
+  "file": "year-of-the-ho-horse-gallop-4506.webp",
+  "price": 350
+ },
+ {
+  "id": "year-of-the-ho-lucky-fortune-1875",
+  "name": "Lucky Fortune",
+  "collection": "Year of the Horse",
+  "category": "festas",
+  "file": "year-of-the-ho-lucky-fortune-1875.webp",
+  "price": 350
+ },
+ {
+  "id": "zen-protocol-bonsai-8208",
+  "name": "Bonsai",
+  "collection": "Zen Protocol",
+  "category": "neon",
+  "file": "zen-protocol-bonsai-8208.webp",
+  "price": 350
+ },
+ {
+  "id": "zen-protocol-cyber-katana-1304",
+  "name": "Cyber Katana",
+  "collection": "Zen Protocol",
+  "category": "neon",
+  "file": "zen-protocol-cyber-katana-1304.webp",
+  "price": 200
+ },
+ {
+  "id": "zen-protocol-hologram-dragon-5630",
+  "name": "Hologram Dragon",
+  "collection": "Zen Protocol",
+  "category": "neon",
+  "file": "zen-protocol-hologram-dragon-5630.webp",
+  "price": 550
+ },
+ {
+  "id": "zen-protocol-jingasa-4315",
+  "name": "Jingasa",
+  "collection": "Zen Protocol",
+  "category": "neon",
+  "file": "zen-protocol-jingasa-4315.webp",
+  "price": 550
+ },
+ {
+  "id": "zen-protocol-o-n-i-8768",
+  "name": "O.N.I",
+  "collection": "Zen Protocol",
+  "category": "neon",
+  "file": "zen-protocol-o-n-i-8768.webp",
+  "price": 550
+ },
+ {
+  "id": "zen-protocol-sakura-city-3961",
+  "name": "Sakura City",
+  "collection": "Zen Protocol",
+  "category": "neon",
+  "file": "zen-protocol-sakura-city-3961.webp",
+  "price": 350
+ },
+ {
+  "id": "zenless-zone-z-billy-kid-6293",
+  "name": "Billy Kid",
+  "collection": "Zenless Zone Zero",
+  "category": "anime",
+  "file": "zenless-zone-z-billy-kid-6293.webp",
+  "price": 200
+ },
+ {
+  "id": "zenless-zone-z-burnice-white-5912",
+  "name": "Burnice White",
+  "collection": "Zenless Zone Zero",
+  "category": "anime",
+  "file": "zenless-zone-z-burnice-white-5912.webp",
+  "price": 350
+ },
+ {
+  "id": "zenless-zone-z-ellen-joe-4717",
+  "name": "Ellen Joe",
+  "collection": "Zenless Zone Zero",
+  "category": "anime",
+  "file": "zenless-zone-z-ellen-joe-4717.webp",
+  "price": 550
+ },
+ {
+  "id": "zenless-zone-z-eous-3903",
+  "name": "Eous",
+  "collection": "Zenless Zone Zero",
+  "category": "anime",
+  "file": "zenless-zone-z-eous-3903.webp",
+  "price": 200
+ },
+ {
+  "id": "zenless-zone-z-hoshimi-miyabi-1149",
+  "name": "Hoshimi Miyabi",
+  "collection": "Zenless Zone Zero",
+  "category": "anime",
+  "file": "zenless-zone-z-hoshimi-miyabi-1149.webp",
+  "price": 350
+ },
+ {
+  "id": "zodiac-aquarius-8634",
+  "name": "Aquarius",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-aquarius-8634.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-aries-0763",
+  "name": "Aries",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-aries-0763.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-cancer-8874",
+  "name": "Cancer",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-cancer-8874.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-capricorn-5405",
+  "name": "Capricorn",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-capricorn-5405.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-gemini-5738",
+  "name": "Gemini",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-gemini-5738.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-leo-5352",
+  "name": "Leo",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-leo-5352.webp",
+  "price": 800
+ },
+ {
+  "id": "zodiac-libra-1646",
+  "name": "Libra",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-libra-1646.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-pisces-4791",
+  "name": "Pisces",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-pisces-4791.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-sagittarius-3660",
+  "name": "Sagittarius",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-sagittarius-3660.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-scorpio-4725",
+  "name": "Scorpio",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-scorpio-4725.webp",
+  "price": 550
+ },
+ {
+  "id": "zodiac-taurus-4061",
+  "name": "Taurus",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-taurus-4061.webp",
+  "price": 800
+ },
+ {
+  "id": "zodiac-virgo-4195",
+  "name": "Virgo",
+  "collection": "Zodiac",
+  "category": "fantasia",
+  "file": "zodiac-virgo-4195.webp",
+  "price": 800
+ }
+]

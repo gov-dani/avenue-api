@@ -1,3 +1,4 @@
+import { guardedFetch } from './external.js';
 // Login Kit + Display API do TikTok (v2). A pessoa autoriza o site pelo login do próprio TikTok,
 // o que já prova que a conta é dela, e o último vídeo público vem da API com o token dela.
 import { env } from './env.js';
@@ -40,7 +41,7 @@ export function authorizeUrl(state: string) {
 async function call(url: string, init: RequestInit): Promise<Record<string, any>> {
   let res: Response;
   try {
-    res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    res = await guardedFetch('tiktok', url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
   } catch {
     throw new TikTokError('O TikTok não respondeu. Tente de novo em instantes.');
   }

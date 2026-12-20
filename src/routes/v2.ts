@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { requireWhitelisted } from '../auth.js';
+import { optionalSessionId, requireWhitelisted } from '../auth.js';
 import { query, queryOne, run, transaction } from '../db.js';
 import { env } from '../env.js';
 import { firstIssue, mediaImageUrl } from '../schemas.js';
@@ -30,8 +30,8 @@ const visitorHash = (identity: string) =>
 
 /** Quem está vendo: conta (cookie) ou, se anônimo, o IP. */
 async function viewerOf(req: FastifyRequest) {
-  const viewer = await req.jwtVerify<{ id: number }>().catch(() => null);
-  return { id: viewer?.id ?? null, hash: visitorHash(viewer?.id ? `u:${viewer.id}` : `ip:${ipKey(req.ip)}`) };
+  const id = await optionalSessionId(req);
+  return { id, hash: visitorHash(id ? `u:${id}` : `ip:${ipKey(req.ip)}`) };
 }
 
 /** Perfil existente e público; senão null. */
@@ -72,8 +72,9 @@ async function loadV2(user: UserRow, viewerHash: string, all = false) {
 
   const [photos, notes] = await Promise.all([
     all || settings.showPhotos
-      ? query<{ id: number; url: string; hidden: number; likes: number; liked: number }>(
-          `SELECT p.id, p.url, p.hidden, COUNT(l.visitor) AS likes, COALESCE(MAX(l.visitor = ?), 0) AS liked
+      ? query<{ id: number; url: string; hidden: number; likes: number; liked: number; comments: number }>(
+          `SELECT p.id, p.url, p.hidden, COUNT(l.visitor) AS likes, COALESCE(MAX(l.visitor = ?), 0) AS liked,
+             (SELECT COUNT(*) FROM photo_comments c WHERE c.photo_id = p.id) AS comments
            FROM user_photos p LEFT JOIN photo_likes l ON l.photo_id = p.id
            WHERE p.user_id = ? ${all ? '' : 'AND p.hidden = 0'}
            GROUP BY p.id, p.url, p.hidden, p.sort_order ORDER BY p.sort_order, p.id`,
@@ -96,7 +97,7 @@ async function loadV2(user: UserRow, viewerHash: string, all = false) {
     settings,
     level: all || settings.showLevel ? profileLevel(user.created_at) : null,
     map: hasCoords && (all || settings.showMap) ? { lat: Number(s.lat), lng: Number(s.lng), label: user.location } : null,
-    photos: photos.map((p) => ({ id: p.id, url: p.url, hidden: Boolean(p.hidden), likes: Number(p.likes), liked: Boolean(Number(p.liked)) })),
+    photos: photos.map((p) => ({ id: p.id, url: p.url, hidden: Boolean(p.hidden), likes: Number(p.likes), liked: Boolean(Number(p.liked)), comments: Number(p.comments) })),
     notes: notes.map((n) => ({
       id: n.id,
       body: n.body,
@@ -170,7 +171,7 @@ export default async function v2Routes(app: FastifyInstance) {
   // Apagar um bilhete: quem escreveu, o dono do perfil ou a gestão
   app.delete<{ Params: { username: string; noteId: string } }>(
     '/profiles/:username/notes/:noteId',
-    { preHandler: requireWhitelisted },
+    { preHandler: requireWhitelisted, config: { rateLimit: { max: 30, timeWindow: '1 minute' } } },
     async (req, reply) => {
       const user = await v2User(req.params.username);
       const noteId = Number(req.params.noteId);
@@ -192,7 +193,7 @@ export default async function v2Routes(app: FastifyInstance) {
   });
 
   // Dono edita fotos, localização do mapa e quais seções aparecem
-  app.put('/me/v2', { preHandler: requireWhitelisted }, async (req, reply) => {
+  app.put('/me/v2', { preHandler: requireWhitelisted, config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const me = req.currentUser!;
     const parsed = saveSchema.safeParse(req.body);
     if (!parsed.success) return reply.code(400).send({ error: firstIssue(parsed.error) });

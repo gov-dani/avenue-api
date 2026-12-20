@@ -3,13 +3,16 @@ import type { FastifyInstance } from 'fastify';
 import { env } from '../env.js';
 import { queryOne, run } from '../db.js';
 import { canPickTheme } from '../badges.js';
-import { requireWhitelisted } from '../auth.js';
+import { optionalSessionId, requireWhitelisted } from '../auth.js';
 import { firstIssue, profileSchema, themeSchema } from '../schemas.js';
 import { fetchActivity } from '../presence.js';
 import { geocode } from '../v2.js';
 import { refreshIfStale } from '../roblox-store.js';
 import { refreshIfStale as refreshTwitch } from '../twitch-store.js';
 import { refreshIfStale as refreshValorant } from '../valorant-store.js';
+import { ownsDecoration, shopItemByUrl } from '../shop.js';
+
+const FREE_DECORATIONS = new Set(['/decorations/butterflies.gif', '/decorations/roses.gif']);
 import { WHITELISTED_SQL, applySync, findById, findByUsername, isLinked, isWhitelisted, saveProfile, setTheme, toPrivate, toPublic } from '../users.js';
 
 const VIEW_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -52,10 +55,10 @@ export default async function profileRoutes(app: FastifyInstance) {
       const user = await findByUsername(req.params.username);
       if (!user || !isWhitelisted(user)) return reply.code(204).send();
 
-      const viewer = await req.jwtVerify<{ id: number }>().catch(() => null);
-      if (viewer?.id === user.id) return reply.code(204).send();
+      const viewerId = await optionalSessionId(req);
+      if (viewerId === user.id) return reply.code(204).send();
 
-      const identity = viewer?.id ? `u:${viewer.id}` : `ip:${ipKey(req.ip)}`;
+      const identity = viewerId ? `u:${viewerId}` : `ip:${ipKey(req.ip)}`;
       const visitor = createHash('sha256').update(`${env.JWT_SECRET}|${identity}`).digest('hex').slice(0, 32);
       const now = Date.now();
 
@@ -78,13 +81,18 @@ export default async function profileRoutes(app: FastifyInstance) {
     },
   );
 
-  app.put('/me/profile', { preHandler: requireWhitelisted }, async (req, reply) => {
+  app.put('/me/profile', { preHandler: requireWhitelisted, config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const parsed = profileSchema.safeParse(req.body);
     if (!parsed.success) return reply.code(400).send({ error: firstIssue(parsed.error) });
     const p = parsed.data;
 
     const linked = isLinked(req.currentUser!);
     const id = req.currentUser!.id;
+    // Decoração da loja só vale para quem comprou
+    const shopDeco = shopItemByUrl(p.avatarDecoration);
+    // Qualquer arquivo de /decorations que não seja da loja nem uma das antigas gratuitas é recusado
+    if (p.avatarDecoration.startsWith('/decorations/') && !shopDeco && !FREE_DECORATIONS.has(p.avatarDecoration)) return reply.code(400).send({ error: 'Decoração inválida' });
+    if (shopDeco && !(await ownsDecoration(id, shopDeco.id))) return reply.code(403).send({ error: 'Compre esta decoração na loja antes de usar' });
     const before = await queryOne<{ lat: string | null; location: string }>('SELECT lat, location FROM user_profiles WHERE user_id = ?', [id]);
     await saveProfile(id, p, linked);
     // O mapa do perfil acompanha a localização: só procura de novo se o texto mudou ou ainda não tem ponto
@@ -98,7 +106,7 @@ export default async function profileRoutes(app: FastifyInstance) {
   });
 
   // Cor do perfil: só quem um owner liberou (ou está liberado por Discord ID)
-  app.put('/me/theme', { preHandler: requireWhitelisted }, async (req, reply) => {
+  app.put('/me/theme', { preHandler: requireWhitelisted, config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const parsed = themeSchema.safeParse(req.body);
     if (!parsed.success) return reply.code(400).send({ error: 'Cor inválida' });
     if (!canPickTheme(req.currentUser!)) return reply.code(403).send({ error: 'Você ainda não foi liberado para mudar a cor do perfil' });

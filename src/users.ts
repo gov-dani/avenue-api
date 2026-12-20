@@ -34,6 +34,7 @@ export interface UserRow {
   created_at: string;
   whitelisted: number;
   theme_allowed: number;
+  sessions_valid_after: string | null;
   // user_profiles
   display_name: string;
   bio: string;
@@ -49,7 +50,6 @@ export interface UserRow {
   show_activity: number;
   show_views: number;
   link_layout: 'list' | 'grid' | 'icons';
-  xmas: number;
   gate_enabled: number;
   gate_text: string;
   gate_effects: string;
@@ -107,16 +107,18 @@ export interface UserRow {
   games: Game[];
   gear: Gear[];
   badges: string[];
+  /** Conquistas automáticas (user_achievements) */
+  achievements: string[];
 }
 
-type BaseRow = Omit<UserRow, 'links' | 'games' | 'gear' | 'badges' | 'discord_synced_at'> & {
+type BaseRow = Omit<UserRow, 'links' | 'games' | 'gear' | 'badges' | 'achievements' | 'discord_synced_at'> & {
   discord_synced_at: string | null;
 };
 
 const SELECT_USER = `
-  SELECT u.id, u.discord_id, u.username, u.role, u.views, u.created_at, u.whitelisted, u.theme_allowed,
+  SELECT u.id, u.discord_id, u.username, u.role, u.views, u.created_at, u.whitelisted, u.theme_allowed, u.sessions_valid_after,
          p.display_name, p.bio, p.location, p.avatar_url, p.banner_url, p.discord, p.music_url, p.music_title,
-         p.avatar_decoration, p.name_style, p.name_font, p.show_activity, p.show_views, p.link_layout, p.xmas,
+         p.avatar_decoration, p.name_style, p.name_font, p.show_activity, p.show_views, p.link_layout,
          p.gate_enabled, p.gate_text, p.gate_effects, p.gate_color, p.gate_bg, p.theme,
          d.handle AS discord_handle, d.name AS discord_name, d.avatar_url AS discord_avatar,
          d.banner_url AS discord_banner, d.accent AS discord_accent, d.synced_at AS discord_synced_at,
@@ -148,11 +150,12 @@ async function hydrate(rows: BaseRow[]): Promise<UserRow[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
 
-  const [links, games, gear, badges] = await Promise.all([
+  const [links, games, gear, badges, achievements] = await Promise.all([
     query<Link & { user_id: number }>('SELECT user_id, label, url FROM user_links WHERE user_id IN (?) ORDER BY sort_order', [ids]),
     query<Game & { user_id: number }>('SELECT user_id, name, detail FROM user_games WHERE user_id IN (?) ORDER BY sort_order', [ids]),
     query<Gear & { user_id: number }>('SELECT user_id, category, name, image_url AS image FROM user_gear WHERE user_id IN (?) ORDER BY sort_order', [ids]),
     query<{ user_id: number; badge: string }>('SELECT user_id, badge FROM user_badges WHERE user_id IN (?) AND (expires_at IS NULL OR expires_at > UTC_TIMESTAMP())', [ids]),
+    query<{ user_id: number; achievement: string }>('SELECT user_id, achievement FROM user_achievements WHERE user_id IN (?) ORDER BY earned_at', [ids]),
   ]);
 
   const by = <T extends { user_id: number }>(list: T[], id: number) => list.filter((x) => x.user_id === id);
@@ -163,6 +166,7 @@ async function hydrate(rows: BaseRow[]): Promise<UserRow[]> {
     games: by(games, r.id).map(({ name, detail }) => ({ name, detail })),
     gear: by(gear, r.id).map(({ category, name, image }) => ({ category, name, image })),
     badges: by(badges, r.id).map((b) => b.badge),
+    achievements: by(achievements, r.id).map((a) => a.achievement),
   }));
 }
 
@@ -274,9 +278,9 @@ export async function saveProfile(id: number, p: ProfileInput, linked: boolean) 
   await transaction(async (tx) => {
     await tx(
       `UPDATE user_profiles SET display_name = ?, bio = ?, location = ?, avatar_url = ?, banner_url = ?, music_url = ?,
-         music_title = ?, avatar_decoration = ?, name_style = ?, name_font = ?, discord = ?, show_activity = ?, show_views = ?, link_layout = ?, xmas = ?,
+         music_title = ?, avatar_decoration = ?, name_style = ?, name_font = ?, discord = ?, show_activity = ?, show_views = ?, link_layout = ?,
          gate_enabled = ?, gate_text = ?, gate_effects = ?, gate_color = ?, gate_bg = ? WHERE user_id = ?`,
-      [p.displayName, p.bio, p.location, p.avatarUrl, p.bannerUrl, p.musicUrl, p.musicTitle, p.avatarDecoration, p.nameStyle, p.nameFont, p.discord, Number(p.showActivity), Number(p.showViews), p.linkLayout, Number(p.xmas ?? false),
+      [p.displayName, p.bio, p.location, p.avatarUrl, p.bannerUrl, p.musicUrl, p.musicTitle, p.avatarDecoration, p.nameStyle, p.nameFont, p.discord, Number(p.showActivity), Number(p.showViews), p.linkLayout,
         Number(p.gate.enabled), p.gate.text || 'click to enter...', [...new Set(p.gate.effects)].join(','), p.gate.color.toLowerCase(), p.gate.bg.toLowerCase(), id],
     );
     // Conta sem Discord de verdade (atalho de dev) não tem o que sincronizar
@@ -342,8 +346,6 @@ export async function setBadges(id: number, badges: string[]) {
 export function toPublic(u: UserRow) {
   return {
     username: u.username,
-    /** Perfil na versão 2 (fotos, mapa, bilhetes), liberado para todos */
-    v2: true,
     displayName: u.display_name,
     bio: u.bio,
     location: u.location,
@@ -362,11 +364,10 @@ export function toPublic(u: UserRow) {
     role: publicRole(u),
     links: u.links,
     linkLayout: u.link_layout,
-    xmas: Boolean(u.xmas),
     gate: {
       enabled: Boolean(u.gate_enabled),
       text: u.gate_text,
-      effects: u.gate_effects ? u.gate_effects.split(',') : [],
+      effects: u.gate_effects ? u.gate_effects.split(',').filter((x) => x !== 'snow') : [],
       color: u.gate_color,
       bg: u.gate_bg,
     },
@@ -426,11 +427,14 @@ export function toPublic(u: UserRow) {
 const MANAGER_DISCORD_IDS = new Set(['504882460106948619', '257980670310088705']);
 export const canManage = (u: UserRow) => MANAGER_DISCORD_IDS.has(u.discord_id);
 
+// Na DEV (NODE_ENV=development com o site em localhost) ninguém precisa de whitelist
+const WHITELIST_OFF = env.NODE_ENV === 'development' && ['localhost', '127.0.0.1'].includes(new URL(env.WEB_URL).hostname);
+
 /** Mesma regra de isWhitelisted, para usar em consultas (gestores têm perfil mesmo sem pedir a whitelist). */
-export const WHITELISTED_SQL = `(u.whitelisted = 1 OR u.discord_id IN (${[...MANAGER_DISCORD_IDS].map((id) => `'${id}'`).join(', ')}))`;
+export const WHITELISTED_SQL = WHITELIST_OFF ? '1=1' : `(u.whitelisted = 1 OR u.discord_id IN (${[...MANAGER_DISCORD_IDS].map((id) => `'${id}'`).join(', ')}))`;
 
 /** Só quem passou pela whitelist (ou é da gestão) tem perfil público. */
-export const isWhitelisted = (u: UserRow) => Boolean(u.whitelisted) || canManage(u);
+export const isWhitelisted = (u: UserRow) => WHITELIST_OFF || Boolean(u.whitelisted) || canManage(u);
 
 /** Pedido de vínculo ainda esperando o código na bio (vence em CODE_TTL_MIN minutos). */
 function pendingCode(username: string, code: string, at: string | null) {

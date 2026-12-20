@@ -1,5 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyReply } from 'fastify';
+import { run } from '../db.js';
+import { CODE_PATTERN, attachInvite } from '../progress.js';
 import { env, isProd } from '../env.js';
 import { COOKIE_NAME, requireUser, sessionCookieOptions } from '../auth.js';
 import {
@@ -16,6 +18,8 @@ import { isWhitelisted, loginWithDiscord, toPrivate, type UserRow } from '../use
 const STATE_COOKIE = 'ag_oauth_state';
 // Guarda para onde voltar depois do Discord (ex.: "Sincronizar" no painel)
 const NEXT_COOKIE = 'ag_oauth_next';
+// Código de convite de quem chegou por um link; só vale se a conta for criada nesta entrada
+const INVITE_COOKIE = 'ag_invite';
 const oauthCookie = { path: '/', httpOnly: true, sameSite: 'lax', secure: isProd, maxAge: 600 } as const;
 const limit = (max: number) => ({ config: { rateLimit: { max, timeWindow: '1 minute' } } });
 
@@ -36,13 +40,15 @@ export default async function authRoutes(app: FastifyInstance) {
 
   app.get('/auth/config', async () => ({ discord: discordEnabled, dev: devLoginEnabled }));
 
-  app.get<{ Querystring: { next?: string } }>('/auth/discord', limit(20), async (req, reply) => {
+  app.get<{ Querystring: { next?: string; convite?: string } }>('/auth/discord', limit(20), async (req, reply) => {
     if (!discordEnabled) return fail(reply, 'indisponivel');
 
     const state = randomBytes(16).toString('hex');
     reply.setCookie(STATE_COOKIE, state, oauthCookie);
     // Só aceita o destino conhecido, nunca uma URL vinda da query
     if (req.query.next === 'painel') reply.setCookie(NEXT_COOKIE, 'painel', oauthCookie);
+    const invite = (req.query.convite ?? '').toUpperCase();
+    if (CODE_PATTERN.test(invite)) reply.setCookie(INVITE_COOKIE, invite, oauthCookie);
     return reply.redirect(authorizeUrl(state));
   });
 
@@ -54,6 +60,8 @@ export default async function authRoutes(app: FastifyInstance) {
       const back = req.cookies[NEXT_COOKIE] === 'painel';
       reply.clearCookie(STATE_COOKIE, { path: '/' });
       reply.clearCookie(NEXT_COOKIE, { path: '/' });
+      const invite = req.cookies[INVITE_COOKIE] ?? '';
+      reply.clearCookie(INVITE_COOKIE, { path: '/' });
 
       if (req.query.error) return fail(reply, 'cancelado');
       const { code, state } = req.query;
@@ -71,6 +79,7 @@ export default async function authRoutes(app: FastifyInstance) {
           bannerUrl: discordBannerUrl(d),
           accent: discordAccent(d),
         });
+        if (created && invite) await attachInvite(user.id, invite).catch((err) => req.log.warn(err, 'não foi possível registrar o convite'));
         return startSession(reply, user, created, back && !created);
       } catch (err) {
         req.log.error(err, 'falha no login com Discord');
@@ -80,7 +89,7 @@ export default async function authRoutes(app: FastifyInstance) {
   );
 
   // Só em desenvolvimento e sem app Discord configurado: simula um login para testar o site
-  app.get<{ Querystring: { name?: string } }>('/auth/dev-login', limit(20), async (req, reply) => {
+  app.get<{ Querystring: { name?: string; convite?: string } }>('/auth/dev-login', limit(20), async (req, reply) => {
     if (!devLoginEnabled) return reply.code(404).send({ error: 'Não encontrado' });
 
     const name = (req.query.name ?? '').trim().slice(0, 20) || 'dev';
@@ -92,7 +101,21 @@ export default async function authRoutes(app: FastifyInstance) {
       bannerUrl: '',
       accent: '',
     });
+    const invite = (req.query.convite ?? '').toUpperCase();
+    if (created && invite) await attachInvite(user.id, invite).catch(() => false);
     return startSession(reply, user, created);
+  });
+
+  // Encerra o login em todos os aparelhos (inclusive este: cai um login novo só para o aparelho atual)
+  app.post('/auth/logout-all', { preHandler: requireUser, ...limit(5) }, async (req, reply) => {
+    const user = req.currentUser!;
+    // Hora do servidor da API (a mesma que carimba o token): o relógio do banco pode estar alguns segundos fora
+    const cutoff = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    await run('UPDATE users SET sessions_valid_after = ? WHERE id = ?', [cutoff, user.id]);
+    req.log.info({ userId: user.id }, 'sessões encerradas em todos os aparelhos');
+    const token = app.jwt.sign({ id: user.id }, { expiresIn: '30d' });
+    reply.setCookie(COOKIE_NAME, token, sessionCookieOptions(isProd));
+    return reply.code(204).send();
   });
 
   app.post('/auth/logout', async (_req, reply) => {

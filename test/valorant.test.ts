@@ -1,10 +1,14 @@
+import { guard } from '../src/external.js';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
 import { ValorantError, fetchSnapshot, parseRiotId, trackerUrl } from '../src/valorant.ts';
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify({ status, data }), { status });
 
-afterEach(() => mock.restoreAll());
+afterEach(() => {
+  mock.restoreAll();
+  guard.reset();
+});
 
 describe('valorant', () => {
   it('lê Nome#TAG e recusa o que não é um Riot ID', () => {

@@ -1,3 +1,4 @@
+import { guardedFetch } from './external.js';
 // HenrikDev: API não oficial do Valorant. O que vem dela é enfeite do perfil, então toda falha
 // de rank vira "sem rank" e o Riot ID continua valendo.
 const TIMEOUT_MS = 6000;
@@ -38,7 +39,7 @@ export const trackerUrl = (name: string, tag: string) =>
 async function get<T>(path: string, key: string): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${BASE}${path}`, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: { Accept: 'application/json', Authorization: key } });
+    res = await guardedFetch('valorant', `${BASE}${path}`, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: { Accept: 'application/json', Authorization: key } }, { ttlMs: 2 * 60_000, key: `${path}` });
   } catch {
     throw new ValorantError('O serviço de rank do Valorant não respondeu. Tente de novo em instantes.');
   }

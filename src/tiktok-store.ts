@@ -1,3 +1,4 @@
+import { open, seal } from './crypto.js';
 import { queryOne, run } from './db.js';
 import { fetchLatestVideo, refreshTokens, TikTokError, type TikTokTokens, type TikTokVideo } from './tiktok.js';
 
@@ -6,7 +7,7 @@ const sqlDate = (secondsFromNow: number) => new Date(Date.now() + secondsFromNow
 export const saveTokens = (userId: number, t: TikTokTokens) =>
   run(
     `UPDATE user_tiktok SET access_token = ?, refresh_token = ?, access_expires_at = ?, refresh_expires_at = ? WHERE user_id = ?`,
-    [t.accessToken, t.refreshToken, sqlDate(t.expiresIn), sqlDate(t.refreshExpiresIn), userId],
+    [seal(t.accessToken), seal(t.refreshToken), sqlDate(t.expiresIn), sqlDate(t.refreshExpiresIn), userId],
   );
 
 interface TokenRow {
@@ -23,9 +24,9 @@ async function accessToken(userId: number): Promise<string> {
     [userId],
   );
   if (!row) throw new TikTokError('Sem TikTok vinculado', true);
-  if (row.access_left > 300) return row.access_token;
+  if (row.access_left > 300) return open(row.access_token);
 
-  const fresh = await refreshTokens(row.refresh_token);
+  const fresh = await refreshTokens(open(row.refresh_token));
   await saveTokens(userId, fresh);
   return fresh.accessToken;
 }

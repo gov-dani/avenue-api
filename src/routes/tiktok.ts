@@ -1,6 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import { requireWhitelisted } from '../auth.js';
+import { open } from '../crypto.js';
 import { env, isProd } from '../env.js';
 import { queryOne, run } from '../db.js';
 import { authorizeUrl, exchangeCode, fetchProfile, revoke, tiktokEnabled, TikTokError } from '../tiktok.js';
@@ -81,7 +82,7 @@ export default async function tiktokRoutes(app: FastifyInstance) {
     const row = await queryOne<{ access_token: string }>('SELECT access_token FROM user_tiktok WHERE user_id = ?', [userId]);
     await run('DELETE FROM user_tiktok WHERE user_id = ?', [userId]);
     forgetVideo(userId);
-    if (row?.access_token) await revoke(row.access_token);
+    if (row?.access_token) await revoke(open(row.access_token));
     return toPrivate((await findById(userId))!);
   });
 }

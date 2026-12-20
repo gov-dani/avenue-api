@@ -1,10 +1,14 @@
+import { guard } from '../src/external.js';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
 import { ROBLOX_NAME, RobloxError, fetchSnapshot, findByName, newCode } from '../src/roblox.ts';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
-afterEach(() => mock.restoreAll());
+afterEach(() => {
+  mock.restoreAll();
+  guard.reset();
+});
 
 describe('roblox', () => {
   it('só aceita @ de 3 a 20 letras, números ou _', () => {

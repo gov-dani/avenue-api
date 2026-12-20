@@ -1,3 +1,4 @@
+import { guardedFetch } from './external.js';
 export const MAX_PHOTOS = 24;
 /** Formato das fotos: proporção original (como no Instagram), retrato 4:5 ou quadrada. Valor antigo 'tall' vale como natural. */
 export const V2_LAYOUTS = ['natural', 'portrait', 'square'] as const;
@@ -57,10 +58,10 @@ export async function geocode(place: string): Promise<{ lat: number; lng: number
   const q = place.trim();
   if (!q) return null;
   try {
-    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`, {
+    const res = await guardedFetch('geocode', `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`, {
       headers: { 'User-Agent': 'avenue-profile/1.0', 'Accept-Language': 'pt-BR' },
       signal: AbortSignal.timeout(5000),
-    });
+    }, { ttlMs: 24 * 60 * 60_000 });
     if (!res.ok) return null;
     const [hit] = (await res.json()) as { lat: string; lon: string }[];
     const lat = Number(hit?.lat);

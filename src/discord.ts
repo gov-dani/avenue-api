@@ -6,7 +6,7 @@ const CDN = 'https://cdn.discordapp.com';
 export const discordEnabled = Boolean(env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET);
 
 // Atalho de desenvolvimento: só existe fora de produção e sem app Discord configurado
-export const devLoginEnabled = env.NODE_ENV === 'development' && !discordEnabled;
+export const devLoginEnabled = env.NODE_ENV === 'development' && env.ALLOW_DEV_LOGIN === '1' && !discordEnabled;
 
 export interface DiscordUser {
   id: string;
@@ -135,7 +135,7 @@ export async function fetchLanyard(discordId: string): Promise<Activity> {
         },
         spotify:
           d.listening_to_spotify && d.spotify
-            ? { song: d.spotify.song, artist: d.spotify.artist, album: d.spotify.album, art: d.spotify.album_art_url }
+            ? { song: d.spotify.song, artist: d.spotify.artist, album: d.spotify.album, art: d.spotify.album_art_url.startsWith('https://i.scdn.co/') ? d.spotify.album_art_url : '' }
             : undefined,
         custom: custom && (custom.state || custom.emoji?.name)
           ? { text: custom.state ?? '', emoji: custom.emoji?.name ?? '' }
