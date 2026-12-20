@@ -1,6 +1,5 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
-chcp 65001 >nul
 title Avenue API - atualizar VPS
 
 rem ============================================================
@@ -106,7 +105,10 @@ if errorlevel 1 (
   call npm install -g pm2 --no-audit --no-fund || goto :falha
 )
 
-call pm2 describe "%PM2_NAME%" >nul 2>&1
+rem Toda saida do pm2 vai para arquivo: no console do Windows o pm2 as vezes cai com "write EIO" ao desenhar tabelas.
+rem O resultado e decidido pela porta aberta (mais abaixo), nao pelo codigo de retorno do pm2.
+set "PM2LOG=%TEMP%\avenue-pm2.log"
+call pm2 describe "%PM2_NAME%" >"%PM2LOG%" 2>&1
 if errorlevel 1 (
   rem Primeira vez com pm2: libera a porta se um node solto ainda estiver nela
   set "PORT=%DEFAULT_PORT%"
@@ -116,11 +118,12 @@ if errorlevel 1 (
     echo [Avenue] Encerrando processo antigo na porta !PORT! ^(PID %%P^) para o pm2 assumir.
     taskkill /f /pid %%P >nul 2>&1
   )
-  call pm2 start dist\server.js --name "%PM2_NAME%" --time || goto :falha
+  call pm2 start dist\server.js --name "%PM2_NAME%" --time >"%PM2LOG%" 2>&1
 ) else (
-  call pm2 restart "%PM2_NAME%" --update-env || goto :falha
+  call pm2 restart "%PM2_NAME%" --update-env >"%PM2LOG%" 2>&1
 )
-call pm2 save >nul 2>&1
+call pm2 save >>"%PM2LOG%" 2>&1
+timeout /t 3 /nobreak >nul
 
 rem --- confere que subiu ---------------------------------------
 echo.
@@ -137,12 +140,11 @@ for /l %%T in (1,1,20) do (
 )
 if not defined OK (
   echo [ERRO] A API nao abriu a porta !PORT! em 40s. Ultimas linhas do log:
-  call pm2 logs "%PM2_NAME%" --lines 30 --nostream
+  call pm2 logs "%PM2_NAME%" --lines 30 --nostream >>"%PM2LOG%" 2>&1
+  type "%PM2LOG%"
   goto :falha
 )
 
-echo.
-call pm2 status "%PM2_NAME%"
 echo.
 echo ============================================================
 echo  [Avenue] PRONTO. API atualizada e rodando na porta !PORT!.
