@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { isGrantable } from '../../badges.js';
 import { queryOne } from '../../db.js';
 import { adminUserSchema, firstIssue, grantsSchema, themeAccessSchema, profileSchema, RESERVED_USERNAMES } from '../../schemas.js';
-import { applySync, canManage, deleteUser, findByUsername, isLinked, listUsers, saveProfile, setBadges, setRole, setThemeAllowed, setUsername, setViews } from '../../users.js';
+import { applySync, deleteUser, findByUsername, isLinked, listUsers, saveProfile, setBadges, setRole, setThemeAllowed, setUsername } from '../../users.js';
 import { audit, asCard, asDetail } from './shared.js';
 
 export default async function userRoutes(app: FastifyInstance) {
@@ -36,7 +36,7 @@ export default async function userRoutes(app: FastifyInstance) {
   app.patch<{ Params: { username: string } }>('/owner/users/:username', async (req, reply) => {
     const parsed = adminUserSchema.safeParse(req.body);
     if (!parsed.success) return reply.code(400).send({ error: parsed.error.issues[0]!.message });
-    const { role, username, views } = parsed.data;
+    const { role, username } = parsed.data;
 
     const target = await findByUsername(req.params.username);
     if (!target) return reply.code(404).send({ error: 'Usuário não encontrado' });
@@ -57,10 +57,6 @@ export default async function userRoutes(app: FastifyInstance) {
     if (role && role !== target.role) {
       await setRole(target.id, role);
       await audit(actor, 'cargo alterado', target.username, `${target.role} → ${role}`);
-    }
-    if (views !== undefined && views !== target.views) {
-      await setViews(target.id, views);
-      await audit(actor, 'visualizações alteradas', target.username, `${target.views} → ${views}`);
     }
 
     return asDetail((await findByUsername(username ?? target.username))!);
@@ -96,7 +92,7 @@ export default async function userRoutes(app: FastifyInstance) {
   app.delete<{ Params: { username: string } }>('/owner/users/:username', async (req, reply) => {
     const target = await findByUsername(req.params.username);
     if (!target) return reply.code(404).send({ error: 'Usuário não encontrado' });
-    if (canManage(target)) return reply.code(403).send({ error: 'Esta conta não pode ser apagada' });
+    if (target.id === req.currentUser!.id) return reply.code(403).send({ error: 'Você não pode apagar a própria conta' });
 
     await deleteUser(target.id);
     await audit(req.currentUser!, 'conta apagada', target.username, target.display_name);
