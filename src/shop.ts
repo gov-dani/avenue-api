@@ -12,7 +12,17 @@ const EARN_KINDS = new Set(['xp', 'discord', 'temporada', 'epica', 'cadeia']);
 /** Limites contra abuso de presentes: no dia, no total e para a mesma pessoa. */
 export const GIFT_LIMITS = { perDay: 20, perRecipientPerDay: 3 } as const;
 
+/** Contas (Discord ID) com AV9coins infinitas: o saldo não desce e comprar ou presentear nunca falta. */
+const UNLIMITED_DISCORD_IDS = new Set(['504882460106948619']);
+const UNLIMITED_BALANCE = 999_999_999;
+
+async function hasUnlimitedCoins(userId: number): Promise<boolean> {
+  const row = await queryOne<{ discord_id: string }>('SELECT discord_id FROM users WHERE id = ?', [userId]);
+  return !!row && UNLIMITED_DISCORD_IDS.has(row.discord_id);
+}
+
 export async function coinBalance(userId: number): Promise<number> {
+  if (await hasUnlimitedCoins(userId)) return UNLIMITED_BALANCE;
   const row = await queryOne<{ s: number | null }>('SELECT SUM(amount) AS s FROM coin_log WHERE user_id = ?', [userId]);
   return Number(row?.s ?? 0);
 }
@@ -62,6 +72,7 @@ export async function buyDecoration(userId: number, id: string): Promise<{ balan
   const item = shopItem(id);
   if (!item) throw new ShopError('Decoração não encontrada', 404);
   const price = priceNow(item); // o preço vem sempre do servidor, com a promoção de agora
+  const unlimited = await hasUnlimitedCoins(userId);
   await withRetry(() => transaction(async (tx) => {
     // Trava a conta durante a compra: duas compras ao mesmo tempo não gastam o mesmo saldo duas vezes
     await tx('UPDATE users SET id = id WHERE id = ?', [userId]);
@@ -74,8 +85,8 @@ export async function buyDecoration(userId: number, id: string): Promise<{ balan
     const res = await tx(
       `INSERT INTO coin_log (user_id, kind, ref, amount)
        SELECT ?, 'compra', ?, ? FROM DUAL
-       WHERE (SELECT COALESCE(SUM(amount), 0) FROM coin_log WHERE user_id = ?) >= ?`,
-      [userId, id, -price, userId, price],
+       WHERE ? OR (SELECT COALESCE(SUM(amount), 0) FROM coin_log WHERE user_id = ?) >= ?`,
+      [userId, id, -price, unlimited, userId, price],
     );
     if (res.affectedRows === 0) throw new ShopError('Saldo de AV9coins insuficiente', 402);
   }));
@@ -105,6 +116,7 @@ export async function giftDecoration(fromId: number, toId: number, id: string, m
   if (!item) throw new ShopError('Decoração não encontrada', 404);
   if (fromId === toId) throw new ShopError('Para você mesmo, use o botão de comprar', 400);
   const price = priceNow(item);
+  const unlimited = await hasUnlimitedCoins(fromId);
   const giftId = await withRetry(() => transaction(async (tx) => {
     // Trava as duas contas sempre na mesma ordem: dois amigos se presenteando ao mesmo tempo não travam um ao outro
     const [a, b] = fromId < toId ? [fromId, toId] : [toId, fromId];
@@ -125,8 +137,8 @@ export async function giftDecoration(fromId: number, toId: number, id: string, m
     const res = await tx(
       `INSERT INTO coin_log (user_id, kind, ref, amount)
        SELECT ?, 'presente', ?, ? FROM DUAL
-       WHERE (SELECT COALESCE(SUM(amount), 0) FROM coin_log WHERE user_id = ?) >= ?`,
-      [fromId, `${id}>${toId}`, -price, fromId, price],
+       WHERE ? OR (SELECT COALESCE(SUM(amount), 0) FROM coin_log WHERE user_id = ?) >= ?`,
+      [fromId, `${id}>${toId}`, -price, unlimited, fromId, price],
     );
     if (res.affectedRows === 0) throw new ShopError('Saldo de AV9coins insuficiente', 402);
     const gift = await tx('INSERT INTO decoration_gifts (from_user, to_user, deco_id, price, message) VALUES (?, ?, ?, ?, ?)', [fromId, toId, id, price, message]);
