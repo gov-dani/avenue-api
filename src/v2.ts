@@ -30,10 +30,24 @@ export interface ProfileLevel {
   next: { label: string; inDays: number } | null;
   /** 0 a 1, do nível atual até o próximo */
   progress: number;
+  /** Nível exclusivo, fora da escada normal */
+  special?: boolean;
+  /** Texto do balão ao passar o mouse (só no nível exclusivo) */
+  tip?: string;
 }
 
+/** Nível exclusivo de contas específicas (id do Discord) */
+const SPECIAL_LEVELS: Record<string, { key: string; label: string; color: string; tip: string }> = {
+  '504882460106948619': {
+    key: 'namorado',
+    label: 'Namorado da Giih',
+    color: '#ff4fa3',
+    tip: 'Esse usuario atingiu o ranking máximo, ele é namorado da Giih',
+  },
+};
+
 /** createdAt vem do banco como "YYYY-MM-DD HH:MM:SS" em UTC. */
-export function profileLevel(createdAt: string, now = Date.now()): ProfileLevel {
+export function profileLevel(createdAt: string, now = Date.now(), discordId?: string): ProfileLevel {
   const born = Date.parse(createdAt.replace(' ', 'T') + 'Z');
   const days = Number.isNaN(born) ? 0 : Math.max(0, Math.floor((now - born) / 86_400_000));
 
@@ -41,6 +55,11 @@ export function profileLevel(createdAt: string, now = Date.now()): ProfileLevel 
   while (i + 1 < TIERS.length && days >= TIERS[i + 1]!.days) i++;
   const cur = TIERS[i]!;
   const nxt = TIERS[i + 1];
+
+  const special = discordId ? SPECIAL_LEVELS[discordId] : undefined;
+  if (special) {
+    return { ...special, tier: TIERS.length, days, next: null, progress: 1, special: true };
+  }
 
   return {
     key: cur.key,

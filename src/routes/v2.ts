@@ -95,7 +95,7 @@ async function loadV2(user: UserRow, viewerHash: string, all = false) {
   return {
     ownerId: user.id,
     settings,
-    level: all || settings.showLevel ? profileLevel(user.created_at) : null,
+    level: all || settings.showLevel ? profileLevel(user.created_at, Date.now(), user.discord_id) : null,
     map: hasCoords && (all || settings.showMap) ? { lat: Number(s.lat), lng: Number(s.lng), label: user.location } : null,
     photos: photos.map((p) => ({ id: p.id, url: p.url, hidden: Boolean(p.hidden), likes: Number(p.likes), liked: Boolean(Number(p.liked)), comments: Number(p.comments) })),
     notes: notes.map((n) => ({
