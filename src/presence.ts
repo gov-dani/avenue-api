@@ -57,10 +57,10 @@ export function startPresenceBot(log: FastifyBaseLogger) {
   }
 
   // Só precisa de Guilds e GuildPresences (esta última é "privileged": ativar no portal)
-  // Invisível: aparece offline no Discord, mas continua recebendo a presença dos membros
+  // Online como ausente (lua amarela): o bot aparece na lista do servidor e continua recebendo a presença dos membros
   client = new Client({
     intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildPresences, GatewayIntentBits.GuildMessages, GatewayIntentBits.GuildVoiceStates],
-    presence: { status: 'invisible' },
+    presence: { status: 'idle' },
   });
   client.on('error', (err) => log.error(err, 'bot de presença'));
   trackActivity(client, guildIds, log);
