@@ -25,13 +25,15 @@ set "DEFAULT_PORT=4000"
 
 rem --- descobre a pasta da API ---------------------------------
 set "APP_DIR="
-if exist "%~dp0..\package.json" (
-  for %%I in ("%~dp0..") do set "APP_DIR=%%~fI"
-) else if exist "%~dp0package.json" (
-  set "APP_DIR=%~dp0"
-) else (
-  rem Arquivo solto numa pasta vazia/nova: usa a propria pasta como destino
-  set "APP_DIR=%~dp0"
+rem O vigia (auto-pull.mjs) roda uma copia deste arquivo e informa a pasta aqui
+if defined AVENUE_APP_DIR set "APP_DIR=%AVENUE_APP_DIR%"
+if not defined APP_DIR (
+  if exist "%~dp0..\package.json" (
+    for %%I in ("%~dp0..") do set "APP_DIR=%%~fI"
+  ) else (
+    rem Arquivo solto numa pasta vazia/nova: usa a propria pasta como destino
+    set "APP_DIR=%~dp0"
+  )
 )
 if "!APP_DIR:~-1!"=="\" set "APP_DIR=!APP_DIR:~0,-1!"
 
@@ -124,6 +126,16 @@ if errorlevel 1 (
   call pm2 start dist\server.js --name "%PM2_NAME%" --time >"%PM2LOG%" 2>&1
 ) else (
   call pm2 restart "%PM2_NAME%" --update-env >"%PM2LOG%" 2>&1
+)
+
+rem Vigia do GitHub: confere o main a cada 30s e aplica commits novos sozinho (deploy\auto-pull.mjs).
+rem Se ja existe, nao mexe (este script pode estar rodando por dentro dele).
+if not defined AVENUE_NO_AUTOPULL_START (
+  call pm2 describe avenue-autopull >>"%PM2LOG%" 2>&1
+  if errorlevel 1 (
+    call pm2 start deploy\auto-pull.mjs --name avenue-autopull >>"%PM2LOG%" 2>&1
+    echo [Avenue] Vigia automatico do GitHub ligado ^(pm2: avenue-autopull^).
+  )
 )
 call pm2 save >>"%PM2LOG%" 2>&1
 timeout /t 3 /nobreak >nul
