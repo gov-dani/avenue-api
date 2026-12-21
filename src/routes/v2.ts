@@ -4,6 +4,8 @@ import { z } from 'zod';
 import { optionalSessionId, requireWhitelisted } from '../auth.js';
 import { query, queryOne, run, transaction } from '../db.js';
 import { env } from '../env.js';
+import { eloFor, withSpecialElo } from '../elo.js';
+import { totalXp } from '../xp.js';
 import { firstIssue, mediaImageUrl } from '../schemas.js';
 import { canManage, findByUsername, isWhitelisted, type UserRow } from '../users.js';
 import { MAX_NOTES_SHOWN, MAX_PHOTOS, V2_LAYOUTS, geocode, normalizeLayout, profileLevel } from '../v2.js';
@@ -19,9 +21,12 @@ const saveSchema = z.object({
     showMap: z.boolean(),
     showNotes: z.boolean(),
     showLevel: z.boolean(),
+    showFeed: z.boolean().default(true),
     layout: z.enum(V2_LAYOUTS),
   }),
 });
+
+const MAX_FEED_SHOWN = 5;
 
 const noteSchema = z.object({ body: z.string().trim().min(1, 'Escreva o bilhete').max(280, 'Máximo de 280 caracteres') });
 
@@ -47,12 +52,13 @@ interface SettingsRow {
   v2_show_map: number;
   v2_show_notes: number;
   v2_show_level: number;
+  v2_show_feed: number;
   v2_layout: string;
 }
 
 const loadSettings = (userId: number) =>
   queryOne<SettingsRow>(
-    'SELECT lat, lng, v2_show_photos, v2_show_map, v2_show_notes, v2_show_level, v2_layout FROM user_profiles WHERE user_id = ?',
+    'SELECT lat, lng, v2_show_photos, v2_show_map, v2_show_notes, v2_show_level, v2_show_feed, v2_layout FROM user_profiles WHERE user_id = ?',
     [userId],
   );
 
@@ -67,10 +73,11 @@ async function loadV2(user: UserRow, viewerHash: string, all = false) {
     showMap: Boolean(s.v2_show_map),
     showNotes: Boolean(s.v2_show_notes),
     showLevel: Boolean(s.v2_show_level),
+    showFeed: Boolean(s.v2_show_feed),
     layout: normalizeLayout(s.v2_layout),
   };
 
-  const [photos, notes] = await Promise.all([
+  const [photos, notes, feed, xp] = await Promise.all([
     all || settings.showPhotos
       ? query<{ id: number; url: string; hidden: number; likes: number; liked: number; comments: number }>(
           `SELECT p.id, p.url, p.hidden, COUNT(l.visitor) AS likes, COALESCE(MAX(l.visitor = ?), 0) AS liked,
@@ -89,6 +96,16 @@ async function loadV2(user: UserRow, viewerHash: string, all = false) {
           [user.id, MAX_NOTES_SHOWN],
         )
       : [],
+    all || settings.showFeed
+      ? query<{ id: number; body: string; media: string; created_at: string; likes: number; replies: number }>(
+          `SELECT t.id, t.body, t.media, t.created_at,
+             (SELECT COUNT(*) FROM post_likes l WHERE l.post_id = t.id) AS likes,
+             (SELECT COUNT(*) FROM posts r WHERE r.parent_id = t.id) AS replies
+           FROM posts t WHERE t.user_id = ? AND t.parent_id IS NULL ORDER BY t.id DESC LIMIT ?`,
+          [user.id, MAX_FEED_SHOWN],
+        )
+      : [],
+    all || settings.showLevel ? totalXp(user.id) : 0,
   ]);
 
   const hasCoords = s.lat != null && s.lng != null;
@@ -96,6 +113,15 @@ async function loadV2(user: UserRow, viewerHash: string, all = false) {
     ownerId: user.id,
     settings,
     level: all || settings.showLevel ? profileLevel(user.created_at, Date.now(), user.discord_id) : null,
+    elo: all || settings.showLevel ? withSpecialElo(eloFor(xp), user.discord_id) : null,
+    feed: feed.map((p) => ({
+      id: p.id,
+      body: p.body,
+      media: JSON.parse(p.media) as { type: 'image' | 'video'; url: string }[],
+      createdAt: `${p.created_at.replace(' ', 'T')}Z`,
+      likes: Number(p.likes),
+      replies: Number(p.replies),
+    })),
     map: hasCoords && (all || settings.showMap) ? { lat: Number(s.lat), lng: Number(s.lng), label: user.location } : null,
     photos: photos.map((p) => ({ id: p.id, url: p.url, hidden: Boolean(p.hidden), likes: Number(p.likes), liked: Boolean(Number(p.liked)), comments: Number(p.comments) })),
     notes: notes.map((n) => ({
@@ -208,8 +234,8 @@ export default async function v2Routes(app: FastifyInstance) {
 
     await transaction(async (tx) => {
       await tx(
-        `UPDATE user_profiles SET v2_show_photos = ?, v2_show_map = ?, v2_show_notes = ?, v2_show_level = ?, v2_layout = ? WHERE user_id = ?`,
-        [Number(settings.showPhotos), Number(settings.showMap), Number(settings.showNotes), Number(settings.showLevel), settings.layout, me.id],
+        `UPDATE user_profiles SET v2_show_photos = ?, v2_show_map = ?, v2_show_notes = ?, v2_show_level = ?, v2_show_feed = ?, v2_layout = ? WHERE user_id = ?`,
+        [Number(settings.showPhotos), Number(settings.showMap), Number(settings.showNotes), Number(settings.showLevel), Number(settings.showFeed), settings.layout, me.id],
       );
       if (!sameSpot) {
         await tx('UPDATE user_profiles SET location = ?, lat = ?, lng = ? WHERE user_id = ?', [location, coords?.lat ?? null, coords?.lng ?? null, me.id]);
