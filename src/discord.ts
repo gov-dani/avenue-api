@@ -95,7 +95,12 @@ export interface Activity {
   status?: 'online' | 'idle' | 'dnd' | 'offline';
   game?: { name: string; details: string; state: string; since: number | null; image: string };
   spotify?: { song: string; artist: string; album: string; art: string };
-  custom?: { text: string; emoji: string };
+  custom?: { text: string; emoji: string; emojiUrl: string };
+}
+
+/** Imagem de um emoji personalizado do servidor (os padrões do Unicode não têm id e vão como texto) */
+export function emojiUrl(e?: { id?: string | null; animated?: boolean | null } | null) {
+  return e?.id && /^\d{17,20}$/.test(e.id) ? `${CDN}/emojis/${e.id}.${e.animated ? 'gif' : 'webp'}?size=48` : '';
 }
 
 interface LanyardActivity {
@@ -103,7 +108,7 @@ interface LanyardActivity {
   name: string;
   details?: string;
   state?: string;
-  emoji?: { name?: string };
+  emoji?: { name?: string; id?: string; animated?: boolean };
   application_id?: string;
   timestamps?: { start?: number };
   assets?: { large_image?: string };
@@ -158,7 +163,7 @@ export async function fetchLanyard(discordId: string): Promise<Activity> {
             ? { song: d.spotify.song, artist: d.spotify.artist, album: d.spotify.album, art: d.spotify.album_art_url.startsWith('https://i.scdn.co/') ? d.spotify.album_art_url : '' }
             : undefined,
         custom: custom && (custom.state || custom.emoji?.name)
-          ? { text: custom.state ?? '', emoji: custom.emoji?.name ?? '' }
+          ? { text: custom.state ?? '', emoji: custom.emoji?.name ?? '', emojiUrl: emojiUrl(custom.emoji) }
           : undefined,
       };
     }

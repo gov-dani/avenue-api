@@ -1,7 +1,7 @@
 import { ActivityType, Client, GatewayIntentBits, type Presence } from 'discord.js';
 import type { FastifyBaseLogger } from 'fastify';
 import { env } from './env.js';
-import { fetchLanyard, type Activity } from './discord.js';
+import { emojiUrl, fetchLanyard, type Activity } from './discord.js';
 import { trackActivity } from './discord-activity.js';
 
 /**
@@ -28,7 +28,7 @@ function toActivity(p: Presence): Activity {
 
   for (const a of p.activities) {
     if (a.type === ActivityType.Custom) {
-      if (a.state || a.emoji?.name) out.custom = { text: a.state ?? '', emoji: a.emoji?.name ?? '' };
+      if (a.state || a.emoji?.name) out.custom = { text: a.state ?? '', emoji: a.emoji?.name ?? '', emojiUrl: emojiUrl(a.emoji) };
     } else if (a.type === ActivityType.Listening && a.name === 'Spotify') {
       const image = a.assets?.largeImage?.replace('spotify:', '');
       out.spotify = {
