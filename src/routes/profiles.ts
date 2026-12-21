@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { env } from '../env.js';
 import { queryOne, run } from '../db.js';
-import { canPickTheme } from '../badges.js';
 import { optionalSessionId, requireWhitelisted } from '../auth.js';
 import { firstIssue, profileSchema, themeSchema } from '../schemas.js';
 import { fetchActivity } from '../presence.js';
@@ -115,11 +114,10 @@ export default async function profileRoutes(app: FastifyInstance) {
     return toPrivate((await findById(req.currentUser!.id))!);
   });
 
-  // Cor do perfil: só quem um owner liberou (ou está liberado por Discord ID)
+  // Cor do perfil: liberada para todo mundo
   app.put('/me/theme', { preHandler: requireWhitelisted, config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const parsed = themeSchema.safeParse(req.body);
     if (!parsed.success) return reply.code(400).send({ error: 'Cor inválida' });
-    if (!canPickTheme(req.currentUser!)) return reply.code(403).send({ error: 'Você ainda não foi liberado para mudar a cor do perfil' });
     await setTheme(req.currentUser!.id, parsed.data.theme);
     return toPrivate((await findById(req.currentUser!.id))!);
   });

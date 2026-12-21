@@ -136,4 +136,3 @@ export const themeSchema = z.object({
   theme: z.union([z.literal(''), z.enum(['gold', 'pink', 'blue', 'purple', 'green', 'red', 'orange', 'cyan']), z.string().regex(/^#[0-9a-fA-F]{6}$/).transform((h) => h.toLowerCase())]),
 });
 
-export const themeAccessSchema = z.object({ allowed: z.boolean() });

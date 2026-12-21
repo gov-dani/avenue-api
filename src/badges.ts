@@ -122,18 +122,11 @@ const THEME_IMAGE = { pink: '/hello-kitty.png', blue: '/toothless.png' } as cons
 export const PROFILE_THEMES = ['gold', 'pink', 'blue', 'purple', 'green', 'red', 'orange', 'cyan'] as const;
 export type ProfileTheme = (typeof PROFILE_THEMES)[number];
 
-/** Podem mudar a cor do perfil sempre, sem depender de liberação: gestão e a dona do tema rosa. */
-const THEME_ALWAYS_ALLOWED = new Set(['257980670310088705', '504882460106948619', '1105505473563734106']);
-
-/** Liberado de fábrica (por Discord ID) ou por um owner em /owner. */
-export const canPickTheme = (u: UserRow) => THEME_ALWAYS_ALLOWED.has(u.discord_id) || Boolean(u.theme_allowed);
-export const isThemeLockedIn = (u: UserRow) => THEME_ALWAYS_ALLOWED.has(u.discord_id);
-
-/** Cor aplicada ao perfil: a escolhida (se ainda tiver permissão), senão a surpresa fixa, senão o dourado. */
+/** Cor aplicada ao perfil: a escolhida, senão a surpresa fixa, senão o dourado. */
 export const isValidTheme = (t: string) => (PROFILE_THEMES as readonly string[]).includes(t) || /^#[0-9a-f]{6}$/.test(t);
 
 export const profileTheme = (u: UserRow): string => {
-  if (canPickTheme(u) && isValidTheme(u.theme)) return u.theme;
+  if (isValidTheme(u.theme)) return u.theme;
   return KITTY_THEMES[u.discord_id] ?? '';
 };
 
