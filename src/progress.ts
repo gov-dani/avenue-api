@@ -295,11 +295,45 @@ export async function attachInvite(inviteeId: number, code: string): Promise<boo
   return res.affectedRows > 0;
 }
 
-/** Quando o convidado é aprovado na whitelist, os dois ganham XP. */
+/** Dias que o convidado precisa manter o perfil antes de o convite contar para quem convidou. */
+export const INVITE_MIN_DAYS = 7;
+
+/**
+ * O convite só conta quando o convidado: foi aprovado na whitelist, está há INVITE_MIN_DAYS dias com a conta
+ * e completou o perfil (os mesmos passos do checklist do painel).
+ */
+const INVITE_STEPS_SQL = `
+  (u.discord_id NOT LIKE 'dev:%') AS s_discord,
+  (p.avatar_url <> '') AS s_avatar,
+  (TRIM(p.bio) <> '') AS s_bio,
+  (TRIM(p.discord) <> '') AS s_handle,
+  EXISTS (SELECT 1 FROM user_links x WHERE x.user_id = u.id) AS s_links,
+  EXISTS (SELECT 1 FROM user_games x WHERE x.user_id = u.id) AS s_games,
+  EXISTS (SELECT 1 FROM user_gear x WHERE x.user_id = u.id) AS s_gear,
+  (${WHITELISTED_SQL}) AS s_white`;
+
+const INVITE_STEP_LABELS: [string, string][] = [
+  ['s_white', 'Ser aprovado na whitelist'],
+  ['s_discord', 'Vincular a conta do Discord'],
+  ['s_avatar', 'Adicionar uma foto de perfil'],
+  ['s_bio', 'Escrever a bio'],
+  ['s_handle', 'Informar o Discord no perfil'],
+  ['s_links', 'Adicionar um link'],
+  ['s_games', 'Listar os jogos'],
+  ['s_gear', 'Mostrar o setup'],
+];
+
+/** Quando o convidado cumpre as regras, os dois ganham XP. */
 export async function rewardInvites(): Promise<number> {
   const rows = await query<{ invitee_id: number; inviter_id: number }>(
-    `SELECT i.invitee_id, i.inviter_id FROM invites i JOIN users u ON u.id = i.invitee_id
-     WHERE i.rewarded_at IS NULL AND ${WHITELISTED_SQL}`,
+    `SELECT i.invitee_id, i.inviter_id FROM invites i
+     JOIN users u ON u.id = i.invitee_id JOIN user_profiles p ON p.user_id = u.id
+     WHERE i.rewarded_at IS NULL AND ${WHITELISTED_SQL}
+       AND i.created_at <= UTC_TIMESTAMP() - INTERVAL ${INVITE_MIN_DAYS} DAY
+       AND u.discord_id NOT LIKE 'dev:%' AND p.avatar_url <> '' AND TRIM(p.bio) <> '' AND TRIM(p.discord) <> ''
+       AND EXISTS (SELECT 1 FROM user_links x WHERE x.user_id = u.id)
+       AND EXISTS (SELECT 1 FROM user_games x WHERE x.user_id = u.id)
+       AND EXISTS (SELECT 1 FROM user_gear x WHERE x.user_id = u.id)`,
   );
   let done = 0;
   for (const r of rows) {
@@ -317,24 +351,33 @@ export async function rewardInvites(): Promise<number> {
 
 export async function inviteSummary(userId: number) {
   const code = await inviteCodeOf(userId);
-  const rows = await query<{ username: string; display_name: string; avatar_url: string; rewarded_at: string | null; created_at: string }>(
-    `SELECT u.username, p.display_name, p.avatar_url, i.rewarded_at, i.created_at FROM invites i
+  const rows = await query<Record<string, string | number | null>>(
+    `SELECT u.username, p.display_name, p.avatar_url, i.rewarded_at, i.created_at,
+       TIMESTAMPDIFF(SECOND, i.created_at, UTC_TIMESTAMP()) AS age_s, ${INVITE_STEPS_SQL}
+     FROM invites i
      JOIN users u ON u.id = i.invitee_id JOIN user_profiles p ON p.user_id = i.invitee_id
-     WHERE i.inviter_id = ? ORDER BY i.created_at DESC LIMIT 50`,
+     WHERE i.inviter_id = ? ORDER BY i.created_at DESC LIMIT 100`,
     [userId],
   );
   return {
     code,
     url: `${env.WEB_URL}/convite/${code}`,
     reward: { inviter: XP.conviteConvidante, invitee: XP.conviteConvidado },
+    minDays: INVITE_MIN_DAYS,
     approved: rows.filter((r) => r.rewarded_at).length,
-    invitees: rows.map((r) => ({
-      username: r.username,
-      displayName: r.display_name,
-      avatarUrl: r.avatar_url,
-      approved: Boolean(r.rewarded_at),
-      joinedAt: `${r.created_at.replace(' ', 'T')}Z`,
-    })),
+    invitees: rows.map((r) => {
+      const missing = INVITE_STEP_LABELS.filter(([k]) => !Number(r[k])).map(([, label]) => label);
+      const daysLeft = Math.max(0, Math.ceil(INVITE_MIN_DAYS - Number(r.age_s) / 86_400));
+      return {
+        username: String(r.username),
+        displayName: String(r.display_name),
+        avatarUrl: String(r.avatar_url),
+        approved: Boolean(r.rewarded_at),
+        joinedAt: `${String(r.created_at).replace(' ', 'T')}Z`,
+        daysLeft,
+        missing,
+      };
+    }),
   };
 }
 

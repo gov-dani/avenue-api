@@ -86,6 +86,7 @@ const KIND_LABEL: Record<string, string> = {
   temporada: 'Missão de temporada',
   epica: 'Missão épica do mês',
   coop: 'Meta da comunidade',
+  discord: 'Atividade no Discord',
   conquista: 'Conquista',
   voto: 'Voto na comunidade',
   convite: 'Convite aprovado',

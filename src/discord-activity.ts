@@ -2,10 +2,10 @@ import type { Client } from 'discord.js';
 import type { FastifyBaseLogger } from 'fastify';
 import { query, queryOne, run } from './db.js';
 import { addDays, dayKey } from './period.js';
-import { awardCoins } from './shop.js';
+import { awardXp } from './xp.js';
 
 /**
- * Atividade no servidor do Discord vira AV9coins. O bot só conta (nunca lê o texto das mensagens):
+ * Atividade no servidor do Discord vira XP (e cada XP rende o mesmo tanto em AV9coins). O bot só conta (nunca lê o texto das mensagens):
  *  call      1 minuto por minuto em canal de voz (menos o canal de AFK)
  *  mensagem  1 por mensagem em canal de texto
  * A taxa é baixa de propósito: o Discord é um bônus, não a fonte principal de moedas.
@@ -63,11 +63,11 @@ export async function payActivity(): Promise<number> {
     const msgUnits = Math.floor(r.messages / RATES.messagesPerCoin);
     if (voiceUnits > r.paid_voice) {
       const claim = await run('UPDATE discord_activity SET paid_voice = ? WHERE discord_id = ? AND day = ? AND paid_voice = ?', [voiceUnits, r.discord_id, day, r.paid_voice]);
-      if (claim.affectedRows > 0 && (await awardCoins(r.user_id, 'discord', `${day}:v${voiceUnits}`, voiceUnits - r.paid_voice))) paid += voiceUnits - r.paid_voice;
+      if (claim.affectedRows > 0 && (await awardXp(r.user_id, 'discord', `${day}:v${voiceUnits}`, voiceUnits - r.paid_voice))) paid += voiceUnits - r.paid_voice;
     }
     if (msgUnits > r.paid_msg) {
       const claim = await run('UPDATE discord_activity SET paid_msg = ? WHERE discord_id = ? AND day = ? AND paid_msg = ?', [msgUnits, r.discord_id, day, r.paid_msg]);
-      if (claim.affectedRows > 0 && (await awardCoins(r.user_id, 'discord', `${day}:m${msgUnits}`, msgUnits - r.paid_msg))) paid += msgUnits - r.paid_msg;
+      if (claim.affectedRows > 0 && (await awardXp(r.user_id, 'discord', `${day}:m${msgUnits}`, msgUnits - r.paid_msg))) paid += msgUnits - r.paid_msg;
     }
   }
   return paid;
@@ -120,7 +120,7 @@ export async function activityView(userId: number, now = Date.now()) {
     const messages = list.reduce((s, r) => s + Number(r.messages), 0);
     return { voiceMin, messages, coins: Math.floor(voiceMin / RATES.voiceMinPerCoin) + Math.floor(messages / RATES.messagesPerCoin) };
   };
-  const total = await queryOne<{ s: number | null }>("SELECT SUM(amount) AS s FROM coin_log WHERE user_id = ? AND kind = 'discord'", [userId]);
+  const total = await queryOne<{ s: number | null }>("SELECT SUM(amount) AS s FROM xp_log WHERE user_id = ? AND kind = 'discord'", [userId]);
   return {
     rates,
     today: sum(rows.filter((r) => String(r.day).slice(0, 10) === today)),

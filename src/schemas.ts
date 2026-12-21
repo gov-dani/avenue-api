@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const RESERVED_USERNAMES = new Set([
-  'api', 'admin', 'feed', 'login', 'registro', 'painel', 'membros', 'ranking', 'eventos', 'comunicados', 'creators', 'mensagens', 'busca', 'status', 'offline', 'notificacoes', 'entrar', 'sair', 'progresso', 'votacao', 'hall-da-fama', 'convite',
+  'api', 'admin', 'feed', 'login', 'registro', 'painel', 'membros', 'ranking', 'eventos', 'comunicados', 'creators', 'mensagens', 'busca', 'status', 'offline', 'notificacoes', 'entrar', 'sair', 'progresso', 'votacao', 'hall-da-fama', 'convite', 'convites',
   'management', 'owner', 'sobre', 'termos', 'privacidade', 'cookies', 'lgpd', 'contato', 'ajuda', 'static', 'assets', '_next', 'favicon',
 ]);
 
@@ -125,7 +125,6 @@ export const badgeDefSchema = z.object({
 export const adminUserSchema = z.object({
   role: z.enum(['visitante', 'membro', 'equipe', 'lider', 'fundador']).optional(),
   username: z.string().regex(/^[a-zA-Z0-9_]{3,32}$/, 'Use de 3 a 32 letras, números ou _').optional(),
-  views: z.number().int().min(0).max(1_000_000_000).optional(),
 });
 
 const usernameField = z.string().regex(/^[a-zA-Z0-9_]{3,32}$/, 'Use de 3 a 32 letras, números ou _');
