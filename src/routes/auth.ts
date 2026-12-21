@@ -33,12 +33,19 @@ export default async function authRoutes(app: FastifyInstance) {
     reply.redirect(`${env.WEB_URL}/login?erro=${code}`);
 
   // Depois do login: perfil novo (ou ainda sem whitelist) vai para o painel, quem já tem link vai para o próprio perfil
-  const startSession = (reply: FastifyReply, user: UserRow, created: boolean, back = false) => {
+  const startSession = (reply: FastifyReply, user: UserRow, created: boolean, back = false, to?: string) => {
     const token = app.jwt.sign({ id: user.id }, { expiresIn: '30d' });
     reply.setCookie(COOKIE_NAME, token, sessionCookieOptions(isProd));
-    const to = back ? '/painel#discord' : created || !isWhitelisted(user) ? '/painel' : `/${user.username}`;
-    return reply.redirect(`${env.WEB_URL}${to}`);
+    const dest = to ?? (back ? '/painel#discord' : created || !isWhitelisted(user) ? '/painel' : `/${user.username}`);
+    return reply.redirect(`${env.WEB_URL}${dest}`);
   };
+
+  // O site consulta isto a cada página antes do lançamento: só a conta de PREVIEW_ADMIN_DISCORD_ID passa da tela Em breve
+  app.get('/auth/preview', { preHandler: requireUser, ...limit(240) }, async (req, reply) => {
+    reply.header('cache-control', 'no-store');
+    if (req.currentUser!.discord_id !== env.PREVIEW_ADMIN_DISCORD_ID) return reply.code(403).send({ error: 'Sem acesso' });
+    return { ok: true };
+  });
 
   app.get('/auth/config', async () => ({ discord: discordEnabled, dev: devLoginEnabled, autoJoin: autoJoinEnabled }));
 
@@ -49,6 +56,8 @@ export default async function authRoutes(app: FastifyInstance) {
     reply.setCookie(STATE_COOKIE, state, oauthCookie);
     // Só aceita o destino conhecido, nunca uma URL vinda da query
     if (req.query.next === 'painel') reply.setCookie(NEXT_COOKIE, 'painel', oauthCookie);
+    // Botão "Acesso Admin" da tela Em breve: só a conta liberada em PREVIEW_ADMIN_DISCORD_ID entra
+    if (req.query.next === 'preview') reply.setCookie(NEXT_COOKIE, 'preview', oauthCookie);
     const invite = (req.query.convite ?? '').toUpperCase();
     if (CODE_PATTERN.test(invite)) reply.setCookie(INVITE_COOKIE, invite, oauthCookie);
     return reply.redirect(authorizeUrl(state));
@@ -60,6 +69,7 @@ export default async function authRoutes(app: FastifyInstance) {
     async (req, reply) => {
       const expected = req.cookies[STATE_COOKIE];
       const back = req.cookies[NEXT_COOKIE] === 'painel';
+      const preview = req.cookies[NEXT_COOKIE] === 'preview';
       reply.clearCookie(STATE_COOKIE, { path: '/' });
       reply.clearCookie(NEXT_COOKIE, { path: '/' });
       const invite = req.cookies[INVITE_COOKIE] ?? '';
@@ -73,6 +83,8 @@ export default async function authRoutes(app: FastifyInstance) {
 
       try {
         const { user: d, accessToken, canJoin } = await fetchDiscordLogin(code);
+        // Acesso Admin: outra conta não ganha sessão nem perfil por este caminho
+        if (preview && d.id !== env.PREVIEW_ADMIN_DISCORD_ID) return reply.redirect(`${env.WEB_URL}/?acesso=negado`);
         const { user, created } = await loginWithDiscord({
           id: d.id,
           handle: d.username,
@@ -84,7 +96,7 @@ export default async function authRoutes(app: FastifyInstance) {
         // Entra no servidor da Avenue sozinho; se o bot não conseguir, o login segue normal
         if (canJoin) void joinGuild(d.id, accessToken).then((added) => added && req.log.info(`${d.username} adicionado ao servidor do Discord`)).catch((err) => req.log.warn(err, 'não foi possível adicionar ao servidor do Discord'));
         if (created && invite) await attachInvite(user.id, invite).catch((err) => req.log.warn(err, 'não foi possível registrar o convite'));
-        return startSession(reply, user, created, back && !created);
+        return startSession(reply, user, created, back && !created, preview ? '/' : undefined);
       } catch (err) {
         req.log.error(err, 'falha no login com Discord');
         return fail(reply, 'falha');

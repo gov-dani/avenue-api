@@ -54,6 +54,8 @@ const schema = z
     DISCORD_BOT_TOKEN: z.string().optional(),
     DISCORD_GUILD_ID: z.string().optional(),
     // Servidor onde o bot adiciona a pessoa sozinho ao entrar (escopo guilds.join). O bot precisa estar nele com a permissão "Criar convite"
+    // Única conta do Discord que passa da tela "Em breve" antes do lançamento (botão Acesso Admin)
+    PREVIEW_ADMIN_DISCORD_ID: z.string().regex(/^\d{15,25}$/).default('504882460106948619'),
     DISCORD_JOIN_GUILD_ID: z.string().regex(/^\d{15,25}$/).default('932455547431698442'),
     // Push: par de chaves VAPID (npx web-push generate-vapid-keys). Sem elas o push fica desligado
     VAPID_PUBLIC_KEY: z.string().optional(),
