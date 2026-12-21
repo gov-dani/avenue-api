@@ -45,6 +45,24 @@ export interface Elo {
   points: number;
   /** Nome da próxima divisão; null no Radiante */
   next: string | null;
+  /** Texto do balão ao passar o mouse (só em elos exclusivos) */
+  tip?: string;
+}
+
+/** Elos exclusivos de contas específicas (id do Discord): ficam acima de todos os patamares */
+const SPECIAL: Record<string, { name: string; color: string; tip: string }> = {
+  '504882460106948619': {
+    name: 'Namorado da Giih',
+    color: '#ff4fa3',
+    tip: 'Esse usuario atingiu o ranking máximo, ele é namorado da Giih',
+  },
+};
+
+/** Troca o elo normal pelo exclusivo, se a conta tiver um. */
+export function withSpecialElo(elo: Elo, discordId?: string | null): Elo {
+  const s = discordId ? SPECIAL[discordId] : undefined;
+  if (!s) return elo;
+  return { ...elo, tier: 'namorado', label: s.name, color: s.color, division: 0, name: s.name, index: TIERS.length * DIVISIONS, floor: elo.xp, ceil: null, progress: 1, points: 99, next: null, tip: s.tip };
 }
 
 export function eloFor(totalXp: number): Elo {

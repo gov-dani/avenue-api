@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { requireUser } from '../auth.js';
 import { dailyView, openChest } from '../daily.js';
-import { eloFor } from '../elo.js';
+import { eloFor, withSpecialElo } from '../elo.js';
 import { activityView } from '../discord-activity.js';
 import { questsView } from '../quests.js';
 import { CODE_PATTERN, checkin, inviteSummary, inviterByCode, missionsView, progressOf } from '../progress.js';
@@ -19,7 +19,7 @@ export default async function progressRoutes(app: FastifyInstance) {
     const by = new Map(users.map((u) => [u.id, u]));
     return top.flatMap((t) => {
       const u = by.get(t.userId);
-      return u ? [{ ...toCard(u), xp: t.xp, elo: eloFor(t.xp) }] : [];
+      return u ? [{ ...toCard(u), xp: t.xp, elo: withSpecialElo(eloFor(t.xp), u.discord_id) }] : [];
     });
   });
 

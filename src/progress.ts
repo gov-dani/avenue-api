@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { query, queryOne, run } from './db.js';
 import { env } from './env.js';
-import { eloFor } from './elo.js';
+import { eloFor, withSpecialElo } from './elo.js';
 import { notifyUser } from './inbox.js';
 import { WEEK_BONUS_XP, missionsFor, type Metric, type Mission } from './missions.js';
 import { addDays, dayKey, streakOf, weekOf, type Week } from './period.js';
@@ -384,10 +384,15 @@ export async function inviteSummary(userId: number) {
 // ---------- Resumo de progresso ----------
 
 export async function progressOf(userId: number) {
-  const [xp, streak, recent] = await Promise.all([totalXp(userId), streakInfo(userId), recentXp(userId)]);
+  const [xp, streak, recent, who] = await Promise.all([
+    totalXp(userId),
+    streakInfo(userId),
+    recentXp(userId),
+    queryOne<{ discord_id: string }>('SELECT discord_id FROM users WHERE id = ?', [userId]),
+  ]);
   return {
     xp,
-    elo: eloFor(xp),
+    elo: withSpecialElo(eloFor(xp), who?.discord_id),
     position: await positionFor(xp),
     streak,
     recent: recent.map((r) => ({ label: kindLabel(r.kind), amount: r.amount, at: `${r.created_at.replace(' ', 'T')}Z` })),
