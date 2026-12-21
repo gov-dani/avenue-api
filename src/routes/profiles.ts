@@ -13,7 +13,7 @@ import { refreshIfStale as refreshValorant } from '../valorant-store.js';
 import { ownsDecoration, shopItemByUrl } from '../shop.js';
 
 const FREE_DECORATIONS = new Set(['/decorations/butterflies.gif', '/decorations/roses.gif']);
-import { WHITELISTED_SQL, applySync, findById, findByUsername, isLinked, isWhitelisted, saveProfile, setTheme, toPrivate, toPublic } from '../users.js';
+import { WHITELISTED_SQL, applySync, findById, findByUsername, isLinked, isWhitelisted, saveProfile, setBadgePrefs, setTheme, toPrivate, toPublic } from '../users.js';
 
 const VIEW_WINDOW_MS = 24 * 60 * 60 * 1000;
 const MAX_NEW_VIEWS_PER_HOUR = 300;
@@ -102,6 +102,16 @@ export default async function profileRoutes(app: FastifyInstance) {
     }
     // O que está marcado para acompanhar o Discord vale mais que o texto enviado
     await applySync(req.currentUser!.id);
+    return toPrivate((await findById(req.currentUser!.id))!);
+  });
+
+  // Selos do perfil: ordem e quais esconder (igual ao "personalizar badges" do Discord)
+  app.put<{ Body: { order?: unknown; hidden?: unknown } }>('/me/badges', { preHandler: requireWhitelisted, config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const list = (v: unknown) => (Array.isArray(v) && v.length <= 100 && v.every((k) => typeof k === 'string' && k.length <= 60 && !k.includes(',')) ? (v as string[]) : null);
+    const order = list(req.body?.order);
+    const hidden = list(req.body?.hidden);
+    if (!order || !hidden) return reply.code(400).send({ error: 'Lista de selos inválida' });
+    await setBadgePrefs(req.currentUser!, order, hidden);
     return toPrivate((await findById(req.currentUser!.id))!);
   });
 

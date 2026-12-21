@@ -161,6 +161,23 @@ const fmtDate = (sqlDate: string) => {
 
 export const grantedKeys = (u: UserRow): string[] => u.badges.filter(isGrantable);
 
+const keyList = (v: string | null | undefined) => (v ? v.split(',').filter(Boolean) : []);
+
+/** Todas as badges da pessoa na ordem que ela escolheu (as novas entram no fim, na ordem de sempre), com a marca de oculta. */
+export function orderedBadges(u: UserRow): (Badge & { hidden: boolean })[] {
+  const all = computeBadges(u);
+  const pos = new Map(keyList(u.badge_order).map((k, i) => [k, i] as const));
+  const hidden = new Set(keyList(u.badge_hidden));
+  return all
+    .map((b, i) => ({ b, i }))
+    .sort((x, y) => (pos.get(x.b.key) ?? 1e6 + x.i) - (pos.get(y.b.key) ?? 1e6 + y.i))
+    .map(({ b }) => ({ ...b, hidden: hidden.has(b.key) }));
+}
+
+/** Badges que aparecem para quem visita o perfil: na ordem escolhida, sem as ocultas. */
+export const visibleBadges = (u: UserRow): Badge[] =>
+  orderedBadges(u).filter((b) => !b.hidden).map(({ hidden: _h, ...b }) => b);
+
 /** Badges exibidas no perfil, na ordem em que aparecem. */
 export function computeBadges(u: UserRow): Badge[] {
   const out: Badge[] = [];

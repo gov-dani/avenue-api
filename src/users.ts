@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { canPickTheme, isValidTheme, computeBadges, grantDays, grantEventBadge, grantedKeys, isThemeLockedIn, profileTheme, publicRole } from './badges.js';
+import { canPickTheme, isValidTheme, computeBadges, orderedBadges, visibleBadges, grantDays, grantEventBadge, grantedKeys, isThemeLockedIn, profileTheme, publicRole } from './badges.js';
 import { query, queryOne, run, transaction } from './db.js';
 import { env } from './env.js';
 import { CODE_TTL_MIN } from './roblox.js';
@@ -56,6 +56,8 @@ export interface UserRow {
   gate_color: string;
   gate_bg: string;
   theme: string;
+  badge_order: string | null;
+  badge_hidden: string | null;
   // user_discord
   discord_handle: string;
   discord_name: string;
@@ -119,7 +121,7 @@ const SELECT_USER = `
   SELECT u.id, u.discord_id, u.username, u.role, u.views, u.created_at, u.whitelisted, u.theme_allowed, u.sessions_valid_after,
          p.display_name, p.bio, p.location, p.avatar_url, p.banner_url, p.discord, p.music_url, p.music_title,
          p.avatar_decoration, p.name_style, p.name_font, p.show_activity, p.show_views, p.link_layout,
-         p.gate_enabled, p.gate_text, p.gate_effects, p.gate_color, p.gate_bg, p.theme,
+         p.gate_enabled, p.gate_text, p.gate_effects, p.gate_color, p.gate_bg, p.theme, p.badge_order, p.badge_hidden,
          d.handle AS discord_handle, d.name AS discord_name, d.avatar_url AS discord_avatar,
          d.banner_url AS discord_banner, d.accent AS discord_accent, d.synced_at AS discord_synced_at,
          d.sync_avatar, d.sync_banner, d.sync_name,
@@ -343,6 +345,14 @@ export async function setBadges(id: number, badges: string[]) {
   });
 }
 
+/** Guarda a ordem e as badges escondidas; só vale para chaves que a pessoa realmente tem. */
+export async function setBadgePrefs(u: UserRow, order: string[], hidden: string[]) {
+  const have = new Set(computeBadges(u).map((b) => b.key));
+  const ord = [...new Set(order)].filter((k) => have.has(k));
+  const hid = [...new Set(hidden)].filter((k) => have.has(k));
+  await run('UPDATE user_profiles SET badge_order = ?, badge_hidden = ? WHERE user_id = ?', [ord.join(',') || null, hid.join(',') || null, u.id]);
+}
+
 export function toPublic(u: UserRow) {
   return {
     username: u.username,
@@ -357,7 +367,7 @@ export function toPublic(u: UserRow) {
     nameStyle: u.name_style,
     nameFont: u.name_font,
     bannerColor: u.discord_accent,
-    badges: computeBadges(u),
+    badges: visibleBadges(u),
     theme: profileTheme(u),
     hasActivity: Boolean(u.show_activity) && isLinked(u),
     discord: u.discord,
@@ -449,6 +459,8 @@ const pendingTwitch = (u: UserRow) => pendingCode(u.twitch_pending_login, u.twit
 
 export const toPrivate = (u: UserRow) => ({
   ...toPublic(u),
+  /** Todas as badges (com as ocultas) na ordem escolhida, para a tela de personalizar */
+  allBadges: orderedBadges(u),
   id: u.id,
   role: u.role,
   canManage: canManage(u),
