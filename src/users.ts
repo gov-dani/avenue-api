@@ -318,7 +318,6 @@ export const setRole = (id: number, role: Role) => run('UPDATE users SET role = 
 export const setUsername = (id: number, username: string) => run('UPDATE users SET username = ? WHERE id = ?', [username, id]);
 export const setThemeAllowed = (id: number, allowed: boolean) => run('UPDATE users SET theme_allowed = ? WHERE id = ?', [Number(allowed), id]);
 export const setTheme = (id: number, theme: string) => run('UPDATE user_profiles SET theme = ? WHERE user_id = ?', [theme, id]);
-export const setViews = (id: number, views: number) => run('UPDATE users SET views = ? WHERE id = ?', [views, id]);
 // Perfil, listas, badges e visualizações caem junto (ON DELETE CASCADE)
 export const deleteUser = (id: number) => run('DELETE FROM users WHERE id = ?', [id]);
 
