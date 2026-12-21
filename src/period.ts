@@ -106,3 +106,9 @@ export function dayOf(now: number = Date.now()): Day {
   const startMs = Date.parse(`${key}T00:00:00Z`) + BRT_MS;
   return { key, start: sqlTime(startMs), end: sqlTime(startMs + DAY_MS), endMs: startMs + DAY_MS, index: Math.floor(startMs / DAY_MS) };
 }
+
+/** Início (inclusivo) e fim (exclusivo) de um intervalo de dias de Brasília, como "YYYY-MM-DD HH:MM:SS" em UTC */
+export const brtRange = (fromKey: string, toKey: string) => ({
+  start: sqlTime(Date.parse(`${fromKey}T00:00:00Z`) + BRT_MS),
+  end: sqlTime(Date.parse(`${toKey}T00:00:00Z`) + BRT_MS),
+});

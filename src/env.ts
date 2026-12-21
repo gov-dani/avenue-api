@@ -53,6 +53,8 @@ const schema = z
     // Bot que lê a presença (jogo atual) dos membros do servidor. Opcional: sem ele usa o Lanyard
     DISCORD_BOT_TOKEN: z.string().optional(),
     DISCORD_GUILD_ID: z.string().optional(),
+    // Servidor onde o bot adiciona a pessoa sozinho ao entrar (escopo guilds.join). O bot precisa estar nele com a permissão "Criar convite"
+    DISCORD_JOIN_GUILD_ID: z.string().regex(/^\d{15,25}$/).default('932455547431698442'),
     // Push: par de chaves VAPID (npx web-push generate-vapid-keys). Sem elas o push fica desligado
     VAPID_PUBLIC_KEY: z.string().optional(),
     VAPID_PRIVATE_KEY: z.string().optional(),

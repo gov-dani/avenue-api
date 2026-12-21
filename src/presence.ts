@@ -2,6 +2,7 @@ import { ActivityType, Client, GatewayIntentBits, type Presence } from 'discord.
 import type { FastifyBaseLogger } from 'fastify';
 import { env } from './env.js';
 import { fetchLanyard, type Activity } from './discord.js';
+import { trackActivity } from './discord-activity.js';
 
 /**
  * Presença própria: um bot dentro do servidor da Avenue recebe, em tempo real,
@@ -10,7 +11,7 @@ import { fetchLanyard, type Activity } from './discord.js';
 export const botConfigured = Boolean(env.DISCORD_BOT_TOKEN && env.DISCORD_GUILD_ID);
 
 // Vários servidores aceitos, separados por vírgula em DISCORD_GUILD_ID
-const guildIds = (env.DISCORD_GUILD_ID ?? '').split(',').map((id) => id.trim()).filter(Boolean);
+export const guildIds = (env.DISCORD_GUILD_ID ?? '').split(',').map((id) => id.trim()).filter(Boolean);
 
 let client: Client | null = null;
 let ready = false;
@@ -58,10 +59,11 @@ export function startPresenceBot(log: FastifyBaseLogger) {
   // Só precisa de Guilds e GuildPresences (esta última é "privileged": ativar no portal)
   // Invisível: aparece offline no Discord, mas continua recebendo a presença dos membros
   client = new Client({
-    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildPresences],
+    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildPresences, GatewayIntentBits.GuildMessages, GatewayIntentBits.GuildVoiceStates],
     presence: { status: 'invisible' },
   });
   client.on('error', (err) => log.error(err, 'bot de presença'));
+  trackActivity(client, guildIds, log);
   client.once('clientReady', (c) => {
     ready = true;
     log.info(`Bot de presença conectado como ${c.user.tag}`);

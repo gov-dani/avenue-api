@@ -6,7 +6,8 @@ export { CATALOG, decorationUrl, priceNow, shopItem, shopItemByUrl, type ShopIte
 
 /** Teto de um único ganho e os motivos que podem render moedas. */
 const MAX_AWARD = 5000;
-const EARN_KINDS = new Set(['xp']);
+// 'xp' é o espelho do XP; os outros são extras em moedas das missões especiais e da atividade no Discord
+const EARN_KINDS = new Set(['xp', 'discord', 'temporada', 'epica', 'cadeia']);
 
 /** Limites contra abuso de presentes: no dia, no total e para a mesma pessoa. */
 export const GIFT_LIMITS = { perDay: 20, perRecipientPerDay: 3 } as const;

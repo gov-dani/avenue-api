@@ -11,7 +11,9 @@ import {
   discordAvatarUrl,
   discordBannerUrl,
   discordEnabled,
-  fetchDiscordUser,
+  fetchDiscordLogin,
+  autoJoinEnabled,
+  joinGuild,
 } from '../discord.js';
 import { isWhitelisted, loginWithDiscord, toPrivate, type UserRow } from '../users.js';
 
@@ -38,7 +40,7 @@ export default async function authRoutes(app: FastifyInstance) {
     return reply.redirect(`${env.WEB_URL}${to}`);
   };
 
-  app.get('/auth/config', async () => ({ discord: discordEnabled, dev: devLoginEnabled }));
+  app.get('/auth/config', async () => ({ discord: discordEnabled, dev: devLoginEnabled, autoJoin: autoJoinEnabled }));
 
   app.get<{ Querystring: { next?: string; convite?: string } }>('/auth/discord', limit(20), async (req, reply) => {
     if (!discordEnabled) return fail(reply, 'indisponivel');
@@ -70,7 +72,7 @@ export default async function authRoutes(app: FastifyInstance) {
       }
 
       try {
-        const d = await fetchDiscordUser(code);
+        const { user: d, accessToken, canJoin } = await fetchDiscordLogin(code);
         const { user, created } = await loginWithDiscord({
           id: d.id,
           handle: d.username,
@@ -79,6 +81,8 @@ export default async function authRoutes(app: FastifyInstance) {
           bannerUrl: discordBannerUrl(d),
           accent: discordAccent(d),
         });
+        // Entra no servidor da Avenue sozinho; se o bot não conseguir, o login segue normal
+        if (canJoin) void joinGuild(d.id, accessToken).then((added) => added && req.log.info(`${d.username} adicionado ao servidor do Discord`)).catch((err) => req.log.warn(err, 'não foi possível adicionar ao servidor do Discord'));
         if (created && invite) await attachInvite(user.id, invite).catch((err) => req.log.warn(err, 'não foi possível registrar o convite'));
         return startSession(reply, user, created, back && !created);
       } catch (err) {

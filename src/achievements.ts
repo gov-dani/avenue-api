@@ -5,6 +5,8 @@ import { ACHIEVEMENT_BY_KEY, earnedKeys } from './achievement-rules.js';
 import { ensureMonthlyHall, ensureWeeklyPoll, finalizePolls } from './polls.js';
 import { sweepDaily } from './daily.js';
 import { rewardInvites, settleMissions } from './progress.js';
+import { payActivity } from './discord-activity.js';
+import { sweepQuests } from './quests.js';
 import { XP, awardXp } from './xp.js';
 
 interface StatRow {
@@ -109,6 +111,8 @@ export async function sweepProgress(log: FastifyBaseLogger) {
   await step('conquistas', sweepAchievements);
   await step('missões', () => settleMissions());
   await step('missões do dia', () => sweepDaily());
+  await step('missões especiais', () => sweepQuests());
+  await step('atividade no Discord', payActivity);
   await step('votações', async () => {
     await finalizePolls();
     await ensureWeeklyPoll();

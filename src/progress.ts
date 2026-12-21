@@ -43,7 +43,17 @@ export async function checkin(userId: number, now = Date.now()) {
 
 // ---------- Missões da semana ----------
 
-export interface Source {
+/** Janela de tempo de uma contagem: datas e horas (UTC, formato do banco) e, para colunas DATE, as chaves de dia */
+export interface Bounds {
+  lo: string;
+  hi: string;
+  dlo: string;
+  dhi: string;
+}
+
+export const weekBounds = (w: Week): Bounds => ({ lo: w.start, hi: w.end, dlo: w.key, dhi: addDays(w.key, 7) });
+
+interface SqlSource {
   from: string;
   user: string;
   time: string;
@@ -54,11 +64,23 @@ export interface Source {
   count?: string;
 }
 
+/** Contagem que não cabe numa consulta simples (sequência, perfil): devolve o total por pessoa */
+interface ComputedSource {
+  compute: (b: Bounds, userId?: number) => Promise<Map<number, number>>;
+}
+
+export type Source = SqlSource | ComputedSource;
+
+// Texto de post que vale: tem conteúdo de verdade (texto ou mídia)
+const REAL_POST = "t.parent_id IS NULL AND (CHAR_LENGTH(TRIM(t.body)) >= 10 OR t.media <> '[]')";
+// Hora de Brasília (UTC-3) de um instante gravado em UTC
+const BRT_HOUR = 'HOUR(DATE_SUB(t.created_at, INTERVAL 3 HOUR))';
+
 // SQL fixo do código: nenhum pedaço vem do usuário
 export const SOURCES: Record<Metric, Source> = {
   dias: { from: 'user_checkins c', user: 'c.user_id', time: 'c.day', dateOnly: true },
   // Texto repetido não conta duas vezes, e post precisa ter conteúdo (texto de verdade ou mídia)
-  posts: { from: 'posts t', user: 't.user_id', time: 't.created_at', where: "t.parent_id IS NULL AND (CHAR_LENGTH(TRIM(t.body)) >= 10 OR t.media <> '[]')", count: 'COUNT(DISTINCT t.body)' },
+  posts: { from: 'posts t', user: 't.user_id', time: 't.created_at', where: REAL_POST, count: 'COUNT(DISTINCT t.body)' },
   respostas: { from: 'posts t JOIN posts o ON o.id = t.parent_id', user: 't.user_id', time: 't.created_at', where: 'o.user_id <> t.user_id AND CHAR_LENGTH(TRIM(t.body)) >= 5', count: 'COUNT(DISTINCT t.parent_id)' },
   // Contam a primeira vez (engagement_first) e só se a curtida/o follow ainda existe
   curtidas: {
@@ -77,30 +99,124 @@ export const SOURCES: Record<Metric, Source> = {
   evento: { from: 'event_signups e', user: 'e.user_id', time: 'e.created_at', where: "e.status <> 'rejected'" },
   voto: { from: 'poll_votes v', user: 'v.user_id', time: 'v.created_at' },
   convite: { from: 'invites i', user: 'i.inviter_id', time: 'i.rewarded_at' },
+
+  // Dias seguidos dentro do período (a maior sequência que cabe nele)
+  sequencia: {
+    compute: async (b, userId) => {
+      const rows = await query<{ uid: number; day: string }>(
+        `SELECT user_id AS uid, day FROM user_checkins WHERE day >= ? AND day < ?${userId ? ' AND user_id = ?' : ''} ORDER BY user_id, day`,
+        userId ? [b.dlo, b.dhi, userId] : [b.dlo, b.dhi],
+      );
+      const byUser = new Map<number, string[]>();
+      for (const r of rows) {
+        const list = byUser.get(r.uid) ?? [];
+        list.push(String(r.day).slice(0, 10));
+        byUser.set(r.uid, list);
+      }
+      return new Map([...byUser].map(([uid, days]) => [uid, streakOf(days, b.dhi).best]));
+    },
+  },
+  // Post com foto ou vídeo; a mesma mídia repetida não conta duas vezes
+  postmidia: { from: 'posts t', user: 't.user_id', time: 't.created_at', where: "t.parent_id IS NULL AND t.media <> '[]'", count: 'COUNT(DISTINCT t.media)' },
+  // Curtidas de pessoas diferentes nos posts da pessoa (a própria curtida não conta)
+  repercute: {
+    from: 'post_likes l JOIN posts o ON o.id = l.post_id',
+    user: 'o.user_id',
+    time: 'l.created_at',
+    where: 'l.user_id <> o.user_id',
+    count: 'COUNT(DISTINCT l.user_id)',
+  },
+  coruja: {
+    from: 'posts t',
+    user: 't.user_id',
+    time: 't.created_at',
+    where: `${REAL_POST} AND (${BRT_HOUR} >= 22 OR ${BRT_HOUR} < 6)`,
+    count: 'COUNT(DISTINCT t.body)',
+  },
+  // Primeira resposta de um post: ninguém tinha respondido antes
+  semresp: {
+    from: 'posts t JOIN posts o ON o.id = t.parent_id',
+    user: 't.user_id',
+    time: 't.created_at',
+    where: 'o.parent_id IS NULL AND o.user_id <> t.user_id AND CHAR_LENGTH(TRIM(t.body)) >= 5 AND NOT EXISTS (SELECT 1 FROM posts x WHERE x.parent_id = t.parent_id AND x.id < t.id)',
+    count: 'COUNT(DISTINCT t.parent_id)',
+  },
+  // Seguir de volta quem já te seguia (o follow de volta é o primeiro da pessoa e o outro lado é mais antigo)
+  retribuir: {
+    from: 'engagement_first g JOIN user_follows f ON f.follower_id = g.user_id AND f.followed_id = g.target_id JOIN user_follows b ON b.follower_id = g.target_id AND b.followed_id = g.user_id',
+    user: 'g.user_id',
+    time: 'g.first_at',
+    where: "g.kind = 'follow' AND b.created_at <= g.first_at",
+    count: 'COUNT(DISTINCT g.target_id)',
+  },
+  // Post que marca (@usuario) uma conta que existe e não é a própria
+  mencao: {
+    from: "posts t JOIN users m ON t.body LIKE CONCAT('%@', m.username, '%')",
+    user: 't.user_id',
+    time: 't.created_at',
+    where: 'm.id <> t.user_id AND CHAR_LENGTH(TRIM(t.body)) >= 10',
+    count: 'COUNT(DISTINCT t.body)',
+  },
+  // Responder alguém que entrou há menos de 7 dias (contado na data da resposta)
+  boasvindas: {
+    from: 'posts t JOIN posts o ON o.id = t.parent_id JOIN users nu ON nu.id = o.user_id',
+    user: 't.user_id',
+    time: 't.created_at',
+    where: 'o.user_id <> t.user_id AND CHAR_LENGTH(TRIM(t.body)) >= 5 AND nu.created_at >= DATE_SUB(t.created_at, INTERVAL 7 DAY)',
+    count: 'COUNT(DISTINCT o.user_id)',
+  },
+  convitefiel: {
+    from: 'invites i',
+    user: 'i.inviter_id',
+    time: 'i.rewarded_at',
+    where: '(SELECT COUNT(*) FROM user_checkins k WHERE k.user_id = i.invitee_id) >= 3',
+  },
+  conquista: { from: 'user_achievements a', user: 'a.user_id', time: 'a.earned_at' },
+  loja: { from: 'user_decorations d', user: 'd.user_id', time: 'd.created_at' },
+
+  // Só na cadeia de boas-vindas: perfil preenchido (bio e banner). Não depende de período.
+  perfil: {
+    compute: async (_b, userId) => {
+      const rows = await query<{ uid: number }>(
+        `SELECT user_id AS uid FROM user_profiles WHERE bio <> '' AND banner_url <> ''${userId ? ' AND user_id = ?' : ''}`,
+        userId ? [userId] : [],
+      );
+      return new Map(rows.map((r) => [r.uid, 1]));
+    },
+  },
 };
 
 type Counts = Map<number, Partial<Record<Metric, number>>>;
 
-/** Conta, por pessoa, o que cada missão da semana pede. Com userId, só dessa pessoa. */
-export async function weekMetrics(week: Week, missions: Mission[], userId?: number): Promise<Counts> {
+/** Conta uma métrica por pessoa dentro da janela. Com userId, só dessa pessoa. */
+export async function countMetric(metric: Metric, b: Bounds, userId?: number): Promise<Map<number, number>> {
+  const s = SOURCES[metric];
+  if ('compute' in s) return s.compute(b, userId);
+  const [lo, hi] = s.dateOnly ? [b.dlo, b.dhi] : [b.lo, b.hi];
+  const rows = await query<{ uid: number; n: number }>(
+    `SELECT ${s.user} AS uid, ${s.count ?? 'COUNT(*)'} AS n FROM ${s.from}
+     WHERE ${s.time} >= ? AND ${s.time} < ?${s.where ? ` AND ${s.where}` : ''}${userId ? ` AND ${s.user} = ?` : ''}
+     GROUP BY ${s.user}`,
+    userId ? [lo, hi, userId] : [lo, hi],
+  );
+  return new Map(rows.map((r) => [r.uid, Number(r.n)]));
+}
+
+/** Conta, por pessoa, o que cada missão do período pede. Com userId, só dessa pessoa. */
+export async function periodMetrics(b: Bounds, missions: { key: Metric }[], userId?: number): Promise<Counts> {
   const out: Counts = new Map();
   for (const m of missions) {
-    const s = SOURCES[m.key];
-    const [lo, hi] = s.dateOnly ? [week.key, addDays(week.key, 7)] : [week.start, week.end];
-    const rows = await query<{ uid: number; n: number }>(
-      `SELECT ${s.user} AS uid, ${s.count ?? 'COUNT(*)'} AS n FROM ${s.from}
-       WHERE ${s.time} >= ? AND ${s.time} < ?${s.where ? ` AND ${s.where}` : ''}${userId ? ` AND ${s.user} = ?` : ''}
-       GROUP BY ${s.user}`,
-      userId ? [lo, hi, userId] : [lo, hi],
-    );
-    for (const r of rows) {
-      const cur = out.get(r.uid) ?? {};
-      cur[m.key] = Number(r.n);
-      out.set(r.uid, cur);
+    for (const [uid, n] of await countMetric(m.key, b, userId)) {
+      const cur = out.get(uid) ?? {};
+      cur[m.key] = n;
+      out.set(uid, cur);
     }
   }
   return out;
 }
+
+/** Conta, por pessoa, o que cada missão da semana pede. Com userId, só dessa pessoa. */
+export const weekMetrics = (week: Week, missions: Mission[], userId?: number): Promise<Counts> => periodMetrics(weekBounds(week), missions, userId);
 
 /** Dá o XP das missões que já foram cumpridas (e da semana perfeita). Devolve as contagens usadas. */
 export async function settleMissions(userId?: number, now = Date.now()) {

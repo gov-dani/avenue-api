@@ -2,6 +2,8 @@ import type { FastifyInstance } from 'fastify';
 import { requireUser } from '../auth.js';
 import { dailyView, openChest } from '../daily.js';
 import { eloFor } from '../elo.js';
+import { activityView } from '../discord-activity.js';
+import { questsView } from '../quests.js';
 import { CODE_PATTERN, checkin, inviteSummary, inviterByCode, missionsView, progressOf } from '../progress.js';
 import { listUsers, toCard } from '../users.js';
 import { topByXp } from '../xp.js';
@@ -40,6 +42,12 @@ export default async function progressRoutes(app: FastifyInstance) {
     if (!res.ok) return reply.code(409).send({ error: res.error });
     return res;
   });
+
+  // Cadeia de boas-vindas, temporada, épicas do mês e meta da comunidade
+  app.get('/me/quests', { preHandler: requireUser, ...limit(60) }, async (req) => questsView(req.currentUser!.id));
+
+  // Minutos em call e mensagens no Discord, e quanto isso já rendeu
+  app.get('/me/discord-activity', { preHandler: requireUser, ...limit(60) }, async (req) => activityView(req.currentUser!.id));
 
   app.get('/me/invites', { preHandler: requireUser, ...limit(30) }, async (req) => inviteSummary(req.currentUser!.id));
 

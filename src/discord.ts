@@ -3,6 +3,9 @@ import { env } from './env.js';
 const API = 'https://discord.com/api';
 const CDN = 'https://cdn.discordapp.com';
 
+/** O bot adiciona a pessoa ao servidor ao logar: precisa do token do bot (o escopo guilds.join vai no pedido de login) */
+export const autoJoinEnabled = Boolean(env.DISCORD_BOT_TOKEN && env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET);
+
 export const discordEnabled = Boolean(env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET);
 
 // Atalho de desenvolvimento: só existe fora de produção e sem app Discord configurado
@@ -22,15 +25,14 @@ export function authorizeUrl(state: string) {
     client_id: env.DISCORD_CLIENT_ID!,
     redirect_uri: env.DISCORD_REDIRECT_URI,
     response_type: 'code',
-    scope: 'identify',
+    scope: autoJoinEnabled ? 'identify guilds.join' : 'identify',
     state,
-    prompt: 'none',
   });
   return `${API}/oauth2/authorize?${params}`;
 }
 
-/** Troca o `code` do callback pelo perfil do usuário no Discord. */
-export async function fetchDiscordUser(code: string): Promise<DiscordUser> {
+/** Troca o `code` do callback pelo perfil do usuário no Discord e pelo token que autoriza o bot a adicioná-lo ao servidor. */
+export async function fetchDiscordLogin(code: string): Promise<{ user: DiscordUser; accessToken: string; canJoin: boolean }> {
   const tokenRes = await fetch(`${API}/oauth2/token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -43,13 +45,31 @@ export async function fetchDiscordUser(code: string): Promise<DiscordUser> {
     }),
   });
   if (!tokenRes.ok) throw new Error(`Discord token: ${tokenRes.status}`);
-  const { access_token } = (await tokenRes.json()) as { access_token: string };
+  const { access_token, scope } = (await tokenRes.json()) as { access_token: string; scope?: string };
 
   const userRes = await fetch(`${API}/users/@me`, {
     headers: { Authorization: `Bearer ${access_token}` },
   });
   if (!userRes.ok) throw new Error(`Discord user: ${userRes.status}`);
-  return (await userRes.json()) as DiscordUser;
+  return { user: (await userRes.json()) as DiscordUser, accessToken: access_token, canJoin: (scope ?? '').split(' ').includes('guilds.join') };
+}
+
+export const fetchDiscordUser = async (code: string): Promise<DiscordUser> => (await fetchDiscordLogin(code)).user;
+
+/**
+ * Pede ao bot para adicionar a pessoa ao servidor da Avenue. Devolve true se entrou agora, false se já estava.
+ * Falha (bot fora do servidor, sem permissão) lança erro: quem chama só registra, o login não depende disso.
+ */
+export async function joinGuild(discordId: string, accessToken: string): Promise<boolean> {
+  const res = await fetch(`${API}/v10/guilds/${env.DISCORD_JOIN_GUILD_ID}/members/${encodeURIComponent(discordId)}`, {
+    method: 'PUT',
+    headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ access_token: accessToken }),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (res.status === 204) return false;
+  if (res.status === 201) return true;
+  throw new Error(`Discord join: ${res.status} ${(await res.text()).slice(0, 200)}`);
 }
 
 // Hash que começa com `a_` é animado (gif)

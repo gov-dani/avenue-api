@@ -1,32 +1,13 @@
 import { query, queryOne } from './db.js';
 import { notifyUser } from './inbox.js';
 import { CHEST_PRIZES, dailyFor, rollChest, type Mission } from './missions.js';
-import { dayOf, type Day } from './period.js';
-import { SOURCES } from './progress.js';
+import { addDays, dayOf, type Day } from './period.js';
+import { periodMetrics } from './progress.js';
 import { awardXp } from './xp.js';
 
-type Counts = Map<number, Record<string, number>>;
-
 /** Conta, por pessoa, o que cada missão do dia pede, dentro do dia de Brasília. Com userId, só dessa pessoa. */
-async function dayMetrics(day: Day, missions: Mission[], userId?: number): Promise<Counts> {
-  const out: Counts = new Map();
-  for (const m of missions) {
-    const s = SOURCES[m.key];
-    // SQL fixo do código (SOURCES): nenhum pedaço vem do usuário
-    const rows = await query<{ uid: number; n: number }>(
-      `SELECT ${s.user} AS uid, ${s.count ?? 'COUNT(*)'} AS n FROM ${s.from}
-       WHERE ${s.time} >= ? AND ${s.time} < ?${s.where ? ` AND ${s.where}` : ''}${userId ? ` AND ${s.user} = ?` : ''}
-       GROUP BY ${s.user}`,
-      userId ? [day.start, day.end, userId] : [day.start, day.end],
-    );
-    for (const r of rows) {
-      const cur = out.get(r.uid) ?? {};
-      cur[m.key] = Number(r.n);
-      out.set(r.uid, cur);
-    }
-  }
-  return out;
-}
+const dayMetrics = (day: Day, missions: Mission[], userId?: number) =>
+  periodMetrics({ lo: day.start, hi: day.end, dlo: day.key, dhi: addDays(day.key, 1) }, missions, userId);
 
 /** Dá o XP das missões do dia já cumpridas. O ref leva o dia, então cada dia paga uma vez. */
 export async function settleDaily(userId?: number, now = Date.now()) {
