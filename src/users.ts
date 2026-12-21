@@ -248,7 +248,7 @@ export async function loginWithDiscord(d: DiscordProfile): Promise<{ user: UserR
   const username = await freeUsername(d.handle);
 
   const id = await transaction(async (tx) => {
-    // Todos nascem sem whitelist, sem exceção; só a gestão aprova
+    // Nasce sem link público: ele entra no ar quando a pessoa cria pelo painel
     const { insertId } = await tx('INSERT INTO users (discord_id, username, role, whitelisted) VALUES (?, ?, ?, 0)', [
       d.id,
       username,
@@ -437,13 +437,13 @@ export function toPublic(u: UserRow) {
 const MANAGER_DISCORD_IDS = new Set(['504882460106948619', '257980670310088705']);
 export const canManage = (u: UserRow) => MANAGER_DISCORD_IDS.has(u.discord_id);
 
-// Na DEV (NODE_ENV=development com o site em localhost) ninguém precisa de whitelist
+// Na DEV (NODE_ENV=development com o site em localhost) ninguém precisa criar o link
 const WHITELIST_OFF = env.NODE_ENV === 'development' && ['localhost', '127.0.0.1'].includes(new URL(env.WEB_URL).hostname);
 
-/** Mesma regra de isWhitelisted, para usar em consultas (gestores têm perfil mesmo sem pedir a whitelist). */
+/** Mesma regra de isWhitelisted, para usar em consultas (gestores têm perfil mesmo sem criar o link). */
 export const WHITELISTED_SQL = WHITELIST_OFF ? '1=1' : `(u.whitelisted = 1 OR u.discord_id IN (${[...MANAGER_DISCORD_IDS].map((id) => `'${id}'`).join(', ')}))`;
 
-/** Só quem passou pela whitelist (ou é da gestão) tem perfil público. */
+/** Só quem criou o link (ou é da gestão) tem perfil público. */
 export const isWhitelisted = (u: UserRow) => WHITELIST_OFF || Boolean(u.whitelisted) || canManage(u);
 
 /** Pedido de vínculo ainda esperando o código na bio (vence em CODE_TTL_MIN minutos). */

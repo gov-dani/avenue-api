@@ -27,7 +27,7 @@ import tiktokRoutes from './routes/tiktok.js';
 import twitchRoutes from './routes/twitch.js';
 import valorantRoutes from './routes/valorant.js';
 import v2Routes from './routes/v2.js';
-import whitelistRoutes from './routes/whitelist.js';
+import linkRoutes from './routes/link.js';
 
 /** Monta a API com todas as rotas, sem abrir porta nem ligar jobs: os testes usam isto com app.inject. */
 export async function buildApp() {
@@ -112,7 +112,7 @@ export async function buildApp() {
   await app.register(v2Routes);
   await app.register(eventRoutes);
   await app.register(contentRoutes);
-  await app.register(whitelistRoutes);
+  await app.register(linkRoutes);
   await app.register(mediaRoutes);
   await app.register(factionRoutes);
   await app.register(progressRoutes);

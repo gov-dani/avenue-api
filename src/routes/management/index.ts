@@ -4,7 +4,6 @@ import backupRoutes from './backups.js';
 import badgeRoutes from './badges.js';
 import overviewRoutes from './overview.js';
 import userRoutes from './users.js';
-import whitelistReviewRoutes from './whitelist.js';
 
 /** Tudo de /owner. Cada domínio mora no próprio arquivo; a trava de gestor vale para todos. */
 export default async function managementRoutes(app: FastifyInstance) {
@@ -14,7 +13,6 @@ export default async function managementRoutes(app: FastifyInstance) {
 
   await app.register(overviewRoutes);
   await app.register(userRoutes);
-  await app.register(whitelistReviewRoutes);
   await app.register(badgeRoutes);
   await app.register(backupRoutes);
 }

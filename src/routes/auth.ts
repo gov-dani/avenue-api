@@ -32,7 +32,7 @@ export default async function authRoutes(app: FastifyInstance) {
   const fail = (reply: FastifyReply, code: string) =>
     reply.redirect(`${env.WEB_URL}/login?erro=${code}`);
 
-  // Depois do login: perfil novo (ou ainda sem whitelist) vai para o painel, quem já tem link vai para o próprio perfil
+  // Depois do login: perfil novo (ou ainda sem link) vai para o painel, quem já tem link vai para o próprio perfil
   const startSession = (reply: FastifyReply, user: UserRow, created: boolean, back = false, to?: string) => {
     const token = app.jwt.sign({ id: user.id }, { expiresIn: '30d' });
     reply.setCookie(COOKIE_NAME, token, sessionCookieOptions(isProd));

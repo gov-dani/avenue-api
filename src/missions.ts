@@ -41,7 +41,7 @@ const ALL: Record<WeeklyMetric, Mission> = {
   foto: { key: 'foto', label: 'Clique da semana', desc: 'Adicione uma foto à sua galeria', goal: 1, xp: 30 },
   evento: { key: 'evento', label: 'Na arena', desc: 'Inscreva-se em um evento', goal: 1, xp: 40 },
   voto: { key: 'voto', label: 'Voz da comunidade', desc: 'Vote em uma votação aberta', goal: 1, xp: 15 },
-  convite: { key: 'convite', label: 'Traga um amigo', desc: 'Um convidado seu ser aprovado na whitelist', goal: 1, xp: 80 },
+  convite: { key: 'convite', label: 'Traga um amigo', desc: 'Um convidado seu criar o próprio link', goal: 1, xp: 80 },
   sequencia: { key: 'sequencia', label: 'Chama acesa', desc: 'Entre 4 dias seguidos', goal: 4, xp: 50 },
   postmidia: { key: 'postmidia', label: 'Em imagem', desc: 'Publique 2 posts com foto ou vídeo', goal: 2, xp: 30 },
   repercute: { key: 'repercute', label: 'Post que repercute', desc: 'Receba curtidas de 5 pessoas diferentes nos seus posts', goal: 5, xp: 40 },

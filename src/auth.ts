@@ -51,11 +51,11 @@ export async function optionalUser(req: FastifyRequest): Promise<UserRow | undef
   return id ? await findById(id) : undefined;
 }
 
-/** Logado e já aprovado na whitelist: só quem passou por ela edita perfil ou envia arquivos. */
+/** Logado e com o link já criado: só assim dá para editar o perfil ou enviar arquivos. */
 export async function requireWhitelisted(req: FastifyRequest, reply: FastifyReply) {
   const denied = await requireUser(req, reply);
   if (denied) return denied;
-  if (!isWhitelisted(req.currentUser!)) return reply.code(403).send({ error: 'Peça a whitelist para liberar seu perfil' });
+  if (!isWhitelisted(req.currentUser!)) return reply.code(403).send({ error: 'Crie seu link para liberar seu perfil' });
 }
 
 export async function requireManager(req: FastifyRequest, reply: FastifyReply) {

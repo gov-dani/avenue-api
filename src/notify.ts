@@ -37,39 +37,7 @@ async function sendDm(discordId: string, embed: Embed, log: FastifyBaseLogger): 
     await discord(`/channels/${channel.id}/messages`, { embeds: [{ ...embed, timestamp: new Date().toISOString() }] });
     return 'enviada';
   } catch (err) {
-    log.warn(err, 'não foi possível enviar a DM de whitelist');
+    log.warn(err, 'não foi possível enviar a DM');
     return 'falhou';
   }
-}
-
-export function dmWhitelistApproved(discordId: string, username: string, log: FastifyBaseLogger) {
-  const url = `${env.WEB_URL}/${username}`;
-  return sendDm(
-    discordId,
-    {
-      title: '✅ Whitelist aprovada',
-      description: `Seu pedido foi aprovado! Seu link na Avenue já está no ar:\n**${url}**\n\nEdite seu perfil pelo painel quando quiser.`,
-      color: GREEN,
-      url,
-    },
-    log,
-  );
-}
-
-export function dmWhitelistRejected(discordId: string, reason: string, log: FastifyBaseLogger) {
-  return sendDm(
-    discordId,
-    {
-      title: '❌ Whitelist recusada',
-      description: [
-        'Seu pedido de whitelist não foi aprovado desta vez.',
-        reason ? `**Motivo:** ${reason}` : '',
-        `Você pode ajustar e pedir de novo pelo painel: ${env.WEB_URL}/painel`,
-      ]
-        .filter(Boolean)
-        .join('\n\n'),
-      color: RED,
-    },
-    log,
-  );
 }

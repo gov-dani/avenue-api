@@ -299,7 +299,7 @@ export async function attachInvite(inviteeId: number, code: string): Promise<boo
 export const INVITE_MIN_DAYS = 7;
 
 /**
- * O convite só conta quando o convidado: foi aprovado na whitelist, está há INVITE_MIN_DAYS dias com a conta
+ * O convite só conta quando o convidado: criou o link, está há INVITE_MIN_DAYS dias com a conta
  * e completou o perfil (os mesmos passos do checklist do painel).
  */
 const INVITE_STEPS_SQL = `
@@ -313,7 +313,7 @@ const INVITE_STEPS_SQL = `
   (${WHITELISTED_SQL}) AS s_white`;
 
 const INVITE_STEP_LABELS: [string, string][] = [
-  ['s_white', 'Ser aprovado na whitelist'],
+  ['s_white', 'Criar o link'],
   ['s_discord', 'Vincular a conta do Discord'],
   ['s_avatar', 'Adicionar uma foto de perfil'],
   ['s_bio', 'Escrever a bio'],

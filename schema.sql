@@ -16,7 +16,6 @@
 --   user_badges      badges concedidas pela liderança
 --   badge_defs       badges criadas no /management
 --   audit_log        histórico das ações feitas no /management
---   whitelist_requests  pedidos de link (@usuário) aguardando aprovação
 --   profile_views    quem já contou como visualização
 
 CREATE DATABASE IF NOT EXISTS avenue CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -247,25 +246,9 @@ CREATE TABLE IF NOT EXISTS audit_log (
   INDEX idx_audit_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Quem pode ter perfil público. Linhas que já existiam ficam liberadas (DEFAULT 1);
--- contas novas entram com 0 e dependem do pedido aprovado em /management
+-- Quem já criou o link público. Linhas que já existiam ficam liberadas (DEFAULT 1);
+-- contas novas entram com 0 até a pessoa criar o link no painel
 ALTER TABLE users ADD COLUMN whitelisted TINYINT NOT NULL DEFAULT 1;
-
--- Pedidos de whitelist: o @usuário desejado e a decisão da gestão (status: pending, approved, rejected)
-CREATE TABLE IF NOT EXISTS whitelist_requests (
-  id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  user_id     INT UNSIGNED NOT NULL,
-  username    VARCHAR(32)  NOT NULL,
-  message     VARCHAR(300) NOT NULL DEFAULT '',
-  status      VARCHAR(10)  NOT NULL DEFAULT 'pending',
-  reason      VARCHAR(300) NOT NULL DEFAULT '',
-  reviewed_by VARCHAR(32)  NOT NULL DEFAULT '',
-  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  reviewed_at DATETIME     NULL,
-  INDEX idx_whitelist_status (status, created_at),
-  INDEX idx_whitelist_user (user_id, id),
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Perfil v2 (liberado só para quem está em V2_DISCORD_IDS): fotos, mapa e bilhetes.
 -- Coordenadas do mapa, achadas a partir do texto de `location`

@@ -171,7 +171,7 @@ export default async function v2Routes(app: FastifyInstance) {
     },
   );
 
-  // Deixar um bilhete: precisa estar logado e na whitelist, e o dono precisa ter deixado a seção ligada
+  // Deixar um bilhete: precisa estar logado e com link criado, e o dono precisa ter deixado a seção ligada
   app.post<{ Params: { username: string } }>(
     '/profiles/:username/notes',
     { preHandler: requireWhitelisted, config: { rateLimit: { max: 10, timeWindow: '1 minute' } } },

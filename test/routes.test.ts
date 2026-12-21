@@ -83,10 +83,10 @@ test('rotas /owner recusam visitante e usuário comum', { skip }, async () => {
   assert.ok([401, 403].includes(backups.statusCode), `backup: ${backups.statusCode}`);
 });
 
-test('postar sem whitelist ou sem login é recusado', { skip }, async () => {
+test('postar sem link criado ou sem login é recusado', { skip }, async () => {
   const anon = await app.inject({ method: 'POST', url: '/posts', payload: { body: 'oi' } });
   assert.equal(anon.statusCode, 401);
-  // A coluna nasce com 1 (contas antigas liberadas); aqui simulamos quem ainda não passou pela whitelist
+  // A coluna nasce com 1 (contas antigas liberadas); aqui simulamos quem ainda não criou o link
   await db.run('UPDATE users SET whitelisted = 0 WHERE id = ?', [userId]);
   const nonWl = await app.inject({ method: 'POST', url: '/posts', payload: { body: 'oi' }, cookies: cookie(sign()) });
   assert.equal(nonWl.statusCode, 403);
@@ -114,7 +114,7 @@ test('rotas de escrita do perfil têm limite próprio (30/min) e respondem 429 d
 });
 
 test('rotas /owner exigem gestor mesmo com o caminho codificado (%6f = o)', { skip }, async () => {
-  const urls = ['/%6fwner/overview', '/%6fwner/users', '/%6fwner/backups', '/%6fwner/audit', '/%6fwner/whitelist', '/%6fwner/badges', '/o%77ner/overview', '/owner/overview'];
+  const urls = ['/%6fwner/overview', '/%6fwner/users', '/%6fwner/backups', '/%6fwner/audit', '/%6fwner/badges', '/o%77ner/overview', '/owner/overview'];
   for (const url of urls) {
     for (const cookies of [undefined, cookie(sign())]) {
       const res = await app.inject({ method: 'GET', url, cookies });

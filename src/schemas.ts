@@ -129,16 +129,7 @@ export const adminUserSchema = z.object({
 
 const usernameField = z.string().regex(/^[a-zA-Z0-9_]{3,32}$/, 'Use de 3 a 32 letras, números ou _');
 
-export const whitelistRequestSchema = z.object({
-  username: usernameField,
-  message: z.string().trim().max(300),
-});
-
-export const whitelistReviewSchema = z.object({
-  // Na aprovação a gestão pode ajustar o @ pedido; na recusa, explicar o motivo
-  username: usernameField.optional(),
-  reason: z.string().trim().max(300).optional(),
-});
+export const createLinkSchema = z.object({ username: usernameField });
 
 export const themeSchema = z.object({
   // '' volta para a cor automática (a surpresa fixa, se houver, ou o dourado)
