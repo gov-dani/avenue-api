@@ -30,6 +30,8 @@ const eventSchema = z.object({
   signupUrl: z.string().max(500).regex(/^https:\/\/\S+$/, 'O link de inscrição precisa começar com https://').optional(),
   spots: z.number().int().min(1).max(100000).optional(),
   team: z.boolean().optional(),
+  teamSize: z.number().int().min(2).max(20).optional(),
+  fullTeams: z.boolean().optional(),
   signupUntil: date.optional(),
 });
 

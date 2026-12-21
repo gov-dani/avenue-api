@@ -7,6 +7,7 @@ import { startBackupSchedule } from './backup.js';
 import { startAutoViews } from './autoviews.js';
 import { startPresenceBot } from './presence.js';
 import { seedContent } from './content.js';
+import { startDraws } from './draw.js';
 
 const app = await buildApp();
 
@@ -19,6 +20,7 @@ startPresenceBot(app.log);
 startBackupSchedule(app.log);
 startAutoViews(app.log);
 startAchievements(app.log);
+startDraws(app.log);
 
 try {
   await app.listen({ port: env.PORT, host: env.HOST });
