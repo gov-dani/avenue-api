@@ -3,6 +3,7 @@ import type { FastifyBaseLogger } from 'fastify';
 import { env } from './env.js';
 import { emojiUrl, fetchLanyard, type Activity } from './discord.js';
 import { trackActivity } from './discord-activity.js';
+import { startCommands } from './bot-commands.js';
 
 /**
  * Presença própria: um bot dentro do servidor da Avenue recebe, em tempo real,
@@ -64,6 +65,7 @@ export function startPresenceBot(log: FastifyBaseLogger) {
   });
   client.on('error', (err) => log.error(err, 'bot de presença'));
   trackActivity(client, guildIds, log);
+  startCommands(client, guildIds, log);
   client.once('clientReady', (c) => {
     ready = true;
     log.info(`Bot de presença conectado como ${c.user.tag}`);

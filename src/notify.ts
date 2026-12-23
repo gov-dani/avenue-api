@@ -42,12 +42,14 @@ export async function sendDm(discordId: string, embed: Embed, log: FastifyBaseLo
   }
 }
 
-/** Posta num canal do servidor (o bot precisa de Ver canal, Enviar mensagens e Inserir links). Nunca derruba quem chamou. */
-export async function sendChannel(channelId: string, embed: Embed, log: FastifyBaseLogger): Promise<void> {
-  if (!env.DISCORD_BOT_TOKEN) return;
+/** Posta num canal do servidor (o bot precisa de Ver canal, Enviar mensagens e Inserir links). Nunca derruba quem chamou: só diz se saiu. */
+export async function sendChannel(channelId: string, embed: Embed, log: FastifyBaseLogger): Promise<boolean> {
+  if (!env.DISCORD_BOT_TOKEN) return false;
   try {
     await discord(`/channels/${encodeURIComponent(channelId)}/messages`, { embeds: [{ ...embed, timestamp: new Date().toISOString() }], allowed_mentions: { parse: [] } });
+    return true;
   } catch (err) {
-    log.warn(err, 'não foi possível postar no canal de log');
+    log.warn(err, 'não foi possível postar no canal');
+    return false;
   }
 }

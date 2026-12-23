@@ -55,6 +55,8 @@ const schema = z
     DISCORD_GUILD_ID: z.string().optional(),
     // Canal onde o bot registra cada entrega de XP/AV9coins por participação. Vazio no .env = sem log
     DISCORD_LOG_CHANNEL_ID: z.string().default('1585344348499873894'),
+    // Canal onde o bot anuncia eventos abertos e times sorteados. Vazio = sem anúncio
+    DISCORD_EVENTS_CHANNEL_ID: z.string().default(''),
     // Servidor onde o bot adiciona a pessoa sozinho ao entrar (escopo guilds.join). O bot precisa estar nele com a permissão "Criar convite"
     // Única conta do Discord que passa da tela "Em breve" antes do lançamento (botão Acesso Admin)
     PREVIEW_ADMIN_DISCORD_ID: z.string().regex(/^\d{15,25}$/).default('504882460106948619'),
