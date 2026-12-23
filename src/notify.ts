@@ -7,7 +7,7 @@ const RED = 0xef4444;
 
 export type DmResult = 'enviada' | 'falhou' | 'indisponivel';
 
-interface Embed {
+export interface Embed {
   title: string;
   description: string;
   color: number;
@@ -29,7 +29,7 @@ async function discord<T>(path: string, body: unknown): Promise<T> {
  * Manda uma DM pelo bot. Usa a API REST, então não depende do gateway estar conectado.
  * Falha (DM fechada, bot fora do servidor) nunca derruba a ação da gestão: só devolve o resultado.
  */
-async function sendDm(discordId: string, embed: Embed, log: FastifyBaseLogger): Promise<DmResult> {
+export async function sendDm(discordId: string, embed: Embed, log: FastifyBaseLogger): Promise<DmResult> {
   // Conta do atalho de desenvolvimento não existe no Discord
   if (!env.DISCORD_BOT_TOKEN || discordId.startsWith('dev:')) return 'indisponivel';
   try {
@@ -39,5 +39,15 @@ async function sendDm(discordId: string, embed: Embed, log: FastifyBaseLogger): 
   } catch (err) {
     log.warn(err, 'não foi possível enviar a DM');
     return 'falhou';
+  }
+}
+
+/** Posta num canal do servidor (o bot precisa de Ver canal, Enviar mensagens e Inserir links). Nunca derruba quem chamou. */
+export async function sendChannel(channelId: string, embed: Embed, log: FastifyBaseLogger): Promise<void> {
+  if (!env.DISCORD_BOT_TOKEN) return;
+  try {
+    await discord(`/channels/${encodeURIComponent(channelId)}/messages`, { embeds: [{ ...embed, timestamp: new Date().toISOString() }], allowed_mentions: { parse: [] } });
+  } catch (err) {
+    log.warn(err, 'não foi possível postar no canal de log');
   }
 }

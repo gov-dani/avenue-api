@@ -1,5 +1,7 @@
 import type { Client } from 'discord.js';
 import type { FastifyBaseLogger } from 'fastify';
+import { announce, startActivityNotices } from './activity-notices.js';
+import type { Delivery } from './activity-notice-rules.js';
 import { query, queryOne, run } from './db.js';
 import { addDays, dayKey } from './period.js';
 import { awardXp } from './xp.js';
@@ -57,25 +59,33 @@ export async function payActivity(): Promise<number> {
     [RATES.voiceMinPerCoin, RATES.messagesPerCoin],
   );
   let paid = 0;
+  const delivered: Delivery[] = [];
+  const deliver = (r: { user_id: number; discord_id: string }, voice: number, messages: number) => {
+    paid += voice + messages;
+    delivered.push({ userId: r.user_id, discordId: r.discord_id, voice, messages });
+  };
   for (const r of rows) {
     const day = String(r.day).slice(0, 10);
     const voiceUnits = Math.floor(r.voice_min / RATES.voiceMinPerCoin);
     const msgUnits = Math.floor(r.messages / RATES.messagesPerCoin);
     if (voiceUnits > r.paid_voice) {
       const claim = await run('UPDATE discord_activity SET paid_voice = ? WHERE discord_id = ? AND day = ? AND paid_voice = ?', [voiceUnits, r.discord_id, day, r.paid_voice]);
-      if (claim.affectedRows > 0 && (await awardXp(r.user_id, 'discord', `${day}:v${voiceUnits}`, voiceUnits - r.paid_voice))) paid += voiceUnits - r.paid_voice;
+      if (claim.affectedRows > 0 && (await awardXp(r.user_id, 'discord', `${day}:v${voiceUnits}`, voiceUnits - r.paid_voice))) deliver(r, voiceUnits - r.paid_voice, 0);
     }
     if (msgUnits > r.paid_msg) {
       const claim = await run('UPDATE discord_activity SET paid_msg = ? WHERE discord_id = ? AND day = ? AND paid_msg = ?', [msgUnits, r.discord_id, day, r.paid_msg]);
-      if (claim.affectedRows > 0 && (await awardXp(r.user_id, 'discord', `${day}:m${msgUnits}`, msgUnits - r.paid_msg))) paid += msgUnits - r.paid_msg;
+      if (claim.affectedRows > 0 && (await awardXp(r.user_id, 'discord', `${day}:m${msgUnits}`, msgUnits - r.paid_msg))) deliver(r, 0, msgUnits - r.paid_msg);
     }
   }
+  // O aviso não segura o pagamento: se o Discord estiver lento, as moedas já foram entregues
+  void announce(delivered).catch(() => {});
   return paid;
 }
 
 /** Liga a contagem ao bot que já está no servidor. */
 export function trackActivity(client: Client, guildIds: string[], log: FastifyBaseLogger) {
   const watched = new Set(guildIds);
+  startActivityNotices(log);
 
   client.on('messageCreate', (m) => {
     if (m.author.bot || !m.guildId || !watched.has(m.guildId)) return;
